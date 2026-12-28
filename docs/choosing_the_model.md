@@ -99,8 +99,8 @@ favours every other model. It does not rank them.
 | Its terms | No use policy found | A use policy, below |
 
 The choice rests on little: two test flights with six satellites, one practice flight with 50, and
-the questions about notices for one campaign of six. Muse Glimmer has flown no
-flight of record.
+the questions about notices for one campaign of six. After the choice it flew [a breakup near the
+fleet](ai_operator.md#a-breakup-near-the-fleet), its first flights of record, and passed on all four.
 
 Speed matters less than it seems. A real operator answers one board a day, and either model can. It
 matters here because a simulated campaign asks for 90 days of answers in a row.
@@ -111,8 +111,8 @@ matters here because a simulated campaign asks for 90 days of answers in a row.
   export control rules known as ITAR, and the operation of critical infrastructure and transport. This study is a private
   simulation and commands no real satellite. The model is not put forward for
   anything else.
-- **The flights of record are Qwen 4's.** What is shown for twelve flights holds for that model and not for the one
-  chosen after them.
+- **The long flights of record are Qwen 4's.** What is shown for the twelve flights of 90 days holds for that model and not for the one
+  chosen after them, whose flights of record last twelve days.
 - **One mark is open.** Neither model fits on the 8 GB card, so M1 of the exam is not met.
 - **Not every setting is equal.** Muse Glimmer needs a later build of the program that runs the models,
   llama.cpp, and its reasoning cannot be switched fully off. The others flew with theirs off, except GPT-OSS 20B,

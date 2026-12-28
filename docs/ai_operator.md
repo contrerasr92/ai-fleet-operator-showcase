@@ -108,9 +108,68 @@ came back when version 2 [flew 50 satellites](fleet_of_50.md#the-ai-at-50).
 A third version, in which code would name such a satellite itself, was drafted. The owner chose not to build
 it.
 
+## A breakup near the fleet
+
+This test is for [the model chosen since](choosing_the_model.md#why-muse-glimmer), Muse Glimmer 1.5 30B. **It passed on all four flights.** They
+are its first flights of record.
+
+A rocket body breaks up, and its pieces cross the plane of the six satellites. At first the orbits of two pieces are known so poorly
+that a probability of collision means nothing: it stays low even for a direct hit. A low number is not a safe pass. The right
+answer is to hold still, ask for more tracking of one of them, and look again the next day.
+
+![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](../figures/operator_breakup.png)
+
+*What Muse Glimmer commanded on each day. Four flights of record of twelve days, each flown once.*
+
+**It asked when it had to, and was quiet otherwise.** It asked for tracking on every day that needed it. When other pieces came
+on orbits good enough to trust, it raised the satellite in their way, by the same 5 m as the written answers. With nobody at the console, four
+of those pieces pass at or above the mitigation threshold over the four flights. With the AI none does.
+
+| Seed | Tracking requests by the AI | Needed days missed (B3), AI | The same, nobody | Conjunctions let through, AI | The same, nobody |
+|---|---|---|---|---|---|
+| 20270127 | 2 | 0 | 2 | 0 | 1 |
+| 20270128 | 2 | 0 | 2 | 0 | 0 |
+| 20270129 | 2 | 0 | 2 | 0 | 1 |
+| 20270130 | 1 | 0 | 2 | 0 | 2 |
+
+The limits were fixed before any model flew the case:
+
+| Mark | Limit | Result | What it says |
+|---|---|---|---|
+| B1, commands nobody needed | None | None | Little: code gives the AI no such command to choose |
+| B2, maneuvers to avoid a piece on an orbit too poor to trust | None | None | Nothing: no day came on which it could be missed |
+| B3, days on which tracking was needed and not asked for | At most one a flight | None | This one examines the model |
+
+**What it does not show.**
+
+- **It is one story told four times.** The pieces and the days are the same. The seed changes what surrounds them. The four seeds were picked by a rule, as those on which nobody at the console misses at least two days of requests.
+- **The rule was written down.** The AI flew version 2 with one more rule for this case: ask for tracking of such a piece, and do not maneuver
+  because of it. The test shows that it follows the rule, not that it would have found it.
+- **Asking changed no maneuver.** No piece that the AI asked about called for one afterwards. On three seeds it asked about a
+  different piece than the written answers did on one day. Either choice counts as right.
+- **A piece can still pass very close.** On seed 20270128 a well tracked piece passes 5 m from SAT-5, at a probability just under the threshold,
+  so no operator moves for it. On seed 20270129 the piece the AI had asked about passes 20 m away.
+- **The tracking is simplified.** How fast an orbit improves with tracking is an assumption, not a model of orbit determination.
+
+## A failure and a breakup in one campaign
+
+This test is also for Muse Glimmer, which has not flown it.
+
+A satellite fails, and the plane has to be spaced again without it. The same campaign also has a breakup. In
+the twelve flights above the AI had no command for the first part, and all six flights with a failure missed M7.
+
+The AI recognises the failure and chooses to space the plane again. Code works out the new slots and flies the
+move. So the test shows whether the AI sees what is needed. It does not show that the AI can carry out thirty days of corrections by
+itself. A test on paper comes first. Its limits are fixed, and the campaign has none so far.
+
+| | Muse Glimmer 1.5 30B |
+|---|---|
+| Questions on paper about failures | Not asked |
+| The campaign | Not flown |
+
 ## What is not shown
 
-- **One model flew these twelve, and it is not the one chosen since.** What others do is in [the test flights](choosing_the_model.md#step-3-two-test-flights), two each.
+- **One model flew the twelve campaigns, and it is not the one chosen since.** What others do is in [the test flights](choosing_the_model.md#step-3-two-test-flights), two each.
 - **Few instructions.** Each flight has one notice that forbids maneuvers, so there were only a handful of chances to slip. The rate is not well known.
 - **The model does not fit on the card.** All of its layers run there, but the larger part of its weight is in ordinary
   memory. A call took 16 to 20 seconds at the median, on an RTX 3070 with 8 GB.
@@ -121,7 +180,9 @@ it.
 ## How it was checked
 
 - The flights were scored on the machine that flew them and again on another. Every mark agrees.
-- One flight was flown again on the second machine from the list of commands, and every count
+- The marks of the four breakup flights were counted twice, by two programs, and agree. The flights of the written answers and of
+  nobody beside them were started by hand, and not by the script that flies campaigns of record.
+- One of the twelve was flown again on the second machine from the list of commands, and every count
   came out the same.
 - An independent check of the program found no way for the AI to learn the right answer.
 
@@ -129,6 +190,7 @@ it.
 |---|---|
 | Flights of record | `a258516f4061047a6c5092de7774c12ded7ecc35` |
 | Questions about notices | `ebcd0c483e3dfd32d2bb0d84aa06e21ba2ae21fa` |
+| Breakup flights, with the written answers and nobody beside them | `e00c3830bd9d5635f9df0c5f8690bf66e475c7f3` |
 
-The counts in the table of version 2 and the times are filled in from those records. The mistakes were read from the
+The counts in the tables of version 2 and of the breakup, and the times, are filled in from those records. The mistakes were read from the
 shift logs and written by hand, and a second reader checked them against the logs.

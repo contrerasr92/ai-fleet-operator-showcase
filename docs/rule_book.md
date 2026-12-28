@@ -145,4 +145,6 @@ plan of the automation stands there too.
   the AI. Some of the rules touch those events all the same. The failure of a satellite has none.
 - There is no rule for spacing a plane again after a satellite fails, and no command offered for it.
 - One gap is known: FR-4 does not say which of two equally near options to take.
+- The flights near [a breakup](ai_operator.md#a-breakup-near-the-fleet) had one more rule, on orbits too poor to trust. It is not
+  printed here.
 - The rules are for this simulation. They are not flight rules of any real mission.

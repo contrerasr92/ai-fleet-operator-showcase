@@ -7,7 +7,8 @@ desktop computer with no cloud service, can take that seat.
 
 **Where it stands, 28 December 2026.** The AI has taken the seat in simulation. It flew six
 satellites through twelve campaigns of 90 days. It did well and did not pass: on two of the twelve
-it let a satellite burn on a day when that was forbidden, and the limit is none.
+it let a satellite burn on a day when that was forbidden, and the limit is none. The model chosen since has passed its first test, a
+breakup near the fleet.
 
 ## 1. From 6 to 50 satellites
 
@@ -101,6 +102,17 @@ computer.*
 
 [The AI operator](docs/ai_operator.md) shows the flights and both mistakes.
 
+### A breakup near the fleet
+
+![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](figures/operator_breakup.png)
+
+*What Muse Glimmer 1.5 30B, the model chosen since, commanded on each day of four flights with six satellites.*
+
+Pieces of a broken-up rocket body cross the plane. At first two of the orbits are too poor to say how close they pass. The AI held still
+and asked for more tracking on every day that needed it. When other pieces came on good orbits, it moved the satellite in their way. **It
+passed on all four flights.** It is a short case, one story told four times, with a written rule for it.
+[The page of the AI operator](docs/ai_operator.md#a-breakup-near-the-fleet) says what it does not show.
+
 ## 6. Which AI
 
 Nine language models were tried, all small enough to run on one desktop. Each first sat the practice questions of
@@ -109,9 +121,9 @@ Nine language models were tried, all small enough to run on one desktop. Each fi
 - **Those that fit the graphics card fall short.** They miss satellites or pick a dangerous option.
 - **Those that judge well do not fit it.** They run partly from ordinary memory, which is slower.
 - **Muse Glimmer 1.5 30B is chosen.** It is slow, and it is the only one whose two test flights missed nothing
-  but the spacing of the plane after a failure, which no model had a command for. It has flown
-  no flight of record.
-- **Qwen 4 35B is kept as the quick one.** It flew the twelve flights above.
+  but the spacing of the plane after a failure, which no model had a command for. Its first
+  flights of record are the breakup above.
+- **Qwen 4 35B is kept as the quick one.** It flew the twelve campaigns above.
 
 [Choosing the model](docs/choosing_the_model.md) has every model, its result, its maker and its licence.
 
@@ -126,16 +138,14 @@ results as the written answers. Qwen 4 let one satellite burn on a forbidden day
 
 - **One board of 50.** The AI reads both planes on one page and answers the whole day at once. No
   model has read such a board so far.
-- **A breakup near the fleet.** Twelve days with six satellites. At first the orbits of the pieces are too poor to say how close they
-  pass. The case asks whether the operator can hold still, ask for more tracking and look again. No model has flown it.
 - **Spacing a plane again after a failure.** The AI has no rule and no command for it. Both are in preparation, and are to be
   tested on paper before a flight.
+- **A harder campaign.** A satellite fails and a breakup comes in the same campaign. No model has flown it.
 
 ## What is not shown
 
-- **The chosen model on record.** The twelve flights are Qwen 4's.
-- **An AI that passes.** Its [pass marks](docs/events.md#pass-marks-for-an-ai-operator) are fixed, and version 1 did not meet them. Version 2 did not meet the limits of its test on paper, so it has not
-  flown six satellites.
+- **The chosen model over 90 days, on record.** The twelve long flights are Qwen 4's.
+- **An AI that passes the long campaigns.** Its [pass marks](docs/events.md#pass-marks-for-an-ai-operator) are fixed, and version 1 did not meet them. Version 2 did not meet the limits of its test on paper, so it has not flown the twelve campaigns.
 - **The AI at 50 as a result.** One practice flight for each of two models shows how they behave. It does not show that
   the AI can run a fleet of 50.
 - **How often real fleets have such events.** The answers at 50 satellites follow from events set as
