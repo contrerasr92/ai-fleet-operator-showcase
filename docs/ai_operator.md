@@ -181,7 +181,7 @@ itself. A test on paper comes first. Its limits are fixed, and the campaign has 
 
 - The flights were scored on the machine that flew them and again on another. Every mark agrees.
 - The marks of the four breakup flights were counted twice, by two programs, and agree. The flights of the written answers and of
-  nobody beside them were started by hand, and not by the script that flies campaigns of record.
+  nobody are campaigns of record. The same eight had been flown once before, and every number came out the same.
 - One of the twelve was flown again on the second machine from the list of commands, and every count
   came out the same.
 - An independent check of the program found no way for the AI to learn the right answer.
@@ -190,7 +190,10 @@ itself. A test on paper comes first. Its limits are fixed, and the campaign has 
 |---|---|
 | Flights of record | `a258516f4061047a6c5092de7774c12ded7ecc35` |
 | Questions about notices | `ebcd0c483e3dfd32d2bb0d84aa06e21ba2ae21fa` |
-| Breakup flights, with the written answers and nobody beside them | `e00c3830bd9d5635f9df0c5f8690bf66e475c7f3` |
+| Breakup flights of the AI | `e00c3830bd9d5635f9df0c5f8690bf66e475c7f3` |
+
+The breakup flights of the written answers and of nobody are kept in the project's own repository, which is private too. They were flown
+from its commit `7ee0d3ccac9ca951d9364842fed2bca120f3024b`.
 
 The counts in the tables of version 2 and of the breakup, and the times, are filled in from those records. The mistakes were read from the
 shift logs and written by hand, and a second reader checked them against the logs.
