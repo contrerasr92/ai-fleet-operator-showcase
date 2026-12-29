@@ -36,8 +36,20 @@ Geocentric Celestial Reference Frame, and time is Terrestrial Time in seconds si
 epoch of a scenario is given in UTC and converted once.
 
 Every mission value carries its unit, its kind (accepted, sourced, calculated or assumption) and
-its source in one mission file. None is the product of a design study. The front page shows the
-principal values.
+its source in one mission file. None is the product of a design study. The principal values:
+
+| Quantity | Value | Kind |
+|---|---|---|
+| Satellites | 6 | accepted |
+| Orbital planes | 1 | accepted |
+| Target mean semi-major axis | 6,928.137 km | accepted |
+| Inclination | 97.593 deg | calculated |
+| Local time of the descending node | 10.5 h | sourced |
+| Semi-major axis control box half-width | 50.0 m | assumption |
+| Phasing tolerance | 0.5 deg | assumption |
+| Mass at start of life | 110.0 kg | sourced |
+| Thrust | 4.0 N | assumption |
+| Propellant load | 9.31 kg | calculated |
 
 ### One simulated day
 

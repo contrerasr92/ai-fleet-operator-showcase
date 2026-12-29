@@ -2,15 +2,19 @@
 
 Code can fly six satellites, and the same code can fly 50. What it cannot do is read an
 instruction, or deal with an event it was not written for. That part goes to an operator, and it
-grows with the fleet. This study asks whether an AI, a language model small enough to run on a
-desktop computer with no cloud service, can take that seat.
+grows with the fleet.
 
-**Where it stands, 29 December 2026.** The AI has taken the seat in simulation. It flew six
-satellites through twelve campaigns of 90 days. It did well and did not pass: on two of the twelve
-it let a satellite burn on a day when that was forbidden, and the limit is none. The model chosen since has passed
-two other, shorter tests: a breakup near the fleet, and a lost satellite and a breakup in one campaign.
+This study asks one question. Can an AI take that seat? The AI is a language model small enough to run on a
+desktop computer, with no cloud service.
 
-## 1. From 6 to 50 satellites
+**The answer so far.** In part. The chosen model passed two short, hard tests: a breakup near the fleet, and a lost satellite
+with a breakup. Over twelve campaigns of 90 days a quicker model did well and did not pass: twice it let a satellite burn on a
+day when that was forbidden. The chosen model has not flown those twelve.
+
+The page follows the study in order: the problem, the seat, the AI, its tests, and what comes after. Each part links to a
+page with the detail.
+
+## A fleet grows, and so does the operator's load
 
 The study starts with six satellites on one sun-synchronous orbital plane near 550 km. The larger
 fleet has 50: two planes of 25. Both are flown for 90 days by the same code.
@@ -30,7 +34,9 @@ fleet has 50: two planes of 25. Both are flown for 90 days by the same code.
 So the operator of a large fleet has to read everything, every day, find that nothing is needed on
 about half of the days, and be ready for the day when 24 satellites need an answer at once.
 
-## 2. What the operator does
+More: [a fleet of 50 on two orbital planes](docs/fleet_of_50.md).
+
+## The operator's seat
 
 Once a day the operator reads one page, the daily board. It shows the state of each satellite, the
 notices in plain words, and the flags the code has raised. The operator then gives a command for
@@ -44,9 +50,7 @@ a satellite, or leaves the code to its plan.
 | A conjunction too close in time for the code to act on alone | Choose a maneuver that lowers the probability of collision |
 | A satellite failure | Space the rest of the plane evenly again |
 
-## 3. What code already does
-
-No AI is needed for any of this, at 6 satellites or at 50:
+Everything else is done by code, at 6 satellites or at 50. It:
 
 - works out each orbit from tracking, and the drag from how fast the orbits decay;
 - forecasts 7 days ahead;
@@ -59,9 +63,11 @@ No AI is needed for any of this, at 6 satellites or at 50:
 Code stops at the edge of what it was written for. It then holds the satellite, raises a flag and
 waits. It does not read notices at all, so it burns on days when it was told not to.
 
-## 4. What the AI does
+More: [the tools and the automation](docs/automation.md), and [the events that code cannot handle](docs/events.md).
 
-The AI takes the operator's seat: the same board, the same commands, the same safety limits. It
+## The AI takes the seat
+
+The AI gets the same board, the same commands and the same safety limits as a person would. It
 reads and chooses. Code calculates every number and checks every choice.
 
 ![One day in seven steps, in two columns: code plans the routine and writes the board, the operator reads it, code calculates what a command would do, the operator chooses, code checks the safety limits and flies the next day; a person is asked when the rules do not cover the case](figures/front_who_does_what.png)
@@ -82,9 +88,29 @@ keeps the fleet in place, but it cannot read. In the six-satellite campaign of r
 mitigation threshold. Careful written answers did neither.
 
 **What the AI is not there to do:** calculate. No number that it writes is used. It cannot go around a safety limit, and it
-commands no real satellite. What it is told is in [its rule book](docs/rule_book.md).
+commands no real satellite.
 
-## 5. How the AI has done
+More: [the rule book](docs/rule_book.md), which is what the AI is told, word for word.
+
+## Choosing the AI
+
+Nine language models were tried, all small enough to run on one desktop. Each first sat the practice questions of
+a written exam on reading the board and following the rules, and four sat the exam itself. Seven went on to fly.
+
+- **Those that fit the graphics card fall short.** They miss satellites or pick a dangerous option.
+- **Those that judge well do not fit it.** They run partly from ordinary memory, which is slower.
+- **Muse Glimmer 1.5 30B is chosen.** It is slow, and it is the only one whose two test flights missed nothing
+  but the spacing of the plane after a failure, which no model had a command for.
+- **Qwen 4 35B is kept as the quick one.** It flew the first test below.
+
+More: [the exam](docs/exam.md) with a practice question and the pass marks, and [choosing the model](docs/choosing_the_model.md)
+with every model, its result, its maker and its licence.
+
+## The tests
+
+Each test is flown in simulation with six satellites, and judged against limits fixed beforehand.
+
+### Test 1: twelve campaigns of 90 days
 
 ![Two rows of six flights; in the campaign with written rules the first seed has a forbidden burn on day 36, in the campaign of events held back the sixth has one on day 40, and the other ten have none](figures/operator_flights.png)
 
@@ -95,62 +121,71 @@ computer.*
   threshold.
 - **It matched careful answers.** On five of the six flights with written rules it scored the same as the written
   answers on every mark.
-- **It let a satellite burn on a forbidden day twice.** Once it gave the right reason and took the wrong option, which is a
-  habit and not an accident. Once it counted a day wrong.
-- **A second version has not passed either.** On paper it did little better, and the slip it made there came back
-  at 50 satellites.
+- **It let a satellite burn on a forbidden day twice.** The limit is none, so **it did not pass**. Once it gave the right reason
+  and took the wrong option, which is a habit and not an accident. Once it counted a day wrong.
+- **A second version has not passed either.** On paper it did little better.
 
-[The AI operator](docs/ai_operator.md) shows the flights and both mistakes.
+More: [the flights and both mistakes](docs/ai_operator.md).
 
-### A lost satellite and a breakup in one campaign
+### Test 2: a breakup near the fleet
+
+![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](figures/operator_breakup.png)
+
+*What Muse Glimmer commanded on each day of four flights of twelve days.*
+
+Pieces of a broken-up rocket body cross the plane. At first two of the orbits are too poor to say how close they pass. The AI held still
+and asked for more tracking on every day that needed it. When other pieces came on good orbits, it moved the satellite in their way. **It
+passed on all four flights.** It is a short case, one story told four times, with a written rule for it.
+
+More: [the breakup, and what it does not show](docs/ai_operator.md#a-breakup-near-the-fleet).
+
+### Test 3: a lost satellite and a breakup in one campaign
 
 ![Four flights of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each flight; two or three spans in which maneuvers are forbidden](figures/operator_campaign_l.png)
 
-*What Muse Glimmer 1.5 30B, the model chosen since, decided in four flights of 60 days with six satellites. The moves that code sends are left out.*
+*What Muse Glimmer decided in four flights of 60 days. The moves that code sends are left out.*
 
 One satellite is lost, the others move to close the gap, and a rocket body breaks up. The AI saw the loss on the first day and chose to space the plane
 again. It asked for tracking of a piece that looked harmless, found that it was dangerous, and moved the satellite away. It
 kept every instruction not to maneuver. **It passed on all four flights.**
 
 The seeds were picked because they show the case, and it had written rules for both events. It also made one slip that
-no mark catches. [The page of the AI operator](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign) has the marks and the limits.
+no mark catches.
 
-### A breakup near the fleet
+More: [the marks and the limits of this test](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign).
 
-![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](figures/operator_breakup.png)
+### Practice: 50 satellites
 
-*What Muse Glimmer commanded on each day of four flights of twelve days, its first flights of record.*
-
-Pieces of a broken-up rocket body cross the plane. At first two of the orbits are too poor to say how close they pass. The AI held still
-and asked for more tracking on every day that needed it. When other pieces came on good orbits, it moved the satellite in their way. **It
-passed on all four flights.** It is a short case, one story told four times, with a written rule for it.
-[The page of the AI operator](docs/ai_operator.md#a-breakup-near-the-fleet) says what it does not show.
-
-## 6. Which AI
-
-Nine language models were tried, all small enough to run on one desktop. Each first sat the practice questions of
-[a written exam](docs/exam.md) on reading the board and following the rules, and four sat the exam itself. Seven went on to fly.
-
-- **Those that fit the graphics card fall short.** They miss satellites or pick a dangerous option.
-- **Those that judge well do not fit it.** They run partly from ordinary memory, which is slower.
-- **Muse Glimmer 1.5 30B is chosen.** It is slow, and it is the only one whose two test flights missed nothing
-  but the spacing of the plane after a failure, which no model had a command for. Its
-  flights of record are the two tests above.
-- **Qwen 4 35B is kept as the quick one.** It flew the twelve campaigns above.
-
-[Choosing the model](docs/choosing_the_model.md) has every model, its result, its maker and its licence.
-
-## 7. The AI at 50
-
-Both have flown the 50 once, for practice: two planes of 25, flown one after the other. Muse Glimmer met every limit, with the same
+Both models have flown the 50 once, for practice: two planes of 25, flown one after the other. Muse Glimmer met every limit, with the same
 results as the written answers. Qwen 4 let one satellite burn on a forbidden day and met the rest. The largest board held 25 satellites, not
 50.
-[The page of the fleet of 50](docs/fleet_of_50.md#the-ai-at-50) has the numbers.
 
-## 8. Work in hand
+More: [the AI at 50](docs/fleet_of_50.md#the-ai-at-50).
 
-- **One board of 50.** The AI reads both planes on one page and answers the whole day at once. No
-  model has read such a board so far.
+## What comes after: two seats
+
+In the tests above the AI was handed the list of pieces after a breakup. In a real breakup somebody has to make that list, and
+it gets better by the hour. So the test that follows is a breakup told as a timeline, with two operators.
+
+| Seat | What it does |
+|---|---|
+| Space domain awareness operator | Sees the breakup. Publishes an orbit file of the pieces every 6 hours, and says how uncertain each orbit is. Decides which pieces get more tracking |
+| Fleet operator | Reads each file. Runs the conjunction assessment with the project's own tool, asks for tracking, and commands avoidance maneuvers |
+
+The same AI is to sit in both seats, with no shared memory. The two never talk: an orbit file goes one way, and a request for
+tracking comes back. The case is 14 days with six satellites and 20 large pieces, some aimed to pass within 20 m.
+
+- **What exists.** The pieces, the orbit files and the fleet's side are built, and have flown without an AI on trial flights.
+  With careful written answers every pass that can be judged in time is avoided. Some passes cannot be judged in time by anyone.
+- **What does not.** The AI's pages for either seat. No AI has flown it, and no result is shown.
+- **The order.** The AI takes the fleet operator's seat first, then the other seat, then both. A test on paper comes before each
+  flight.
+- **What it does not examine.** No sensor is simulated. How many pieces are counted and how good their orbits are follow a
+  stated schedule. The objects are invented, in a private simulation.
+
+Also in hand: one board of 50, where the AI reads both planes on one page. No model has read such a board so far.
+
+As everywhere in this study, the AI supports a decision and commands no real satellite.
 
 ## What is not shown
 
@@ -164,32 +199,17 @@ results as the written answers. Qwen 4 let one satellite burn on a forbidden day
   neighbour within 1 km in 5 of 6 campaigns, and
   [nothing looks for it](docs/fleet_of_50.md#the-failed-satellite).
 
-## The six-satellite mission at a glance
-
-| Quantity | Value | Kind |
-|---|---|---|
-| Satellites | 6 | accepted |
-| Orbital planes | 1 | accepted |
-| Target mean semi-major axis | 6,928.137 km | accepted |
-| Inclination | 97.593 deg | calculated |
-| Local time of the descending node | 10.5 h | sourced |
-| Semi-major axis control box half-width | 50.0 m | assumption |
-| Phasing tolerance | 0.5 deg | assumption |
-| Mass at start of life | 110.0 kg | sourced |
-| Thrust | 4.0 N | assumption |
-| Propellant load | 9.31 kg | calculated |
-
 ## The detail
 
-| Page | Content |
+| Page | What is in it |
 |---|---|
-| [The AI operator](docs/ai_operator.md) | The twelve flights, the two mistakes, and version 2 |
+| [The AI operator](docs/ai_operator.md) | Every test the AI has flown, with its marks, its mistakes and its limits |
 | [Choosing the model](docs/choosing_the_model.md) | Nine models compared: practice, exam and test flights |
 | [The exam](docs/exam.md) | What is asked, one practice question, the pass marks |
 | [The operator's rule book](docs/rule_book.md) | What the AI is told, word for word |
-| [The fleet simulator](docs/simulator.md) | The true-state simulator: force model, daily sequence, verification |
-| [The tools and the automation](docs/automation.md) | The operator side: tracking, seven tools, the daily procedure, the record and the daily board, verification against the simulator |
-| [Conjunction assessment and collision avoidance](docs/conjunctions.md) | A synthetic catalogue of other objects, the orbit fit and the probability of collision, avoidance by changing a raise, the commitment point past which a conjunction is flagged, the re-phasing planner, verification against the simulator |
-| [Events, operators and the scoreboard](docs/events.md) | Events outside the scope of the automation, an operator's commands and the safety limits on them, three operators flown on six seeds, the scoreboard, the pass marks for an AI operator, verification |
-| [A fleet of 50 on two orbital planes](docs/fleet_of_50.md) | A study beside the mission: what the automation absorbs and what reaches the operator in a day at 50 satellites, against six; a failed satellite that passes its neighbours; the AI on two planes of 25 |
+| [A fleet of 50 on two orbital planes](docs/fleet_of_50.md) | What code absorbs and what reaches the operator at 50 satellites, and the AI on two planes of 25 |
+| [Events, operators and the scoreboard](docs/events.md) | The events that code cannot handle, the commands and safety limits, the scoreboard and the pass marks |
+| [Conjunction assessment and collision avoidance](docs/conjunctions.md) | The catalogue of other objects, the probability of collision, and how a raise is changed to avoid one |
+| [The tools and the automation](docs/automation.md) | Tracking, the seven tools, the daily procedure and the daily board |
+| [The fleet simulator](docs/simulator.md) | The six-satellite mission in numbers, the force model and its verification |
 | [Notice](NOTICE.md) | What this repository contains, rights, references |
