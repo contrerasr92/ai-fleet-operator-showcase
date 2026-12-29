@@ -100,7 +100,8 @@ favours every other model. It does not rank them.
 
 The choice rests on little: two test flights with six satellites, one practice flight with 50, and
 the questions about notices for one campaign of six. After the choice it flew [a breakup near the
-fleet](ai_operator.md#a-breakup-near-the-fleet), its first flights of record, and passed on all four.
+fleet](ai_operator.md#a-breakup-near-the-fleet), its first flights of record, and passed on all four. It then passed
+[a harder campaign](ai_operator.md#a-failure-and-a-breakup-in-one-campaign), with a lost satellite and a breakup, on all four flights.
 
 Speed matters less than it seems. A real operator answers one board a day, and either model can. It
 matters here because a simulated campaign asks for 90 days of answers in a row.

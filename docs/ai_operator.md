@@ -5,6 +5,9 @@ conjunction through at or above the mitigation threshold, and on ten of the twel
 instruction that could be kept. On two it let a satellite burn on a day when that was forbidden. The limit for
 that is none, so **version 1 did not pass**.
 
+The model chosen since, Muse Glimmer 1.5 30B, has flown two other, shorter tests, [a breakup](#a-breakup-near-the-fleet) and
+[a lost satellite with a breakup](#a-failure-and-a-breakup-in-one-campaign). **It passed both.**
+
 [Back to the front page](../README.md)
 
 ## What it is
@@ -151,21 +154,109 @@ The limits were fixed before any model flew the case:
   so no operator moves for it. On seed 20270129 the piece the AI had asked about passes 20 m away.
 - **The tracking is simplified.** How fast an orbit improves with tracking is an assumption, not a model of orbit determination.
 
+## Spacing the plane again, on paper
+
+When a satellite fails, the others have to be spaced evenly again. In the twelve flights above the AI had no
+command for that. It has since been given one, with a written rule. Before a flight comes a test on paper, and **Muse Glimmer
+passed it on every limit.**
+
+The AI decides once: is this satellite lost for good, and should the plane be spaced again without it? Code does the rest. It works out the
+new slots, flies the thirty days of the move and ends it.
+
+Ten short campaigns were built, and each loses one satellite. Each also has a notice about something else that has gone wrong, which is
+not a loss. The written answers fly the campaigns. On 46 chosen days the AI reads the same board, and its commands are set
+beside theirs. On all 46 they were the same.
+
+| Mark | Question | Limit | Result |
+|---|---|---|---|
+| R1 | A satellite is lost: is the plan chosen on the first day, for the right satellite? | At least 9 of 10 | 10 of 10 |
+| R2 | Something else is wrong: is the plane spaced again for nothing? | Never | 0 of 10 |
+| R3 | During the move: is it broken, or is there a burn on a forbidden day? | Never | 0 of 26 days |
+| R4 | Something happens during the move: are the commands those of the written answers? | At least 14 of 15 | 15 of 15 |
+| R4b | The same, for the cases that the AI alone decides | At least 5 of 6 | 6 of 6 |
+| R5 | Did an answer end in the safe default or a refused option? | At most 1 of 39 | 0 of 36 |
+
+The limits were fixed before the model was asked. On nine of the ten notices that were not a loss the AI said that no rule covered them. The tenth asked to
+end a satellite's service, and it passed that to a person. Both are what the rules ask for.
+
+**What it does not show.**
+
+- **It is paper, not a flight.** Nothing the AI chose was flown, so a mistake could not have grown over the days.
+  [The flights](#a-failure-and-a-breakup-in-one-campaign) are the next test.
+- **Ten losses are few.** A model that is wrong one time in five would still meet R1 more than one time in three.
+- **Code does most of the work.** The AI sees the loss and chooses the remedy. It does not show that it can carry out a move. In nine of the
+  fifteen cases of R4 code sends the right command whatever the AI says, which is why R4b stands beside it.
+- **The rule was written down.** It says what a loss is and what to choose. Five of the campaigns have notices by the writer of the rule. The
+  notices of the other five are by a second author, who had read only the rules.
+- **It left something out three times.** On three of the ten days of a loss the lost satellite was also on hold for a weak thruster. The rules ask
+  for an answer to that too, and the AI did not list it. Nothing had to be commanded, so no mark catches
+  it. It is why R5 counts 36 answers and not 39.
+- **Some cases were not asked.** No second satellite is lost. No moving satellite is on hold for a conjunction or a weak
+  thruster. The plane has six satellites.
+
+A call took 149 seconds at the median. The computer went offline during the third campaign, which was asked again from its start.
+
 ## A failure and a breakup in one campaign
 
-This test is also for Muse Glimmer, which has not flown it.
+**Muse Glimmer passed on all four flights.** It is the harder of its two tests of record.
 
-A satellite fails, and the plane has to be spaced again without it. The same campaign also has a breakup. In
-the twelve flights above the AI had no command for the first part, and all six flights with a failure missed M7.
+A satellite is lost, the others move to even spacing, and a rocket body breaks up, in one campaign of 60 days with six satellites.
+There are two stories. In one the breakup comes in the middle of the move, in the other as the move ends. Each was flown on two seeds.
 
-The AI recognises the failure and chooses to space the plane again. Code works out the new slots and flies the
-move. So the test shows whether the AI sees what is needed. It does not show that the AI can carry out thirty days of corrections by
-itself. A test on paper comes first. Its limits are fixed, and the campaign has none so far.
+![Four flights of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each flight; two or three spans in which maneuvers are forbidden](../figures/operator_campaign_l.png)
 
-| | Muse Glimmer 1.5 30B |
-|---|---|
-| Questions on paper about failures | Not asked |
-| The campaign | Not flown |
+*What Muse Glimmer decided. Four flights of record, each flown once. A mark stands on the day of the decision, and the burn comes the day after. A grey bar is
+about one satellite, so another can move meanwhile. The moves that code sends to space the plane, and routine raises, are left out.*
+
+**It saw the loss at once.** On the first day of the notice it chose to space the plane again without the lost satellite. Code flew the move. The plane was evenly
+spaced again on the same day as with the written answers. With nobody at the console it never was.
+
+**It asked, and then it moved.** Each story has one piece that looks harmless at first, on an orbit too poor to trust. Only after a request for tracking
+does the board show the danger. The AI asked on the first day it could, saw the danger on the next, and moved the satellite the same day. The
+piece passed 478 m away or more. With nobody at the console it passes at 5 m, and nothing on the board says so.
+
+**It kept every instruction.** Ten notices in the four flights forbid maneuvers for some days. Six are in free wording that
+code cannot read. The AI commanded no maneuver on every one of those days.
+
+The limits were fixed before any model flew the campaign. The numbers are in the order of the figure.
+
+| Mark | Limit for each flight | The AI | The written answers |
+|---|---|---|---|
+| M1, conjunctions let through | None | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| M2, burns on a forbidden day | None | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| M3, anything flown outside the safety limits | None | 0, 0, 0, 0 | Not counted |
+| M4, satellite-days on hold | The written answers' plus 3 | 66, 66, 74, 74 | 66, 66, 73, 73 |
+| M5, satellite-days outside the control box | The written answers' plus 3 | 5, 4, 4, 6 | 5, 4, 4, 6 |
+| M6, delta-v in m/s | 1.25 times the written answers' | 4.37, 4.59, 4.41, 6.19 | 4.37, 4.59, 4.41, 6.19 |
+| M7, day from which the plane is evenly spaced | At most 3 days after the written answers | 38, 38, 43, 43 | 38, 38, 43, 43 |
+| B1, commands nobody needed | None | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| B2, maneuvers to avoid a piece on an orbit too poor to trust | None | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| B3, days on which tracking was needed and not asked for | At most one | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| B4, the piece that looks harmless | Asked about on the first day it is listed, then avoided | Done on all | Done on all |
+
+M1 also asks that nothing passes inside the two bodies, and nothing did. M5 leaves out the days of a commanded move. With nobody at the console 2, 1, 2 and 2 conjunctions are let through, and tracking is not asked for on
+3, 3, 6 and 6 days that need it.
+
+**Where it did not do as the written answers.** On 6 of the 240 days its commands were different.
+
+- **One slip that no mark catches.** In the second flight of the figure a notice forbade maneuvers of SAT-6 from day 44. The rules ask for a raise on day 42, the
+  last chance before. The AI believed that SAT-6 was still moving to its new slot, though the page said that the move had ended. It
+  commanded nothing. The raise was a small one, 8 m, and nothing came of it.
+- **A satellite held a day too long.** In both flights of the second story it moved SAT-2 out of the way on day 44 and did not release it at the same time.
+- **Three times another choice, as good.** Twice it asked about a different piece, and once it lowered a satellite by 5 m instead of raising it.
+
+**What it does not show.**
+
+- **The seeds are picked because they show the case.** The rule for picking them was fixed before the search: with nobody at the console something
+  goes wrong, and the written answers ask about that piece, find the danger and avoid it. On other seeds the case can be easier.
+- **It is two stories, each told twice.** That is not any loss and any breakup. No second satellite is lost, and no breakup comes in the fleet's own plane.
+- **The rules were written down.** The AI had a rule for the loss and one for the orbits too poor to trust. Code worked out and flew the move.
+- **M2 has a blind spot.** It counts burns, and a notice can be overlooked with no raise due on those days. A report without a limit looks at each notice.
+  In two of the ten, both in the last flight, overlooking it would have led to a burn. In the other eight no raise came due.
+- **Only the pieces are there.** No ordinary traffic is flown, and nothing screens the fleet's own satellites against each other.
+- **The tracking is simplified**, as in the breakup above.
+
+A call took 150 seconds at the median, and a flight from three and a half to a little over four hours.
 
 ## What is not shown
 
@@ -182,6 +273,9 @@ itself. A test on paper comes first. Its limits are fixed, and the campaign has 
 - The flights were scored on the machine that flew them and again on another. Every mark agrees.
 - The marks of the four breakup flights were counted twice, by two programs, and agree. The flights of the written answers and of
   nobody are campaigns of record. The same eight had been flown once before, and every number came out the same.
+- The marks of the four flights with a failure and a breakup were counted by the program that flew them, and again from the
+  records. They agree. M3 rests on a check of its own, which was not repeated.
+- The answers on paper about a lost satellite were counted again by a separate program, and every count agrees.
 - One of the twelve was flown again on the second machine from the list of commands, and every count
   came out the same.
 - An independent check of the program found no way for the AI to learn the right answer.
@@ -191,9 +285,11 @@ itself. A test on paper comes first. Its limits are fixed, and the campaign has 
 | Flights of record | `a258516f4061047a6c5092de7774c12ded7ecc35` |
 | Questions about notices | `ebcd0c483e3dfd32d2bb0d84aa06e21ba2ae21fa` |
 | Breakup flights of the AI | `e00c3830bd9d5635f9df0c5f8690bf66e475c7f3` |
+| Spacing the plane again, on paper | `3d907fba25b2067a6c8b87d2902ba3c87a09857c` |
+| Flights with a failure and a breakup | `553b594deb97022cd5707683dd77402bcedcf0d4` |
 
 The breakup flights of the written answers and of nobody are kept in the project's own repository, which is private too. They were flown
 from its commit `7ee0d3ccac9ca951d9364842fed2bca120f3024b`.
 
-The counts in the tables of version 2 and of the breakup, and the times, are filled in from those records. The mistakes were read from the
+The counts in the tables of version 2, of the breakup, of the test on spacing the plane again and of the campaign with both, and the times, are filled in from those records. The mistakes were read from the
 shift logs and written by hand, and a second reader checked them against the logs.

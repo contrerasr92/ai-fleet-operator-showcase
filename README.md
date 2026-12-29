@@ -5,10 +5,10 @@ instruction, or deal with an event it was not written for. That part goes to an 
 grows with the fleet. This study asks whether an AI, a language model small enough to run on a
 desktop computer with no cloud service, can take that seat.
 
-**Where it stands, 28 December 2026.** The AI has taken the seat in simulation. It flew six
+**Where it stands, 29 December 2026.** The AI has taken the seat in simulation. It flew six
 satellites through twelve campaigns of 90 days. It did well and did not pass: on two of the twelve
-it let a satellite burn on a day when that was forbidden, and the limit is none. The model chosen since has passed its first test, a
-breakup near the fleet.
+it let a satellite burn on a day when that was forbidden, and the limit is none. The model chosen since has passed
+two other, shorter tests: a breakup near the fleet, and a lost satellite and a breakup in one campaign.
 
 ## 1. From 6 to 50 satellites
 
@@ -73,7 +73,7 @@ applied. Nobody sat behind the AI to answer it.*
 |---|---|
 | More notices to read | Turn plain words into the right action on the right satellite. At 50 satellites, instructions are the largest cause of answers on ordinary days: 32 in 90 days |
 | A board to read every day, often with nothing on it | Read it in full each day, and say when nothing is needed |
-| Many satellites that need an answer at once | Work through all of them the same day. Not there so far: the AI has no command to space a plane again after a failure |
+| Many satellites that need an answer at once | After a failure, see that a satellite is lost and choose to space the plane again. Code works out and flies the move |
 | Cases the rules do not cover | Say so, and ask a person |
 
 **Why not one more line of code?** That was tried. A rule that releases every held satellite
@@ -102,11 +102,24 @@ computer.*
 
 [The AI operator](docs/ai_operator.md) shows the flights and both mistakes.
 
+### A lost satellite and a breakup in one campaign
+
+![Four flights of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each flight; two or three spans in which maneuvers are forbidden](figures/operator_campaign_l.png)
+
+*What Muse Glimmer 1.5 30B, the model chosen since, decided in four flights of 60 days with six satellites. The moves that code sends are left out.*
+
+One satellite is lost, the others move to close the gap, and a rocket body breaks up. The AI saw the loss on the first day and chose to space the plane
+again. It asked for tracking of a piece that looked harmless, found that it was dangerous, and moved the satellite away. It
+kept every instruction not to maneuver. **It passed on all four flights.**
+
+The seeds were picked because they show the case, and it had written rules for both events. It also made one slip that
+no mark catches. [The page of the AI operator](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign) has the marks and the limits.
+
 ### A breakup near the fleet
 
 ![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](figures/operator_breakup.png)
 
-*What Muse Glimmer 1.5 30B, the model chosen since, commanded on each day of four flights with six satellites.*
+*What Muse Glimmer commanded on each day of four flights of twelve days, its first flights of record.*
 
 Pieces of a broken-up rocket body cross the plane. At first two of the orbits are too poor to say how close they pass. The AI held still
 and asked for more tracking on every day that needed it. When other pieces came on good orbits, it moved the satellite in their way. **It
@@ -121,8 +134,8 @@ Nine language models were tried, all small enough to run on one desktop. Each fi
 - **Those that fit the graphics card fall short.** They miss satellites or pick a dangerous option.
 - **Those that judge well do not fit it.** They run partly from ordinary memory, which is slower.
 - **Muse Glimmer 1.5 30B is chosen.** It is slow, and it is the only one whose two test flights missed nothing
-  but the spacing of the plane after a failure, which no model had a command for. Its first
-  flights of record are the breakup above.
+  but the spacing of the plane after a failure, which no model had a command for. Its
+  flights of record are the two tests above.
 - **Qwen 4 35B is kept as the quick one.** It flew the twelve campaigns above.
 
 [Choosing the model](docs/choosing_the_model.md) has every model, its result, its maker and its licence.
@@ -138,9 +151,6 @@ results as the written answers. Qwen 4 let one satellite burn on a forbidden day
 
 - **One board of 50.** The AI reads both planes on one page and answers the whole day at once. No
   model has read such a board so far.
-- **Spacing a plane again after a failure.** The AI has no rule and no command for it. Both are in preparation, and are to be
-  tested on paper before a flight.
-- **A harder campaign.** A satellite fails and a breakup comes in the same campaign. No model has flown it.
 
 ## What is not shown
 
