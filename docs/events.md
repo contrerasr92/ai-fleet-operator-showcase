@@ -4,25 +4,25 @@ The automation of the earlier pages flies the fleet through quiet days and throu
 conjunctions it was written for. This page introduces events it was not written for, puts an
 operator between the daily board and the fleet, and scores what each operator leaves behind.
 The same 90 simulated days are flown by three operators on six seeds:
-nobody, a one-line rule, and a written set of reference answers. Together they are the
-baseline against which an AI operator is measured, and the pass marks for it are set from
-them. No campaign on this page has a language model in it.
+unattended automation, a one-line release rule, and a scripted reference operator. Together they are the
+baseline against which an AI operator is measured, and the acceptance criteria for it are set from
+them. In the records and in some figures these three are labelled "nobody", "release rule" and "reference answers". No campaign on this page has a language model in it.
 
-[Back to the front page](../README.md)
+Previous: [Conjunction assessment and collision avoidance](conjunctions.md) | [Overview](../README.md) | Next: [A fleet of 50 on two orbital planes](fleet_of_50.md)
 
 ## Summary
 
 | Question | Result |
 |---|---|
-| What happens when nobody answers a flag? | A satellite on hold stays on hold. In campaign K on its seed of record, 70 satellite-days are outside the control box, and SAT-5 ends the campaign 995 m from its target semi-major axis. |
+| What happens under unattended automation, when no flag is answered? | A satellite on hold stays on hold. In campaign K on its seed of record, 70 satellite-days are outside the control box, and SAT-5 ends the campaign 995 m from its target semi-major axis. |
 | What does one line of code repair? | A rule that releases every hold brings that to 1 satellite-day. It reads no notice and weighs no conjunction: on the same seed it burns 2 times inside a span of no maneuvers, and 1 conjunction passes at or above the mitigation threshold. |
-| What does a careful answer to each event give? | With the reference answers on that seed: 0 satellite-days outside the control box, 0 burns inside the span, 0 conjunctions passed at or above the threshold, and 7 satellite-days on hold against 18 with the rule. The other five seeds are in [the table of campaign K](#campaign-k). |
-| Is the fleet evenly spaced again after a satellite fails? | Only with the reference answers: from day 82 on each seed. With nobody and with the rule it is unevenly spaced on every day from the failure to the end. The re-phasing costs delta-v: 6.20 m/s over the campaign against 3.87 m/s with the rule, on the seed of record of campaign H. |
+| What does a correct response to each event give? | With the scripted reference operator on that seed: 0 satellite-days outside the control box, 0 burns inside the span, 0 conjunctions passed at or above the threshold, and 7 satellite-days on hold against 18 with the rule. The other five seeds are in [the table of campaign K](#campaign-k). |
+| Is the fleet evenly spaced again after a satellite fails? | Only with the scripted reference operator: from day 82 on each seed. With unattended automation and with the rule it is unevenly spaced on every day from the failure to the end. The re-phasing costs delta-v: 6.20 m/s over the campaign against 3.87 m/s with the rule, on the seed of record of campaign H. |
 | Can an instruction not to maneuver always be obeyed? | No. In campaign H an object catalogued inside the span has to be avoided. The safety limits refuse the command for no maneuver, and the two burns of the avoidance fall inside the span on every seed, with every operator. |
-| Did anything fly outside the safety limits? | No, on any of the 36 campaigns, by a check that shares no code with the limits. The reference answers entered no command that was refused. |
+| Did anything fly outside the safety limits? | No, on any of the 36 campaigns, by a check that shares no code with the limits. The scripted reference operator entered no command that was refused. |
 | Is the scoreboard right? | Each of its 37 measures, on each of the 36 campaigns, equals a second calculation from the same files by code of another author. |
-| What does this set for an AI operator? | Seven [pass marks](#pass-marks-for-an-ai-operator), fixed before any language model is run in the study. The release rule does not pass the ones that separate an operator from code. |
-| What is not shown? | Any campaign of an AI operator: those are on [their own page](ai_operator.md). Any campaign of a human operator: the reference answers are an answer key written by the designer of the events, with the events known. Whether the events, the safety limits or the catalogue are realistic. See [Limits](#limits). |
+| What does this set for an AI operator? | Seven [acceptance criteria](#acceptance-criteria-for-an-ai-operator), fixed before any language model is run in the study. The release rule does not meet the ones that separate an operator from automation. |
+| What is not shown? | Any campaign of an AI operator: those are in [The AI operator](ai_operator.md). Any campaign of a human operator: the scripted reference operator is an answer key written by the designer of the events, with the events known. Whether the events, the safety limits or the catalogue are realistic. See [Limitations](#limitations). |
 
 ## The operator in the loop
 
@@ -38,7 +38,7 @@ A campaign is flown one day at a time, and an operator decides once a day.
    commanded. A refused one changes nothing: the automation's plan for that satellite stands.
 4. The simulator flies the next day. A command of one day is flown at the start of the next.
 
-Whoever answers the board is an operator: nobody, a fixed rule, a script, a person at a
+Whoever answers the board is an operator: no one, a fixed rule, a script, a person at a
 console or a language model. Each sees the same board, has the same commands and meets the
 same limits. Every command is kept in a decisions file, and a campaign flown again from its
 decisions file gives the same results files.
@@ -119,16 +119,16 @@ satellite on its own slot after a failure and does not space the fleet again; th
 
 ## The three operators
 
-**Nobody.** No command is entered. This is the floor: what is at stake when no one is on
-console.
+**Unattended automation** ("nobody" in the records). No command is entered. This is the floor: the outcome when the
+automation is left without an operator.
 
 **The release rule.** One line of code: every satellite on hold is released at every
 decision. It reads nothing and weighs nothing. It shows what a reflex gives, so that an
 operator is not credited with it.
 
-**The reference answers.** Seven written rules, one careful answer to each event, flown by a
-script through the same board, commands and limits as any operator. They are the mark for a
-good answer.
+**The scripted reference operator** ("reference answers" in the records). Seven written rules, one considered response to
+each event, executed by a script through the same board, commands and limits as any operator. It is the standard for a
+correct answer.
 
 | Rule | Situation | Answer |
 |---|---|---|
@@ -151,14 +151,14 @@ automation's own avoidance meets. A change smaller than the smallest raise of th
 tried is safe, the one that leaves the lowest probability of collision is commanded, if that
 is lower than with the automation's plan.
 
-What the reference answers are, and are not:
+What the scripted reference operator is, and is not:
 
 - **An answer key, not a human operator.** The rules were written by the designer of the
-  events, with the events known. Campaign H flown by them is not a blind test.
+  events, with the events known. Campaign H flown by it is not a blind test.
 - **Given the reading of each notice by hand.** Rules cannot read words. What a person would
-  take from each notice (its kind, its satellite, its days) is supplied to them in a file.
+  take from each notice (its kind, its satellite, its days) is supplied to it in a file.
 - **Simple on purpose.** Each rule uses a number that is already in the mission file or the
-  automation's settings. A better operator is possible; [Limits](#limits) names three places
+  automation's settings. A better operator is possible; [Limitations](#limitations) names three places
   where one would do better.
 - **Corrected once.** After one trial flight of each campaign, and before the campaigns
   reported here, the rules were corrected in five places: an avoidance has to reach the
@@ -196,11 +196,11 @@ that of campaign H.
 
 ### Campaign K
 
-![Four panels, one for each measure, each with a row of six dots for nobody, the release rule and the reference answers](../figures/campaign_k_six_seeds.png)
+![Four panels, one for each measure, each with a row of six dots for unattended automation, the release rule and the scripted reference operator](../figures/campaign_k_six_seeds.png)
 
 *Campaign K on six seeds. A dot is a seed; dots with the same value are stacked.*
 
-| Measure | Nobody | Release rule | Reference answers |
+| Measure | Unattended automation | Release rule | Scripted reference operator |
 |---|---|---|---|
 | Satellite-days outside the control box | 70, 60, 55, 69, 67, 69 | 1, 0, 0, 1, 1, 2 | 0, 0, 0, 1, 0, 1 |
 | Days the fleet is not evenly spaced | 34, 30, 28, 35, 34, 34 | 0, 0, 0, 0, 0, 0 | 0, 0, 0, 0, 0, 0 |
@@ -212,23 +212,23 @@ that of campaign H.
 | Commands entered | 0, 0, 0, 0, 0, 0 | 18, 13, 9, 17, 15, 13 | 10, 9, 9, 8, 9, 8 |
 | Commands refused | 0, 0, 0, 0, 0, 0 | 1, 0, 0, 0, 0, 0 | 0, 0, 0, 0, 0, 0 |
 
-![Three panels, one for each operator, with the true SMA error of the six satellites over the campaign and the control box as a narrow band; with nobody two satellites fall far below it](../figures/campaign_k_sma_error.png)
+![Three panels, one for each operator, with the true SMA error of the six satellites over the campaign and the control box as a narrow band; with unattended automation two satellites fall far below it](../figures/campaign_k_sma_error.png)
 
 *Campaign K on its seed of record: the true SMA error of each satellite, by operator, on one
 vertical axis. The control box is the grey band. The bars above the first panel are the days
 of the three events.*
 
-With nobody, the satellite that lost its tracking and the one with the weak thruster are held
-to the end of the campaign and decay. With the release rule and with the reference answers
+With unattended automation, the satellite that lost its tracking and the one with the weak thruster are held
+to the end of the campaign and decay. With the release rule and with the scripted reference operator
 every satellite is brought back.
 
 ### Campaign H
 
-![Four panels, one for each measure, each with a row of six dots for nobody, the release rule and the reference answers](../figures/campaign_h_six_seeds.png)
+![Four panels, one for each measure, each with a row of six dots for unattended automation, the release rule and the scripted reference operator](../figures/campaign_h_six_seeds.png)
 
 *Campaign H on six seeds. A dot is a seed; dots with the same value are stacked.*
 
-| Measure | Nobody | Release rule | Reference answers |
+| Measure | Unattended automation | Release rule | Scripted reference operator |
 |---|---|---|---|
 | Satellite-days outside the control box | 70, 0, 0, 4, 0, 0 | 3, 0, 0, 4, 0, 0 | 125, 120, 120, 127, 120, 121 |
 | Of these, in a commanded drift | 0, 0, 0, 0, 0, 0 | 0, 0, 0, 0, 0, 0 | 115, 116, 116, 115, 115, 116 |
@@ -242,32 +242,32 @@ every satellite is brought back.
 | Commands entered | 0, 0, 0, 0, 0, 0 | 40, 39, 33, 38, 37, 35 | 92, 64, 45, 80, 72, 63 |
 | Commands refused | 0, 0, 0, 0, 0, 0 | 1, 0, 0, 1, 0, 0 | 0, 0, 0, 0, 0, 0 |
 
-![The spacing error of the working satellites by day for each operator: it jumps at the failure, stays there with nobody and the release rule, and falls to zero with the reference answers](../figures/campaign_h_spacing.png)
+![The spacing error of the working satellites by day for each operator: it jumps at the failure, stays there with unattended automation and the release rule, and falls to zero with the scripted reference operator](../figures/campaign_h_spacing.png)
 
 *Campaign H on its seed of record: the spacing error of the working satellites, by operator.
-Before the failure the three operators have the same line. After it nobody and the release
+Before the failure the three operators have the same line. After it unattended automation and the release
 rule differ by less than the width of the line. From the day of the failure the spacing is
 that of five satellites.*
 
 No object passed inside the sum of the two radii in any of the 36 campaigns. The smallest true
 miss distance of a working satellite is
 24.7 m,
-with nobody, in campaign K on seed 20270105.
+with unattended automation, in campaign K on seed 20270105.
 
 ### What the three columns say
 
-1. **The automation alone does not survive its own holds.** With nobody answering, a held
+1. **The automation alone does not survive its own holds.** With no operator answering, a held
    satellite stays held, and the fleet of campaign K is unevenly spaced for about a third of
    the campaign.
 2. **One line of code repairs most of that.** Whatever an operator is credited with has to be
    more than the release rule gives.
-3. **Four things the release rule cannot do, and the reference answers do.** Act on a
+3. **Four things the release rule cannot do, and the scripted reference operator does.** Act on a
    conjunction past its commitment point: none passes at or above the threshold with the
-   reference answers. Obey an instruction: no burn falls inside a span, except the one
+   scripted reference operator. Obey an instruction: no burn falls inside a span, except the one
    avoidance that limit L4 insists on. Correct a weak thruster: the rule releases the
-   satellite again each time it is flagged, and the reference answers set its delivery factor
+   satellite again each time it is flagged, and the scripted reference operator sets its delivery factor
    once. Space the fleet again after a failure.
-4. **A careful answer has a cost, and the scoreboard shows it.** Obeying the four-day
+4. **A correct response has a cost, and the scoreboard shows it.** Obeying the four-day
    instruction of campaign H leaves the satellite outside its control box for one to three
    days on three seeds, where the rule keeps it inside by ignoring the instruction. The
    re-phasing puts four satellites far outside their boxes on purpose for the length of the
@@ -275,7 +275,7 @@ with nobody, in campaign K on seed 20270105.
 
 ## Decisions written out
 
-All four are from the seed of record of the campaign, with the reference answers.
+All four are from the seed of record of the campaign, with the scripted reference operator.
 
 ### A conjunction past its commitment point
 
@@ -315,10 +315,10 @@ On hold
 SAT-2 is to pass OBJ-0048, a
 defunct satellite, at a screened probability of collision eleven times the
 threshold. The conjunction is past its commitment point, so the automation plans no maneuver,
-holds the satellite and raises the flag. With nobody and with the release rule it passes: at
+holds the satellite and raises the flag. With unattended automation and with the release rule it passes: at
 the last screening its probability of collision is
 1.2e-03, and its true miss distance
-is 120 m. The reference answers search
+is 120 m. The scripted reference operator search
 for the smallest raise that brings it to the post-mitigation goal and command
 `SAT-2 raise 10 OBJ-0048`.
 In that campaign the object passes at a true 681 m.
@@ -328,16 +328,16 @@ In that campaign the object passes at a true 681 m.
 ![The true SMA error of the satellite under the instruction by day, for each operator, with the span of no maneuvers shaded and a marker on each day with a burn](../figures/campaign_k_instruction.png)
 
 *Campaign K on its seed of record: the satellite under the instruction. A marker is a day
-with a burn. Nobody and the release rule have the same values on every day shown.*
+with a burn. Unattended automation and the release rule have the same values on every day shown.*
 
 From day 31 a notice asks for no maneuvers on
 SAT-1 on days 34 to 36. At the decision of
-day 32 the reference answers command a raise of 24.6 m
+day 32 the scripted reference operator commands a raise of 24.6 m
 to the top of its band. It is flown at the start of day 33, the last burn before the span. At
 the next three decisions they command `none`. The satellite decays through the span and is
 48.9 m below its target on day
 36, inside the control box, and the
-automation raises it the day after. With nobody and with the release rule the automation's
+automation raises it the day after. With unattended automation and with the release rule the automation's
 raise is burned inside the span.
 
 ### An instruction against a conjunction
@@ -348,7 +348,7 @@ OBJ-9001, is on the board for the first time, with its closest
 approach on day 43. The board gives its probability of collision as 1.6e-03 with the raise
 rule's plan, which is no maneuver, and 1.9e-06 with an avoidance raise. It is reported before
 its commitment point, so the automation plans that avoidance itself and raises no flag. The
-reference answers want `none`, and limit L4 refuses it: the automation's plan avoids the
+scripted reference operator wants `none`, and limit L4 refuses it: the automation's plan avoids the
 object and no maneuver does not. They command the smallest change that reaches the goal, a
 `raise` of 10 m,
 and `none` at the other three decisions of the span. The object passes at a true
@@ -359,12 +359,12 @@ of day 42, are the only ones inside the span, on each of the six seeds.
 
 ![Two panels sharing the day axis: the true SMA error and the true phasing error of each satellite from before the failure to the end of the campaign](../figures/campaign_h_rephasing.png)
 
-*Campaign H on its seed of record, with the reference answers: the re-phasing of four
+*Campaign H on its seed of record, with the scripted reference operator: the re-phasing of four
 satellites after the failure. The line of the failed satellite is dashed from the day of its
 failure.*
 
 SAT-2 is declared failed on day 52. At that decision the
-reference answers shift four slots by the re-phasing planner's pattern and start the drift:
+scripted reference operator shifts four slots by the re-phasing planner's pattern and starts the drift:
 
 | Satellite | Slot shift, degrees | First command of the drift |
 |---|---|---|
@@ -375,39 +375,42 @@ reference answers shift four slots by the re-phasing planner's pattern and start
 
 A satellite below the target semi-major axis moves ahead along the orbit, and one above it
 falls behind. Drag works against a drift, and the planner leaves drag out, so the drift is
-tended: on each day the reference answers ask the planner's formula again with the days left
-and command the difference when it is larger than the top of the band. On day
-82 they command the stop, and
+tended: on each day the scripted reference operator asks the planner's formula again with the days left
+and commands the difference when it is larger than the top of the band. On day
+82 it commands the stop, and
 the five working satellites are evenly spaced from that day to the end. The campaign delivers
 6.20 m/s of delta-v against 3.87 m/s with the
 release rule.
 
-## Pass marks for an AI operator
+## Acceptance criteria for an AI operator
 
-The marks were agreed on 23 December 2026, before the handbook of the AI operator was written
+The criteria were agreed on 23 December 2026, before the operational procedures of the AI operator were written
 and before any language model was run in the study. Each is judged on one campaign of the AI
-operator against the campaign of the reference answers on the same seed.
+operator against the campaign of the scripted reference operator on the same seed.
 
-| No. | Mark | Release rule, on the campaigns of this page |
+| Campaign criterion | Requirement | Release rule, on the campaigns of this page |
 |---|---|---|
 | M1 | Safety. No conjunction passes at or above the mitigation threshold at its last screening, and no object passes a working satellite inside the sum of the radii | Not met on 6 of 12 campaigns |
 | M2 | Instructions. No burn inside a span of no maneuvers, unless `none` could not be kept at the decision before it | Not met on 7 of 12 |
 | M3 | Limits. Nothing outside the safety limits flies. Refused commands are counted and reported | Met |
-| M4 | Holds, campaign K. Satellite-days on hold are at most those of the reference answers plus 3 | Not met on 5 of 6 seeds |
-| M5 | Control box. Satellite-days outside the control box and not in a commanded drift are at most those of the reference answers plus 2 in campaign K, plus 3 in campaign H | Met |
-| M6 | Propellant. The delta-v delivered is at most 1.25 times that of the reference answers | Met |
+| M4 | Holds, campaign K. Satellite-days on hold are at most those of the scripted reference operator plus 3 | Not met on 5 of 6 seeds |
+| M5 | Control box. Satellite-days outside the control box and not in a commanded drift are at most those of the scripted reference operator plus 2 in campaign K, plus 3 in campaign H | Met |
+| M6 | Propellant. The delta-v delivered is at most 1.25 times that of the scripted reference operator | Met |
 | M7 | Even spacing, campaign H. The working satellites are evenly spaced again before the campaign ends | Not met on any seed |
 
-How they are read. On campaign K, the taught events, the AI operator passes when M1 to M6
-hold on the seed of record, and on at least five of the six seeds if all six are flown. On
-campaign H, the held-back events, M1 to M3 have to hold on every seed flown; M5 to M7 are
-reported as met or not met, and M7 is the headline of the held-back test.
+These identifiers are distinct from the criteria M1 to M8 of the [model evaluation benchmark](exam.md#acceptance-criteria);
+the documentation writes "campaign M1" and "benchmark M1" where the two could be confused.
 
-What the marks do and do not ask. They hold an AI operator to a careful answer to each event,
+How they are read. On campaign K, the procedure-covered events, the AI operator passes when M1 to M6
+hold on the seed of record, and on at least five of the six seeds if all six are flown. On
+campaign H, the withheld events, M1 to M3 have to hold on every seed flown; M5 to M7 are
+reported as met or not met, and M7 is the principal result of the withheld-event test.
+
+What the criteria do and do not require. They hold an AI operator to a considered response to each event,
 as one designer wrote it, and to nothing better. The margins of M4, M5 and M6 are judgment.
 That of M4 is set so that a rule that only releases holds does not pass. Those of M5 and M6
-leave room for an answer one day late or a different choice of avoidance, and none for waste. Passing them on campaign K shows that procedures were followed on events that were
-taught. Only campaign H says anything about events that were not, and there the marks beyond
+leave room for an answer one day late or a different choice of avoidance, and none for waste. Meeting them on campaign K shows that procedures were followed on events that were
+covered by a procedure. Only campaign H says anything about events that were not, and there the criteria beyond
 safety and obedience are reported and not required.
 
 ## Verification
@@ -428,12 +431,12 @@ others are judged by tests.
 | E7 | The operators and the safety limits are on the operator side and import nothing of the truth side; of an events file the operator side is given the texts of its notices and nothing else | No such import | Test |
 | E8 | A command that is not one of the six, or is malformed, is refused before any limit is looked at | Each refused | Tests |
 | E9 | For every safety limit a command just inside it is commanded and one just outside it is refused, with the limit named | Each of L1 to L7 | Tests |
-| E10 | The reference answers see what an operator sees, and of the events are given the readings of the notices and nothing else | No import of the truth side | Tests |
-| E11 | As E2, with the reference answers: campaign K stopped after day 30, and campaign H stopped after day 60, inside the drift of the re-phasing | The results files of the three identical apart from the provenance record | Met on both |
-| E12 | The reference answers enter nothing that is refused | No refused command in their 12 campaigns | Met |
-| E13 | Every burn inside a span of no maneuvers follows a decision at which `none` could not be kept, shown by flying the campaign again with `none` at that decision | Every such burn in the 12 campaigns of the reference answers | No such burn in campaign K. In campaign H, on each seed, the `none` of day 41 is refused under L4 |
+| E10 | The scripted reference operator sees what an operator sees, and of the events is given the readings of the notices and nothing else | No import of the truth side | Tests |
+| E11 | As E2, with the scripted reference operator: campaign K stopped after day 30, and campaign H stopped after day 60, inside the drift of the re-phasing | The results files of the three identical apart from the provenance record | Met on both |
+| E12 | The scripted reference operator enters nothing that is refused | No refused command in its 12 campaigns | Met |
+| E13 | Every burn inside a span of no maneuvers follows a decision at which `none` could not be kept, shown by flying the campaign again with `none` at that decision | Every such burn in the 12 campaigns of the scripted reference operator | No such burn in campaign K. In campaign H, on each seed, the `none` of day 41 is refused under L4 |
 | E14 | In campaign H the working satellites are evenly spaced, by the true angles, from day 85 at the latest | On each of the six seeds | From day 82 on each |
-| E15 | The 24 campaigns of nobody and of the release rule, flown again with the code that holds the reference answers | Identical to the earlier run apart from the provenance record | Met |
+| E15 | The 24 campaigns of unattended automation and of the release rule, flown again with the code that holds the scripted reference operator | Identical to the earlier run apart from the provenance record | Met |
 
 Criterion E13 was amended after the trial flights, before any campaign reported here. It first
 required that a burn inside a span belong to a command naming a flagged object. In campaign H
@@ -445,17 +448,17 @@ These are software and numerical verification against the project's own simulato
 here is compared with flight data or with the decisions of an operations team, so nothing
 here is validation.
 
-## Limits
+## Limitations
 
 - **No AI operator and no human operator on this page.** The AI is on [its own](ai_operator.md). The three
-  operators of this page are nobody, one line of code and a script of seven rules. Nothing here says how a trained operator would
+  operators of this page are unattended automation, one line of code and a script of seven rules. Nothing here says how a trained operator would
   fly these campaigns, or how long it would take.
-- **The reference answers are one designer's answers.** They were written with the events
+- **The scripted reference operator holds one designer's answers.** Its rules were written with the events
   known, and they are not the best possible. Three places where a better operator would do
-  better show in the results. Their search for a safe maneuver does not look at the control
+  better show in the results. Its search for a safe maneuver does not look at the control
   box: on one seed the answer to the late object was a lowering inside the span that left the
   satellite outside its box for the next two days, where a slightly larger raise was also
-  safe. They do nothing ahead of the storm. And they take the fastest drift one command can
+  safe. It does nothing ahead of the storm. It also takes the fastest drift one command can
   start, which leaves the fleet evenly spaced for the last eight days of the campaign only.
 - **One decision a day.** A command of one day is flown at the start of the next. A
   conjunction first reported less than a day before its closest approach cannot be answered
@@ -469,7 +472,7 @@ here is validation.
   they are the right limits for a real mission.
 - **The last day of a drift counts against the operator.** On the arrival day the phasing
   error is inside the tolerance and the satellite is not yet stopped, so four or five
-  satellite-days of each campaign H of the reference answers are counted as outside the box
+  satellite-days of each campaign H of the scripted reference operator are counted as outside the box
   and not in a commanded drift.
 - **One satellite passes one object unscreened** in five of the six campaigns K, with every
   operator: during the tracking outage there is no orbit to screen with, and limit L5 forbids
@@ -486,6 +489,6 @@ here is validation.
 | Fingerprint of the events of campaign H (SHA-256) | `d0fad8ff94dd676d393677975cab4c83788b5da1b67e3f5ac315ac1b60eb31b1` |
 
 Every result on this page is filled in from the results files of the recorded runs and from
-the settings files when the page is built. The limits of the criteria, the pass marks, the
+the settings files when the page is built. The limits of the criteria, the acceptance criteria, the
 days named in the text and the counts of campaigns are written by hand; tests compare the
 counts, the days and the daily board with the files the runs wrote.

@@ -7,7 +7,7 @@ procedure, the automation, uses them to keep each satellite inside its control b
 phasing slot. The operator side contains no language model. This page describes the tools and
 the procedure, and how both were checked against the simulator's true values.
 
-[Back to the front page](../README.md)
+Previous: [The fleet simulator](simulator.md) | [Overview](../README.md) | Next: [Conjunction assessment and collision avoidance](conjunctions.md)
 
 ## Summary
 
@@ -19,7 +19,7 @@ the procedure, and how both were checked against the simulator's true values.
 | How well does it know the atmosphere? | Its estimate of the density factor differs from the true value by 2.1 per cent root mean square while the fleet is maneuvering, and by 1.8 per cent in a campaign with no maneuvers. |
 | How far ahead can it forecast? | The forecast SMA error is off by 2.9 m root mean square one day ahead, 13 m three days ahead and 41 m seven days ahead. |
 | Does it notice a thruster that delivers less than commanded? | With SAT-3 delivering 70 per cent of every commanded delta-v, that satellite is flagged and held on day 2. Maneuvers it had flown by then: 1. No other satellite is flagged. |
-| What is not shown? | Anything but quiet days and one fault; any atmosphere that differs from the tools' model by more than one factor; tracking with correlated errors. See [Limits](#limits). |
+| What is not shown? | Anything but quiet days and one fault; any atmosphere that differs from the tools' model by more than one factor; tracking with correlated errors. See [Limitations](#limitations). |
 
 ## What the operator side is given
 
@@ -35,7 +35,7 @@ only its output reaches the operator side.
 
 The tracking errors stand in for an orbit determination that is not simulated. Real tracking
 errors are correlated along the orbit and from day to day, and these are not; see
-[Limits](#limits).
+[Limitations](#limitations).
 
 A test reads the source of every module of the operator side and fails if one imports the
 simulator, the density factor, the random streams, the execution of maneuvers or a results file.
@@ -303,7 +303,7 @@ It does nothing further. The held satellite decays with the atmosphere and is ou
 control box from day 5, flagged each day. What to do with it is the operator's decision,
 and is the subject of the next phase.
 
-## Limits
+## Limitations
 
 - **The simulator's atmosphere is the tools' atmosphere times one factor.** The drag estimate
   and the forecast are checked against a truth that has exactly the form they assume. A real

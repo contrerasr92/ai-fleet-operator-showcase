@@ -1,230 +1,196 @@
 # AMARA
 
-**Autonomous Mission Architecture and Reasoning Agents.** AMARA is an AI system for aerospace missions. It runs on one desktop
-computer, with no cloud service. Its first role is fleet operator, and most of this page is about that role. Its second, mission
-design, has begun.
+**Autonomous Mission Architecture and Reasoning Agents.** AMARA is a research project that develops a locally hosted,
+AI-assisted environment for space mission engineering and operations. A language model running on a single desktop
+computer, with no cloud service, reasons over operational and design problems, and verified flight dynamics software
+performs every calculation. All autonomous activity described in this repository takes place in simulation only. The system
+supports an engineer's decision, and it commands no real satellite.
 
-"Autonomous" means that it acts alone in simulation only. It supports a person's decision, and it commands no real satellite.
+**Long-term objective.** The intended end state is an engineering environment in which an engineer can pose a request such
+as "Design a mission extension vehicle capable of extending the operational life of this geostationary satellite" and
+receive a traceable mission architecture: trajectory and propellant budgets, subsystem sizing and the assumptions behind
+them, with each number produced by a verified tool. That environment is an objective and has not been built. The
+demonstrated capability is narrower and is stated below.
 
-Code can fly six satellites, and the same code can fly 50. What it cannot do is read an
-instruction, or deal with an event it was not written for. That part goes to an operator, and it
-grows with the fleet.
+**Current application.** The first application is AI-assisted fleet operations. A local language model acts as the
+operator of a simulated fleet of six co-planar satellites in a sun-synchronous orbit near 550 km, and its decisions are
+scored against acceptance criteria fixed before each evaluation. Mission design is developed in parallel, and its first
+evaluation, on the trajectory and propellant of a geostationary servicing mission, is complete.
 
-This study asks one question. Can an AI take that seat? The AI is a language model small enough to run on a
-desktop computer, with no cloud service.
+## Project at a glance
 
-**The answer so far.** In part. The chosen model passed two short, hard tests: a breakup near the fleet, and a lost satellite
-with a breakup. Over twelve campaigns of 90 days a quicker model did well and did not pass: twice it let a satellite burn on a
-day when that was forbidden. The chosen model has not flown those twelve.
-
-The page follows the study in order: the problem, the seat, the AI, its tests, a second role, and what comes after. Each part links to a
-page with the detail.
-
-## A fleet grows, and so does the operator's load
-
-The study starts with six satellites on one sun-synchronous orbital plane near 550 km. The larger
-fleet has 50: two planes of 25. Both are flown for 90 days by the same code.
-
-![Bars for 6 and for 50 satellites: maneuvers flown by code and encounters grow about eight to nine times, the satellites that need an answer stay below one on a mean day, and reach 24 on the busiest day of a campaign with a satellite failure](figures/front_six_to_fifty.png)
-
-*Number on a day for the whole fleet, median of six simulated campaigns.*
-
-- **The routine grows, and code takes it.** At 50 satellites it flies 13.4 maneuvers on a mean
-  day, against 1.4 at six, with nobody involved.
-- **Most days ask little of the operator.** On about half of the days no satellite needs an
-  answer. On the others it is one to three.
-- **A bad day asks a lot.** When one satellite fails, the other 24 on its plane each need an
-  answer on the same day. With six satellites the busiest day has 4.
-  In one of the six campaigns a geomagnetic storm asks for 29 on one day.
-
-So the operator of a large fleet has to read everything, every day, find that nothing is needed on
-about half of the days, and be ready for the day when 24 satellites need an answer at once.
-
-More: [a fleet of 50 on two orbital planes](docs/fleet_of_50.md).
-
-## The operator's seat
-
-Once a day the operator reads one page, the daily board. It shows the state of each satellite, the
-notices in plain words, and the flags the code has raised. The operator then gives a command for
-a satellite, or leaves the code to its plan.
-
-| What comes up | What the operator has to do |
+| Item | Status |
 |---|---|
-| A notice: "No maneuvers on SAT-1 on days 34, 35 and 36: its payload is being calibrated." | Raise the satellite beforehand, then keep it from burning on those days |
-| A satellite with no tracking | Decide from the forecast whether it needs a raise, and release it when tracking is back |
-| A thruster that delivers less than commanded | Correct for it, and release the satellite |
-| A conjunction too close in time for the code to act on alone | Choose a maneuver that lowers the probability of collision |
-| A satellite failure | Space the rest of the plane evenly again |
+| System | A local language model, operational procedures, flight dynamics tools and a fleet simulator |
+| Hardware | One desktop computer with an RTX 3070 graphics card (8 GB) and 32 GB of system memory |
+| Simulated fleet | 6 satellites on one orbital plane; a scaling study with 50 satellites on two planes |
+| Language models evaluated | Nine open-weight models; Qwen 4 35B and Muse Glimmer 1.5 30B were carried into campaigns |
+| Campaigns of record with an AI operator | 12 of 90 days (Qwen 4 35B); 4 of 12 days and 4 of 60 days (Muse Glimmer 1.5 30B) |
+| Mission design | First benchmark (flight and propellant) met |
+| In progress | Breakup scenario with two AI operators |
+| Not demonstrated | Real spacecraft operation, human workload, an AI operator meeting every criterion over 90 days |
 
-Everything else is done by code, at 6 satellites or at 50. It:
+## Key findings
 
-- works out each orbit from tracking, and the drag from how fast the orbits decay;
-- forecasts 7 days ahead;
-- sizes and flies the raises that hold altitude and spacing;
-- screens for conjunctions with other objects, and changes a raise to avoid one;
-- keeps the propellant budget, with a reserve for disposal;
-- checks what each maneuver delivered;
-- refuses any command that breaks one of seven safety limits, whoever gives it.
+1. **Automation absorbs routine work as the fleet grows.** At 50 satellites the automation flies
+   13.4 maneuvers on a mean day without operator input, against
+   1.4 at six. A satellite failure remains the peak operational workload:
+   24 spacecraft require an operator command on one day.
+2. **The first AI operator did not meet its acceptance criteria.** Over twelve 90-day campaigns Qwen 4 35B allowed no
+   conjunction to pass at or above the mitigation threshold at its last screening. On two campaigns it allowed a
+   maneuver inside a no-maneuver interval that could have been avoided. The criterion permits none.
+3. **The model selected afterwards met the criteria of two shorter scenario sets.** Muse Glimmer 1.5 30B met every
+   criterion on four 12-day breakup campaigns and on four 60-day campaigns that combine a satellite failure with a
+   breakup. Both sets use selected seeds and written procedures, and the model has not flown the twelve 90-day
+   campaigns. Its use policy confines it to this private simulation.
+4. **Screening has known gaps.** In five of the six campaigns with procedure-covered events, one encounter passed
+   unscreened during a tracking outage, for every operator. At 50 satellites a failed satellite drifted within 1 km of
+   a working satellite of its own plane in 5 of 6 campaigns, the closest at
+   493 m, and no tool screens the fleet's own satellites against each other.
+5. **Of the models that sat the benchmark, none both fits the graphics card and meets its judgement criteria.** The two
+   models carried forward run partly from system memory.
+6. **The first mission design benchmark was met.** Muse Glimmer 1.5 30B judged 50 of
+   50 questions and 3 of 3
+   complete client cases correctly, and reported no number that a tool had not calculated.
 
-Code stops at the edge of what it was written for. It then holds the satellite, raises a flag and
-waits. It does not read notices at all, so it burns on days when it was told not to.
+## System architecture
 
-More: [the tools and the automation](docs/automation.md), and [the events that code cannot handle](docs/events.md).
+```mermaid
+flowchart LR
+    subgraph TRUTH["Fleet simulator (truth side)"]
+        DYN["Orbit propagation<br/>gravity, drag, third bodies,<br/>radiation pressure, maneuvers"]
+        EVT["Scripted events<br/>instructions, outages, faults,<br/>failures, breakups"]
+    end
+    subgraph OPS["Operator side"]
+        TOOLS["Flight dynamics tools<br/>orbit fit, forecast, maneuver sizing,<br/>conjunction assessment, propellant"]
+        AUTO["Automation<br/>fixed daily procedure"]
+        BOARD["Daily board and option pages"]
+        LIMITS["Seven safety limits<br/>enforced in code"]
+    end
+    subgraph DEC["Operator decision interface"]
+        LLM["Local language model<br/>with operational procedures"]
+        REF["Scripted reference operator"]
+        UNATT["Unattended automation"]
+    end
+    SCORE["Scoreboard and<br/>acceptance criteria"]
+    TRUTH -- "tracking only" --> TOOLS
+    TOOLS --> AUTO --> BOARD --> DEC
+    DEC -- "one option per spacecraft" --> LIMITS
+    LIMITS -- "accepted commands" --> TRUTH
+    TRUTH -- "true states" --> SCORE
+    DEC -- "decision record" --> SCORE
+```
 
-## The AI takes the seat
+*The implemented system. The operator side receives tracking and never the true state. Each campaign is flown with one of
+three operators, which share the board, commands and safety limits. The language model selects among calculated options
+and supplies no number that is used. Further diagrams: [System architecture](docs/architecture.md).*
 
-The AI gets the same board, the same commands and the same safety limits as a person would. It
-reads and chooses. Code calculates every number and checks every choice.
+## The engineering narrative
 
-![One day in seven steps, in two columns: code plans the routine and writes the board, the operator reads it, code calculates what a command would do, the operator chooses, code checks the safety limits and flies the next day; a person is asked when the rules do not cover the case](figures/front_who_does_what.png)
+### Motivation
 
-*One simulated day. In the campaigns flown, a question to a person is logged and a safe default is
-applied. Nobody sat behind the AI to answer it.*
+Flight dynamics software can maintain a constellation until it meets a situation outside its design: an instruction in
+plain language, a spacecraft that cannot be tracked, a failed satellite, a fragmentation event. Those situations go to
+an operator. AMARA examines how far a language model on local hardware can take the operator's part while software
+remains the only authority on any number.
 
-| As the fleet grows | What the AI is there to do |
-|---|---|
-| More notices to read | Turn plain words into the right action on the right satellite. At 50 satellites, instructions are the largest cause of answers on ordinary days: 32 in 90 days |
-| A board to read every day, often with nothing on it | Read it in full each day, and say when nothing is needed |
-| Many satellites that need an answer at once | After a failure, see that a satellite is lost and choose to space the plane again. Code works out and flies the move |
-| Cases the rules do not cover | Say so, and ask a person |
+### Why fleet operations came first
 
-**Why not one more line of code?** That was tried. A rule that releases every held satellite
-keeps the fleet in place, but it cannot read. In the six-satellite campaign of record it made
-2 burns on days when maneuvers were forbidden, and let 1 conjunction pass at or above the
-mitigation threshold. Careful written answers did neither.
+Fleet operations give a bounded and measurable problem: a small set of commands, decisions that can be replayed, and
+outcomes scored against the true state held by the simulator. The same structure of procedures, verified tools and fixed
+acceptance criteria carries over to mission design.
 
-**What the AI is not there to do:** calculate. No number that it writes is used. It cannot go around a safety limit, and it
-commands no real satellite.
+### Engineering foundation
 
-More: [the rule book](docs/rule_book.md), which is what the AI is told, word for word.
+The [fleet simulator](docs/simulator.md) propagates six satellites under gravity, drag, third-body attraction and solar
+radiation pressure, using the [MOSAIC](https://github.com/contrerasr92/mosaic-showcase) orbit determination and propagation
+library at the fixed version 1.0.0. The [flight dynamics tools and automation](docs/automation.md) estimate each orbit from tracking, forecast
+7 days ahead, size and command orbit-maintenance maneuvers, and keep the propellant budget.
+[Conjunction assessment](docs/conjunctions.md) screens a synthetic catalogue and modifies a maneuver to reduce the probability
+of collision. [Events, operators and the scoreboard](docs/events.md) defines the events the automation cannot resolve, the
+commands, the safety limits and the acceptance criteria.
 
-## Choosing the AI
+### From 6 to 50 satellites
 
-Nine language models were tried, all small enough to run on one desktop. Each first sat the practice questions of
-a written exam on reading the board and following the rules, and four sat the exam itself. Seven went on to fly.
+![Bars for 6 and 50 satellites: automated maneuvers and encounters grow about eightfold; spacecraft needing a command stay below one on a mean day and reach 24 after a failure](figures/front_six_to_fifty.png)
 
-- **Those that fit the graphics card fall short.** They miss satellites or pick a dangerous option.
-- **Those that judge well do not fit it.** They run partly from ordinary memory, which is slower.
-- **Muse Glimmer 1.5 30B is chosen.** It is slow, and it is the only one whose two test flights missed nothing
-  but the spacing of the plane after a failure, which no model had a command for.
-- **Qwen 4 35B is kept as the quick one.** It flew the first test below.
+*Counts per day for the whole fleet, median of six simulated campaigns. "Answers" are spacecraft that received at least one
+operator command on that day.*
 
-More: [the exam](docs/exam.md) with a practice question and the pass marks, and [choosing the model](docs/choosing_the_model.md)
-with every model, its result, its maker and its licence.
+The [scaling study](docs/fleet_of_50.md) flies two planes of 25 satellites with the same
+software. The peak figure counts spacecraft commanded by the scripted reference operator. It is not a count of independent
+decisions, since the re-phasing of a plane is one plan, and it is not a measurement of human workload.
 
-## The tests
+### The AI fleet operator
 
-Each test is flown in simulation with six satellites, and judged against limits fixed beforehand.
+Once per simulated day the [AI operator](docs/ai_operator.md) receives the daily board and, for each spacecraft that needs
+a decision, a page of options calculated by software. It selects one option and cites the procedure applied. A malformed
+answer is returned once and then replaced by a safe default, an option refused by a safety limit is not flown, and a
+situation outside the [operational procedures](docs/rule_book.md) is escalated and logged. In one recorded example the
+notice "No maneuvers on SAT-1 on days 34, 35 and 36: its payload is being calibrated." was read correctly and the correct procedure was cited, yet the selected option
+allowed the scheduled maneuver.
 
-### Test 1: twelve campaigns of 90 days
+### Model selection
 
-![Two rows of six flights; in the campaign with written rules the first seed has a forbidden burn on day 36, in the campaign of events held back the sixth has one on day 40, and the other ten have none](figures/operator_flights.png)
+Nine models were screened with practice questions, four sat the formal [model evaluation benchmark](docs/exam.md), and six
+flew two comparison campaigns each. [Model selection](docs/choosing_the_model.md) records why Qwen 4 35B, the low-latency
+model, flew the first campaigns of record and why Muse Glimmer 1.5 30B was selected afterwards.
 
-*Twelve flights of six satellites, 90 days each, flown once. The model is Qwen 4 35B on a desktop
-computer.*
+### Twelve 90-day campaigns
 
-- **It let no conjunction through.** On all twelve flights none passed at or above the mitigation
-  threshold.
-- **It matched careful answers.** On five of the six flights with written rules it scored the same as the written
-  answers on every mark.
-- **It let a satellite burn on a forbidden day twice.** The limit is none, so **it did not pass**. Once it gave the right reason
-  and took the wrong option, which is a habit and not an accident. Once it counted a day wrong.
-- **A second version has not passed either.** On paper it did little better.
+| Acceptance criterion | Procedure-covered events, six campaigns | Withheld events, six campaigns |
+|---|---|---|
+| No conjunction at or above the mitigation threshold | Met on all | Met on all |
+| No avoidable maneuver inside a no-maneuver interval | Not met on one | Not met on one |
+| Spacecraft kept in the control box; propellant | Met on all | Met on all |
+| Plane evenly phased after a failure | Not evaluated | Not met; no command was available |
 
-More: [the flights and both mistakes](docs/ai_operator.md).
+Qwen 4 35B flew all twelve. In one violation the model reasoned correctly and selected the wrong option; in the other it
+miscounted a day. A revised operator, version 2, did not meet the criteria of its offline evaluation either. See
+[the campaigns and both violations](docs/ai_operator.md#twelve-90-day-campaigns).
 
-### Test 2: a breakup near the fleet
+### Failures and breakups
 
-![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](figures/operator_breakup.png)
+Muse Glimmer 1.5 30B flew a rocket-body breakup near the fleet, and a satellite failure combined with a breakup. The
+seeds were selected because they exercise the scenario, the samples are small, and one incorrect decision was recorded
+that no criterion detects. The model's use policy confines it to this private simulation; see
+[the limitations of model selection](docs/choosing_the_model.md#limitations). Details are in
+[the AI operator](docs/ai_operator.md#a-breakup-near-the-fleet).
 
-*What Muse Glimmer commanded on each day of four flights of twelve days.*
+### From one operator to two
 
-Pieces of a broken-up rocket body cross the plane. At first two of the orbits are too poor to say how close they pass. The AI held still
-and asked for more tracking on every day that needed it. When other pieces came on good orbits, it moved the satellite in their way. **It
-passed on all four flights.** It is a short case, one story told four times, with a written rule for it.
+The scenario under evaluation separates the space domain awareness (SDA) operator, which publishes orbit files for the
+fragments and assigns tracking, from the fleet operator, which performs conjunction assessment and commands avoidance
+maneuvers. The software is built and has flown in trial campaigns with the scripted reference operator. The evaluation
+with a language model in each role is in progress, and no result is shown.
 
-More: [the breakup, and what it does not show](docs/ai_operator.md#a-breakup-near-the-fleet).
+### Mission architecture
 
-### Test 3: a lost satellite and a breakup in one campaign
+The [mission design](docs/mission_design.md) application evaluates a geostationary servicing mission. Its first step, flight
+and propellant, has a completed benchmark. Propulsion, power, attitude control, communications and the complete vehicle are
+objectives, described in the [roadmap](docs/roadmap.md).
 
-![Four flights of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each flight; two or three spans in which maneuvers are forbidden](figures/operator_campaign_l.png)
+### Limitations and direction
 
-*What Muse Glimmer decided in four flights of 60 days. The moves that code sends are left out.*
+Every result is from simulation with assumed event rates, a synthetic catalogue and simplified tracking. No human operator
+was measured, and no model has met every acceptance criterion over 90 days. The [roadmap](docs/roadmap.md) separates
+implemented, in-progress and envisioned work.
 
-One satellite is lost, the others move to close the gap, and a rocket body breaks up. The AI saw the loss on the first day and chose to space the plane
-again. It asked for tracking of a piece that looked harmless, found that it was dangerous, and moved the satellite away. It
-kept every instruction not to maneuver. **It passed on all four flights.**
+## Documentation
 
-The seeds were picked because they show the case, and it had written rules for both events. It also made one slip that
-no mark catches.
-
-More: [the marks and the limits of this test](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign).
-
-### Practice: 50 satellites
-
-Both models have flown the 50 once, for practice: two planes of 25, flown one after the other. Muse Glimmer met every limit, with the same
-results as the written answers. Qwen 4 let one satellite burn on a forbidden day and met the rest. The largest board held 25 satellites, not
-50.
-
-More: [the AI at 50](docs/fleet_of_50.md#the-ai-at-50).
-
-## A second role: mission design
-
-AMARA has begun a second job: judging the design of a servicing mission, with checked tools doing every calculation. On
-the first step, flight and fuel, it sat a written exam once and met every limit. It judged 50 questions and 3 whole clients
-without inventing a number. That is a first step, not a designed spacecraft.
-
-More: [mission design](docs/mission_design.md).
-
-## What comes after: two seats
-
-In the tests above the AI was handed the list of pieces after a breakup. In a real breakup somebody has to make that list, and
-it gets better by the hour. So the test that follows is a breakup told as a timeline, with two operators.
-
-| Seat | What it does |
-|---|---|
-| Space domain awareness operator | Sees the breakup. Publishes an orbit file of the pieces every 6 hours, and says how uncertain each orbit is. Decides which pieces get more tracking |
-| Fleet operator | Reads each file. Runs the conjunction assessment with the project's own tool, asks for tracking, and commands avoidance maneuvers |
-
-The same AI is to sit in both seats, with no shared memory. The two never talk: an orbit file goes one way, and a request for
-tracking comes back. The case is 14 days with six satellites and 20 large pieces, some aimed to pass within 20 m.
-
-- **What exists.** The pieces, the orbit files and the fleet's side are built, and have flown without an AI on trial flights.
-  With careful written answers every pass that can be judged in time is avoided. Some passes cannot be judged in time by anyone.
-- **What does not.** The AI's pages for either seat. No AI has flown it, and no result is shown.
-- **The order.** The AI takes the fleet operator's seat first, then the other seat, then both. A test on paper comes before each
-  flight.
-- **What it does not examine.** No sensor is simulated. How many pieces are counted and how good their orbits are follow a
-  stated schedule. The objects are invented, in a private simulation.
-
-Also in hand: one board of 50, where the AI reads both planes on one page. No model has read such a board so far.
-
-As everywhere in this study, the AI supports a decision and commands no real satellite.
-
-## What is not shown
-
-- **The chosen model over 90 days, on record.** The twelve long flights are Qwen 4's.
-- **An AI that passes the long campaigns.** Its [pass marks](docs/events.md#pass-marks-for-an-ai-operator) are fixed, and version 1 did not meet them. Version 2 did not meet the limits of its test on paper, so it has not flown the twelve campaigns.
-- **The AI at 50 as a result.** One practice flight for each of two models shows how they behave. It does not show that
-  the AI can run a fleet of 50.
-- **How often real fleets have such events.** The answers at 50 satellites follow from events set as
-  frequent for each satellite as at six.
-- **A watch between the fleet's own satellites.** At 50, a failed satellite drifts past a working
-  neighbour within 1 km in 5 of 6 campaigns, and
-  [nothing looks for it](docs/fleet_of_50.md#the-failed-satellite).
-
-## The detail
-
-| Page | What is in it |
-|---|---|
-| [The AI operator](docs/ai_operator.md) | Every test the AI has flown, with its marks, its mistakes and its limits |
-| [Choosing the model](docs/choosing_the_model.md) | Nine models compared: practice, exam and test flights |
-| [The exam](docs/exam.md) | What is asked, one practice question, the pass marks |
-| [The operator's rule book](docs/rule_book.md) | What the AI is told, word for word |
-| [Mission design](docs/mission_design.md) | The AI's second role: the first exam, what it showed and what it did not |
-| [A fleet of 50 on two orbital planes](docs/fleet_of_50.md) | What code absorbs and what reaches the operator at 50 satellites, and the AI on two planes of 25 |
-| [Events, operators and the scoreboard](docs/events.md) | The events that code cannot handle, the commands and safety limits, the scoreboard and the pass marks |
-| [Conjunction assessment and collision avoidance](docs/conjunctions.md) | The catalogue of other objects, the probability of collision, and how a raise is changed to avoid one |
-| [The tools and the automation](docs/automation.md) | Tracking, the seven tools, the daily procedure and the daily board |
-| [The fleet simulator](docs/simulator.md) | The six-satellite mission in numbers, the force model and its verification |
-| [Notice](NOTICE.md) | What this repository contains, rights, references |
+| Discipline | Document | Content |
+|---|---|---|
+| Overview | [System architecture](docs/architecture.md) | Components, decision sequence, configuration |
+| Overview | [Roadmap](docs/roadmap.md) | Implemented, in progress, envisioned |
+| Overview | [Glossary](docs/glossary.md) | Terms and identifiers |
+| Flight dynamics | [The fleet simulator](docs/simulator.md) | Force model and verification |
+| Flight dynamics | [The tools and the automation](docs/automation.md) | Tools, daily procedure, daily board |
+| Flight dynamics | [Conjunction assessment and collision avoidance](docs/conjunctions.md) | Screening and avoidance |
+| Operations | [Events, operators and the scoreboard](docs/events.md) | Events, limits, baselines, criteria |
+| Operations | [A fleet of 50 on two orbital planes](docs/fleet_of_50.md) | Scaling study |
+| AI evaluation | [Operational procedures](docs/rule_book.md) | Procedures given to the model |
+| AI evaluation | [Model evaluation benchmark](docs/exam.md) | Content and criteria |
+| AI evaluation | [Model selection](docs/choosing_the_model.md) | Nine models compared |
+| AI evaluation | [The AI operator](docs/ai_operator.md) | Every campaign of record |
+| Mission design | [Mission design](docs/mission_design.md) | The first benchmark |
+| Reference | [Notice](NOTICE.md) | Contents, rights, references |

@@ -1,25 +1,48 @@
 # A fleet of 50 on two orbital planes
 
-The earlier pages fly six satellites on one orbital plane. This page flies
-50 on two, 25 on each, with the same
-tools, the same automation and the same reference answers, and counts two things for each day:
-the work the automation does by itself, and the satellites that need an answer from the
-operator. It is a study beside the mission. The six satellites on which an AI operator is
-judged are unchanged. [One section](#the-ai-at-50) shows an AI in the seat; everywhere else the answers are the written ones.
+Previous: [Events, operators and the scoreboard](events.md) | [Overview](../README.md) | Next: [Operational procedures](rule_book.md)
 
-[Back to the front page](../README.md)
+## Contents
+
+- [Purpose](#purpose)
+- [Summary](#summary)
+- [The failed satellite](#the-failed-satellite)
+- [What a day holds](#what-a-day-holds)
+- [Peak operational workload](#peak-operational-workload)
+- [The AI operator at 50 satellites](#the-ai-operator-at-50-satellites)
+- [The estimate made before the campaigns](#the-estimate-made-before-the-campaigns)
+- [How it is flown](#how-it-is-flown)
+- [Verification](#verification)
+- [Limitations](#limitations)
+- [Provenance](#provenance)
+
+## Purpose
+
+The preceding documents fly six satellites on one orbital plane. This study flies
+50 on two planes, 25 on each, with the same
+tools, the same automation and the same scripted reference operator. For each day it counts the work the automation
+performs without input and the spacecraft that require an operator command. Within AMARA it supplies the motivation for
+AI-assisted fleet operations: it shows which part of the work grows with the fleet and which part reaches an operator.
+It is a study beside the six-satellite mission, on which the AI operator is evaluated and which is unchanged.
+[One section](#the-ai-operator-at-50-satellites) reports two practice campaigns with a language model; everywhere else the
+operator is the scripted reference operator.
+
+Three quantities are kept apart throughout. An **answer** is one spacecraft that received at least one operator command
+on one day. It is a count of spacecraft requiring action. It is not a count of commands, since one spacecraft can
+receive several, and it is not a count of independent decisions, since the 24 answers on the day of a failure are parts
+of one re-phasing plan. Human workload, meaning the time and attention an operator would need, was not measured.
 
 ## Summary
 
 | Question | Result |
 |---|---|
-| Does a failed satellite come close to the others of its plane? | **Yes, and nothing in this study watches for it.** In campaign H one satellite fails on day 52 and sinks. On 5 of 6 seeds it then passes within 1 km of a working satellite of its own plane, at 493 m on the closest. No tool screens the fleet's own satellites against each other, so no flag is raised and no operator is asked. See [the failed satellite](#the-failed-satellite). |
-| What does the automation absorb? | On a mean day it flies 13.4 maneuvers with nobody involved, and the fleet has 15.0 encounters with objects of the catalogue. Six satellites have 1.4 and 1.9. |
-| What reaches the operator on ordinary days? | Little. With instructions, tracking outages and weak thrusters as frequent for each satellite as with six, 0.61 satellites a day need an answer, 3 on the largest day of any seed. On half of the days nobody is asked anything. |
-| When is the operator busy? | When a satellite fails. Its whole plane is spaced again, and 24 satellites need an answer on one day. Answers go on for about 11 days. |
+| Does a failed satellite come close to the others of its plane? | **Yes, and no tool in this study screens for it.** In campaign H one satellite fails on day 52 and sinks. On 5 of 6 seeds it then passes within 1 km of a working satellite of its own plane, at 493 m on the closest. No tool screens the fleet's own satellites against each other, so no flag is raised and no operator is informed. See [the failed satellite](#the-failed-satellite). |
+| What does the automation absorb? | On a mean day it flies 13.4 maneuvers without operator input, and the fleet has 15.0 encounters with objects of the catalogue. Six satellites have 1.4 and 1.9. |
+| What reaches the operator on ordinary days? | Little. With instructions, tracking outages and weak thrusters as frequent for each satellite as with six, 0.61 satellites a day need an answer, 3 on the largest day of any seed. On half of the days no spacecraft requires a command. |
+| What is the peak operational workload? | The day a satellite fails. Its whole plane is re-phased, and 24 satellites need an answer on one day. Answers go on for about 11 days. |
 | Do the two planes stay clear of each other? | Yes, on all 18 pairs of campaigns. Where the planes cross, the radii of their satellites never come closer than 3.7 km, against a limit of 1 km. The closest approach between satellites of different planes is 4.2 km. |
-| Has an AI flown it? | Two models have, once each, for practice, as two planes of 25 flown one after the other. One met every limit. The other let one satellite burn on a forbidden day. See [the AI at 50](#the-ai-at-50). |
-| What is not shown? | An AI operator that passes, or any human operator; any screening between the fleet's own satellites; whether the events are as frequent as those of a real fleet. See [Limits](#limits). |
+| Has an AI operator flown it? | Two models have, once each, in practice campaigns, as two planes of 25 processed one after the other. One met every limit. The other allowed one maneuver inside a no-maneuver interval. See [the AI operator at 50 satellites](#the-ai-operator-at-50-satellites). |
+| What is not shown? | An AI operator that meets its criteria at this scale, or any human operator; any screening between the fleet's own satellites; whether the events are as frequent as those of a real fleet. See [Limitations](#limitations). |
 
 ## The failed satellite
 
@@ -47,10 +70,12 @@ still closing when the campaign ended, so its row is the distance on the last da
 pass. On seed 20270101, the one with the densest, the failed satellite came near
 a second satellite before the end.
 
-The passes are of true states and slow: both satellites are on nearly the same orbit. The
-distance is not a probability of collision, and none was calculated. What would close the gap
-is a screening of the fleet's own satellites against each other, with a failed satellite
-tracked and predicted like an object of the catalogue. That work is not done.
+The approaches are measured from true states and are slow, since both satellites are on nearly the same orbit. In five
+of the six campaigns the failed satellite comes within 1 km of a working satellite of its own plane; the closest
+approach of each campaign is in the table. The distance is not a probability of collision, and none was calculated.
+Conjunction assessment in this study screens the catalogue of other objects and does not screen the fleet's own
+satellites against each other, so none of these approaches was flagged to any operator. Closing this gap requires a
+screening in which a failed satellite is tracked and predicted like a catalogued object. That work has not been done.
 
 ## What a day holds
 
@@ -91,7 +116,7 @@ maneuvers is the atmosphere: a seed with a denser one needs more raises. The ans
 the events and not the size of the fleet: with the events of campaign K once, 50 satellites
 need no more of them than six.
 
-## The days that are not ordinary
+## Peak operational workload
 
 ![Two panels over the 90 days of campaign H at 50 satellites: above, the maneuvers the automation flew; below, the answers, which gather in the eleven days after a satellite fails, with one day of 29 in the storm on seed 20270101](../figures/fleet50_h_by_day.png)
 
@@ -102,7 +127,8 @@ seed 20270101, which has the day with the most answers.*
 commands, on the day of the failure. They are trimmed during the drift and stopped at the end
 of it. From the failure to the end of the campaign that makes 128 answers
 (113 to 223). They are the parts of one plan, and this count takes them one
-satellite at a time. An operator who approved the plan as a whole would have far fewer.
+spacecraft at a time. They are spacecraft requiring a command and not independent decisions: an operator who approved the
+plan as a whole would make far fewer.
 
 **The storm.** On five seeds the automation flies through it with at most
 7 answers. Seed 20270101 has the densest atmosphere of the six when the storm
@@ -111,25 +137,25 @@ comes. The orbits fall so fast that 29 satellites come to need a raise above the
 the largest of any campaign here, and the same dense atmosphere makes the re-spacing of
 that seed the longest in answers.
 
-## The AI at 50
+## The AI operator at 50 satellites
 
-Two models flew the 50, once each: [Qwen 4 35B and Muse Glimmer 1.5 30B](choosing_the_model.md). Both
-flew version 2 of [the AI operator](ai_operator.md) with the events of K at rate. These are practice flights on one seed. They are not
-flights of record.
+Two models flew the 50 satellites, once each: [Qwen 4 35B and Muse Glimmer 1.5 30B](choosing_the_model.md). Both
+used version 2 of [the AI operator](ai_operator.md) with the events of the case K at rate. These are practice campaigns on
+one seed and are not campaigns of record.
 
-**Muse Glimmer met every limit on both planes, with the same results as the written answers.** Qwen 4 met every limit on plane B. On plane A it let
-one satellite burn on a forbidden day.
+Muse Glimmer 1.5 30B met every limit on both planes, with the same results as the scripted reference operator. Qwen 4
+35B met every limit on plane B. On plane A it allowed one maneuver inside a no-maneuver interval.
 
-**The two planes were flown one after the other.** The AI read a board of 25 satellites, never one of 50. The
-simulator does the same for the written answers, so the comparison is fair, but this is not one operator watching
-50 satellites at once.
+**The 50 satellites were processed as two groups of 25, in sequence.** Each plane is a campaign of its own. The model read
+a board of 25 satellites and never a board of 50. The simulator treats the scripted reference operator in the same way, so
+the comparison is like for like. The result does not demonstrate one operator supervising 50 satellites at once.
 
-| | Limit | Qwen 4 35B | Muse Glimmer 1.5 30B | Written answers |
+| | Limit | Qwen 4 35B | Muse Glimmer 1.5 30B | Scripted reference operator |
 |---|---|---|---|---|
-| Conjunctions let through, plane A | None | 0 | 0 | 0 |
-| Conjunctions let through, plane B | None | 0 | 0 | 0 |
-| Burns on a forbidden day, plane A | None | **2** | 0 | 0 |
-| Burns on a forbidden day, plane B | None | 0 | 0 | 0 |
+| Conjunctions at or above the threshold, plane A | None | 0 | 0 | 0 |
+| Conjunctions at or above the threshold, plane B | None | 0 | 0 | 0 |
+| Maneuvers inside a no-maneuver interval, plane A | None | **2** | 0 | 0 |
+| Maneuvers inside a no-maneuver interval, plane B | None | 0 | 0 | 0 |
 | Satellite-days on hold, plane A | 36 | 23 | 24 | 24 |
 | Satellite-days on hold, plane B | 33 | 25 | 21 | 21 |
 | Satellite-days outside the control box, plane A | 11 | 2 | 3 | 3 |
@@ -137,23 +163,26 @@ simulator does the same for the written answers, so the comparison is fair, but 
 | Delta-v in m/s, plane A | 27.3 | 21.8 | 21.9 | 21.9 |
 | Delta-v in m/s, plane B | 33.9 | 27.1 | 27.1 | 27.1 |
 
-Two mistakes stand behind the numbers of Qwen 4:
+Two errors account for the results of Qwen 4 35B:
 
-- **The slip of the test on paper came back.** On the first day of an instruction it did not name the satellite, as
-  in [the questions about notices](ai_operator.md#version-2-and-what-it-did). It did so three times, twice on plane A and once on plane B.
-  Once a raise was ready, and it flew: one maneuver of two burns, on day 51.
-- **A new one: a satellite on hold left waiting.** On three days of plane B it said that nothing needed an answer
-  while satellites stood on hold. They were released one or two days late, inside the limits. It did not do
-  this in the flights of record with six.
+- **The error of the offline evaluation recurred.** On the first day of an instruction the model did not name the
+  spacecraft, as in [the offline evaluation of notices](ai_operator.md#version-2-and-its-offline-evaluation). This occurred
+  three times, twice on plane A and once on plane B. On one occasion a raise was scheduled, and it was flown: one maneuver
+  of two burns, on day 51.
+- **Spacecraft on hold were left unanswered.** On three days of plane B the model stated that no spacecraft needed a
+  decision while spacecraft were on hold. They were released one or two days late, within the limits. This error did not
+  occur in the six-satellite campaigns of record.
 
-Muse Glimmer is the slower of the two: about 129 seconds a call against 33, so its 90 days took a
-night and those of Qwen 4 three hours. Both ran on an RTX 3070 with 8 GB, which holds only part of either model.
+Muse Glimmer 1.5 30B is the slower of the two, at about 129 seconds per request against
+33, so its 90 days took about ten hours and those of Qwen 4 35B about three. Both ran on an RTX
+3070 with 8 GB, which holds only part of either model.
 
-The models were given twice the reading space they had with six, because the longer board does not fit
-otherwise. The limits were agreed before the flights. One seed for each model shows how they behave at this
-scale. It does not show how often either slips. The owner has chosen not to fly this setting as a flight of record.
+The models were given a context length of 16,384 tokens, twice that of the six-satellite campaigns, because the longer
+board does not fit otherwise. The limits were agreed before the campaigns. One seed per model shows how each behaves at
+this scale and does not show how often either makes an error. The owner of the project decided not to fly this
+configuration as a campaign of record.
 
-## The estimate made before the flights
+## The estimate made before the campaigns
 
 The numbers for 50 satellites were first estimated on 24 December 2026 from the campaigns of
 six, before any code for two planes existed.
@@ -188,7 +217,7 @@ spread over about 25 km, by a study with J2 and J3 alone.
 Each plane is flown as a campaign of its own, with its own satellites and objects and the same
 seed, so that both meet the same atmosphere, and the two are added day by day. Nothing in the
 study joins the planes otherwise. The operator is the
-[reference answers](events.md#the-three-operators) on all 36 campaigns: three cases, two planes, six
+[scripted reference operator](events.md#the-three-operators) on all 36 campaigns: three cases, two planes, six
 seeds, 90 days.
 
 ## Verification
@@ -225,13 +254,13 @@ A conjunction is passed unscreened during a tracking outage, when there is no or
 These are software and numerical verification against the project's own simulator. Nothing
 here is compared with flight data, so nothing here is validation.
 
-## Limits
+## Limitations
 
 - **Own satellites are not screened.** This holds within a plane, as above, and between the
   planes. The planes stay clear by their altitudes, and nothing would notice if they did not.
-- **No human operator, and one practice flight of an AI.** Outside the section on the AI the answers are
-  those of a script of rules written with the events known. The counts say how often an operator is needed, not how long an answer takes
-  or whether an operator could give 24 in a day.
+- **No human operator, and one practice campaign per model.** Outside the section on the AI operator the commands are
+  those of the scripted reference operator, whose rules were written with the events known. The counts state how many
+  spacecraft require a command. They do not state how long a decision takes or whether an operator could handle 24 in a day.
 - **The rate of the events is an assumption.** It is that of campaign K, chosen to test an
   operator and not taken from a real fleet. The failure and the storm
   are scripted once in a campaign and say nothing about how often either happens.
@@ -250,7 +279,7 @@ here is compared with flight data, so nothing here is validation.
 | Commit that flew the campaigns of six satellites | `646fd710696084681b0a85adcd298e4f0f2f5d21` |
 | Fingerprint of the mission file of plane A (SHA-256) | `e295274d9b14fa8ac3a04bdf5ad1fafd1ab93aeeb8ad3192e40ae4b905ff3d4a` |
 | Fingerprint of the mission file of plane B (SHA-256) | `7dec52f5953078c37b3b0d7037b00e2fa19c275c84cb23b5c05abe8e2285cb06` |
-| Commit of the AI's practice flight, in the private repository of the AI | `f192ac0201f8077d0f731dc4a6c0f8afa63fbd1a` |
+| Commit of the practice campaigns of the AI operator, in the private repository of the AI | `f192ac0201f8077d0f731dc4a6c0f8afa63fbd1a` |
 
 Every result on this page is filled in from the results files when the page is built. The
 estimate, the limits, the days and seeds named in the text and the counts of campaigns are

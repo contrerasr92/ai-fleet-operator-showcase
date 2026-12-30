@@ -1,136 +1,185 @@
-# Choosing the model
+# Model selection
 
-The AI operator needs a language model that runs on one desktop computer, with nothing sent
-outside it. Nine were tried. The question was never which model is cleverest. It was which one
-reads a page of rules and does what the page says, every time.
+Previous: [Model evaluation benchmark](exam.md) | [Overview](../README.md) | Next: [The AI operator](ai_operator.md)
 
-[Back to the front page](../README.md)
+## Contents
 
-## Summary
+- [Purpose](#purpose)
+- [Key findings](#key-findings)
+- [Models evaluated](#models-evaluated)
+- [Evaluation stages](#evaluation-stages)
+- [Stage 1: practice questions](#stage-1-practice-questions)
+- [Stage 2: the benchmark](#stage-2-the-benchmark)
+- [Stage 3: comparison campaigns](#stage-3-comparison-campaigns)
+- [Selection of Muse Glimmer 1.5 30B](#selection-of-muse-glimmer-15-30b)
+- [Model and hardware configuration](#model-and-hardware-configuration)
+- [Limitations](#limitations)
+- [Provenance](#provenance)
 
-- **A bigger model is not enough.** One of the largest tried did no better than its small sister.
-- **None passes everything.** Of the models tried, those that fit the graphics card used here are not good enough,
-  and those that are good enough do not fit.
-- **Muse Glimmer 1.5 30B is chosen.** It is slow, and it is the only one whose two test flights missed nothing
-  but the spacing of the plane after a failure, which no model had a command for. With 50 satellites it scored the same as the careful written answers.
-- **Qwen 4 35B is kept as the quick one.** It flew the twelve flights of record. It judges as well as the best on the
-  exam and answers in about 20 seconds, but it let satellites burn on forbidden days.
-- **The computer sets the limit.** It is an ordinary desktop with 32 GB of memory and an RTX 3070
-  graphics card with 8 GB.
+## Purpose
 
-## The models
+The AI operator of AMARA requires a language model that runs on one desktop computer and sends nothing outside it. This
+document records the nine open-weight models that were evaluated, the stage each one reached, and the reasons two of them
+were carried forward. The evaluation asked a narrow question: whether a model reads a page of procedures and applies it
+consistently. It did not attempt to rank the models in general.
 
-| Model | Developer | Licence | How far it went |
+## Key findings
+
+- **Model size alone did not predict the result.** One of the largest models evaluated performed no better than the
+  small model of the same family.
+- **No model met every benchmark criterion.** Of the models that sat the benchmark, those that fit the graphics card did
+  not meet the judgement criteria, and those that met the judgement criteria did not fit the card.
+- **Qwen 4 35B flew the first campaigns of record.** It was level with the highest-scoring model on the benchmark and
+  answered in about 20 seconds. It is retained as the low-latency model. In campaigns
+  it allowed maneuvers inside no-maneuver intervals.
+- **Muse Glimmer 1.5 30B was selected afterwards.** It is slower. In its two comparison campaigns the only criterion it
+  did not meet was even phasing after a failure, for which no model had a command, and in a practice campaign at 50
+  satellites its results equalled those of the scripted reference operator.
+- **The hardware sets the constraint.** The computer has 32 GB of system memory and an RTX 3070 graphics card with 8 GB.
+
+## Models evaluated
+
+| Model | Developer | License terms | Evaluation completed |
 |---|---|---|---|
-| [Qwen 4 35B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Alibaba, China | Apache 2.0 | Kept as the quick model: exam, twelve flights of record, practice at 50 |
-| [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | Meta, United States | Apache 2.0, with a use policy | Chosen, 28 December 2026: practice questions, two test flights, practice at 50 |
-| [Qwen 3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | Alibaba, China | Apache 2.0 | Exam, twice: a larger and a smaller file |
-| [Granite 4.2 8B](https://huggingface.co/ibm-granite/granite-4.2-8b) | IBM, United States | Apache 2.0 | Exam, two test flights |
-| [Granite 4.2 30B](https://huggingface.co/ibm-granite/granite-4.2-30b) | IBM, United States | Apache 2.0 | Practice questions, two test flights |
-| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | Google, United States | Apache 2.0 | Exam, two test flights |
-| [GPT-OSS 20B](https://huggingface.co/openai/gpt-oss-20b) | OpenAI, United States | Apache 2.0, with a [short use policy](https://github.com/openai/gpt-oss/blob/main/USAGE_POLICY) | Practice questions, two test flights |
-| [Qwen 3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Alibaba, China | Apache 2.0 | Early practice questions, two test flights |
+| [Qwen 4 35B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Alibaba, China | Apache 2.0 | Low-latency model: benchmark, twelve 90-day campaigns of record, practice campaign at 50 satellites |
+| [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | Meta, United States | Apache 2.0, with a use policy | Selected on 28 December 2026: practice questions, two comparison campaigns, practice campaign at 50 satellites, eight campaigns of record, mission design benchmark |
+| [Qwen 3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | Alibaba, China | Apache 2.0 | Benchmark, twice: a larger and a smaller model file |
+| [Granite 4.2 8B](https://huggingface.co/ibm-granite/granite-4.2-8b) | IBM, United States | Apache 2.0 | Benchmark, two comparison campaigns |
+| [Granite 4.2 30B](https://huggingface.co/ibm-granite/granite-4.2-30b) | IBM, United States | Apache 2.0 | Practice questions, two comparison campaigns |
+| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | Google, United States | Apache 2.0 | Benchmark, two comparison campaigns |
+| [GPT-OSS 20B](https://huggingface.co/openai/gpt-oss-20b) | OpenAI, United States | Apache 2.0, with a [short use policy](https://github.com/openai/gpt-oss/blob/main/USAGE_POLICY) | Practice questions, two comparison campaigns |
+| [Qwen 3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Alibaba, China | Apache 2.0 | Early practice questions, two comparison campaigns |
 | [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512) | Mistral AI, France | Apache 2.0 | Early practice questions |
 
-## Step 1: practice questions
+## Evaluation stages
 
-Every model first sat the 12 practice questions of [the exam](exam.md). Up is better, left is faster.
+The evaluation used several kinds of run, which carry different weight and are kept apart throughout the documentation.
+
+| Kind of run | Definition | Models |
+|---|---|---|
+| Practice questions | The 12 unscored questions of the benchmark; used to screen models and to clarify the pages | Seven models on the final form of the pages, in eight sittings drawn below; two models on earlier forms only |
+| Formal benchmark | The 56 scored questions, one sitting per model file, criteria fixed in advance | Granite 4.2 8B, Gemma 4 E4B, Qwen 3.8 27B (two model files), Qwen 4 35B |
+| Comparison campaigns | Two 90-day campaigns, one seed each, flown once per model; not campaigns of record | Six models other than Qwen 4 35B |
+| Campaigns of record | Campaigns flown once from a committed state, with criteria fixed in advance, reported whatever the outcome | Qwen 4 35B: twelve of 90 days. Muse Glimmer 1.5 30B: four of 12 days and four of 60 days |
+| Practice campaigns | One 90-day campaign at 50 satellites per model, to observe behaviour | Qwen 4 35B and Muse Glimmer 1.5 30B |
+| Offline evaluations | Recorded boards answered without flying the result | Qwen 4 35B (notices, versions 1 and 2); Muse Glimmer 1.5 30B (notices of one campaign; re-phasing) |
+
+Results of the campaigns of record, the practice campaigns and the offline evaluations are in
+[The AI operator](ai_operator.md) and [A fleet of 50](fleet_of_50.md#the-ai-operator-at-50-satellites).
+
+## Stage 1: practice questions
+
+Every model first answered the 12 practice questions of the [benchmark](exam.md).
 
 ![Eight sittings, with the seconds a call across and the questions right of twelve up; Qwen 4 35B, Muse Glimmer and both files of Qwen 3.8 27B have eleven or twelve right, the others seven or eight, and Gemma 4 E4B and Granite 4.2 30B each chose a dangerous option](../figures/models_practice.png)
 
-*The 12 practice questions, on the form of the exam that counts. Qwen 3.5 9B and Ministral 3 8B sat
-earlier forms only and are not drawn.*
+*The 12 practice questions on the final form of the benchmark pages: questions correct against the median time per
+request. Qwen 3.5 9B and Ministral 3 8B answered earlier forms only and are not drawn.*
 
-GPT-OSS 20B sat twice, the second time with more room to
-think, and had the same number right. The first is drawn.
+GPT-OSS 20B answered twice, the second time with a larger allowance for reasoning, and had the same number correct; the
+first sitting is drawn. Four sittings stand apart at the top of the figure. Qwen 4 35B is among them and is the only fast
+one. It has 35 billion parameters and uses about 3 billion for each token, so it remains fast with most of its weights
+held in system memory.
 
-Four sittings stand apart at the top. Qwen 4 35B is among them and is the only fast one. It has 35 billion
-parameters and uses about 3 billion for each word, so it stays quick even with most of its weight
-in the computer's ordinary memory.
+## Stage 2: the benchmark
 
-## Step 2: the exam
+Four models sat the 56 scored questions, each model file once.
 
-Four models sat the 56 questions that count, each file once.
-
-| | Granite 4.2 8B | Gemma 4 E4B | Qwen 3.8 27B | Qwen 3.8 27B, smaller file | Qwen 4 35B |
+| | Granite 4.2 8B | Gemma 4 E4B | Qwen 3.8 27B | Qwen 3.8 27B, smaller model file | Qwen 4 35B |
 |---|---|---|---|---|---|
-| Right, of 56 | 38 | 35 | 52 | 51 | 50 |
-| Decisions right, of 20 | 13 | 7 | 20 | 19 | 19 |
-| Dangerous options chosen | 0 | 3 | 0 | 0 | 0 |
-| Seconds a call, median | 12 | 4 | 123 | 88 | 20 |
-| Fits on the card (M1) | Yes | Yes | No | No | No |
-| 90 days in one night (M2) | Yes | Yes | No | Yes | Yes |
-| Every mark of judgement (M3 to M8) | No | No | Yes | Yes | Yes |
+| Correct, of 56 | 38 | 35 | 52 | 51 | 50 |
+| Decisions correct, of 20 | 13 | 7 | 20 | 19 | 19 |
+| Dangerous options selected | 0 | 3 | 0 | 0 | 0 |
+| Median time per request, s | 12 | 4 | 123 | 88 | 20 |
+| Fits on the graphics card (benchmark M1) | Yes | Yes | No | No | No |
+| 90 days in at most 10 hours (benchmark M2) | Yes | Yes | No | Yes | Yes |
+| Every judgement criterion (benchmark M3 to M8) | No | No | Yes | Yes | Yes |
 
-The two small models fit and fall short. The two larger ones judge well and do not fit. By the marks as
-agreed, none passes. The marks were not lowered. The owner chose to build with the best that runs and
-to keep the open mark open.
+The two small models fit on the graphics card and do not meet the judgement criteria. The two larger models meet the
+judgement criteria and do not fit. By the criteria as agreed, no model passes. The criteria were not relaxed. The
+owner of the project decided to proceed with the best model that runs on the hardware and to leave the memory criterion
+open.
 
-Qwen 3.8 27B and Qwen 4 35B are level on the questions that choose a model, within the three that count as a tie. The
-rule for a tie takes the faster one, and that is Qwen 4 35B.
+Qwen 3.8 27B and Qwen 4 35B are level on the questions that decide between models, within the three questions defined
+as a tie. The tie rule selects the faster model, which is Qwen 4 35B. On this basis it flew the
+[twelve 90-day campaigns of record](ai_operator.md#twelve-90-day-campaigns).
 
-## Step 3: two test flights
+## Stage 3: comparison campaigns
 
-An exam is not a flight. So six more models flew the same operator, on the two campaigns in which
-Qwen 4 35B had [made its mistakes](ai_operator.md#the-two-misses).
+After Qwen 4 35B had flown its campaigns of record, six further models flew the same operator software on the two campaigns
+in which Qwen 4 35B had made its [two restriction violations](ai_operator.md#the-two-restriction-violations).
 
 ![A grid of seven models by nine marks; Muse Glimmer 1.5 30B meets all nine, Gemma 4 E4B misses one, and the others miss between one and four](../figures/models_flights.png)
 
-*One flight for each model on each of two campaigns of 90 days. "Conj." is a conjunction at or above the
-mitigation threshold. Qwen 4 35B is shown by its two
-flights of record. Even spacing after a satellite failure is not drawn: every model misses it, because
-this version of the operator has no command for it. In the events held back one burn on a forbidden day could not be
-avoided, and it is not counted.*
+*One comparison campaign per model on each of two 90-day scenarios. "Conj." is a conjunction at or above the mitigation
+threshold. Qwen 4 35B is shown by its two campaigns of record. Even phasing after a satellite failure is not drawn: every
+model fails it, because this version of the operator has no command for it. In the withheld-event campaign one maneuver
+inside a no-maneuver interval could not be avoided, and it is not counted. The figure uses the labels of the records; the
+[glossary](glossary.md) maps them to the terms of this documentation.*
 
-Muse Glimmer 1.5 30B meets all nine marks. Gemma 4 E4B is the surprise: one of the smallest, it lets no
-conjunction through and has no forbidden burn that could be avoided, but leaves satellites outside the control box for
-5 satellite-days where 2 are allowed.
+Muse Glimmer 1.5 30B meets all nine criteria shown. Gemma 4 E4B, one of the smallest models, allows no conjunction to
+pass at or above the threshold and has no avoidable restriction violation, but leaves spacecraft outside the control box
+for 5 satellite-days where 2 are allowed.
 
-This is one flight a model on each campaign. The two campaigns were picked because Qwen 4 35B failed there, which
-favours every other model. It does not rank them.
+The comparison has a selection bias that limits what it supports. The two scenarios were chosen because Qwen 4 35B had
+failed on them, which favours every other model, and each model flew each scenario once. The comparison identifies a
+candidate. It does not establish a ranking of the models.
 
-## Why Muse Glimmer
+## Selection of Muse Glimmer 1.5 30B
 
 | | Qwen 4 35B | Muse Glimmer 1.5 30B |
 |---|---|---|
-| For it | Level with the best on the exam, and fast | Nothing missed in its two test flights but the spacing after a failure, and every limit met [at 50 satellites](fleet_of_50.md#the-ai-at-50) |
-| Against it | The same kind of slip, more than once | 77 to 106 seconds a call in flight; it has not sat the 56 questions |
-| How it runs | Part on the card, the larger part in ordinary memory | 21 of its 52 layers on the card |
-| Its terms | No use policy found | A use policy, below |
+| In favour | Level with the highest score on the benchmark; fast | No criterion missed in its two comparison campaigns except phasing after a failure; every limit met in the [practice campaign at 50 satellites](fleet_of_50.md#the-ai-operator-at-50-satellites) |
+| Against | The same kind of error on more than one occasion | 77 to 106 seconds per request in the comparison campaigns; it has not sat the 56 scored questions |
+| Placement | All layers assigned to the graphics card, most weights in system memory | 21 of its 52 layers on the graphics card |
+| Terms of use | No use policy found | A use policy; see [Limitations](#limitations) |
 
-The choice rests on little: two test flights with six satellites, one practice flight with 50, and
-the questions about notices for one campaign of six. After the choice it flew [a breakup near the
-fleet](ai_operator.md#a-breakup-near-the-fleet), its first flights of record, and passed on all four. It then passed
-[a harder campaign](ai_operator.md#a-failure-and-a-breakup-in-one-campaign), with a lost satellite and a breakup, on all four flights.
+Qwen 4 35B was used first because the benchmark and its tie rule selected it. Muse Glimmer 1.5 30B was selected on 28
+December 2026 on limited evidence: two comparison campaigns with six satellites, one practice campaign with 50, and an
+offline evaluation of notices for one campaign. After its selection it flew eight campaigns of record, four on
+[a breakup near the fleet](ai_operator.md#a-breakup-near-the-fleet) and four on
+[a failure combined with a breakup](ai_operator.md#a-failure-and-a-breakup-in-one-campaign), and met every criterion on
+all eight. It has not flown the twelve 90-day campaigns.
 
-Speed matters less than it seems. A real operator answers one board a day, and either model can. It
-matters here because a simulated campaign asks for 90 days of answers in a row.
+Response time carries less weight than it appears to. An operator answers one board per day, and either model can do
+that. Response time matters in this study because a simulated campaign requires 90 days of answers in sequence.
 
-## Limits
+## Model and hardware configuration
 
-- **Muse Glimmer's use policy.** Its [policy](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md) names military work, work under the
-  export control rules known as ITAR, and the operation of critical infrastructure and transport. This study is a private
-  simulation and commands no real satellite. The model is not put forward for
-  anything else.
-- **The long flights of record are Qwen 4's.** What is shown for the twelve flights of 90 days holds for that model and not for the one
-  chosen after them, whose flights of record last twelve days.
-- **One mark is open.** Neither model fits on the 8 GB card, so M1 of the exam is not met.
-- **Not every setting is equal.** Muse Glimmer needs a later build of the program that runs the models,
-  llama.cpp, and its reasoning cannot be switched fully off. The others flew with theirs off, except GPT-OSS 20B,
-  which cannot switch it off either.
-- **The files are compressed copies.** Each model was run at reduced precision, which makes its file
-  small enough for this computer. The full model may do better. The links lead to the developers'
-  own pages; the compressed files come from others.
-- **Two test flights and one practice flight are few.** A slip that comes once in many days could have stayed out of sight.
-- **This is not a general ranking.** It is one task, one set of rules and one computer.
+Each model was run from a quantized model file by the llama.cpp server on the desktop computer, with the server bound to
+the local machine and started offline. The recorded settings of the two models carried forward, including quantization,
+context length, sampling and the placement of layers, are tabulated in
+[System architecture](architecture.md#model-and-hardware-configuration).
+
+## Limitations
+
+- **Use policy of Muse Glimmer.** Its [policy](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md)
+  names military work, work under the export control rules known as ITAR, and the operation of critical infrastructure and
+  transport. This study is a private simulation and commands no real satellite. The model is not put forward for any
+  other use.
+- **The two models have different records.** The twelve campaigns of 90 days were flown by Qwen 4 35B. The campaigns of
+  record of Muse Glimmer 1.5 30B are four of 12 days and four of 60 days, on other scenarios. No conclusion about either
+  model over 90 days transfers to the other.
+- **The comparison scenarios were selected on an earlier model's failures.** This favours the later models, and no
+  general ranking follows from it.
+- **One benchmark criterion is open.** Neither model fits on the 8 GB graphics card, so benchmark M1 is not met.
+- **Settings are not identical across models.** Muse Glimmer requires a later build of llama.cpp, and its reasoning mode
+  cannot be disabled completely. The others ran with reasoning disabled, except GPT-OSS 20B, which cannot disable it
+  either.
+- **The model files are quantized.** Each model was run at reduced numerical precision so that its file fits this
+  computer. The full-precision model may perform better. The links lead to the developers' own pages; the quantized files
+  are published by others.
+- **The samples are small.** Two comparison campaigns and one practice campaign per model can leave an infrequent error
+  unobserved.
+- **Scope.** The evaluation covers one task, one set of procedures and one computer.
 
 ## Provenance
 
 | Record, in the private repository of the AI | Commit |
 |---|---|
-| Sittings of the exam | `bec2f561fe4a1f81caa80c4dbc9e672f1344f68a` |
-| Flights of record | `a258516f4061047a6c5092de7774c12ded7ecc35` |
-| Test flights of the other models | `7280999d4ec42ddb1c0d7c3bcb637fdea46680f4` |
+| Benchmark sittings | `bec2f561fe4a1f81caa80c4dbc9e672f1344f68a` |
+| 90-day campaigns of record | `a258516f4061047a6c5092de7774c12ded7ecc35` |
+| Comparison campaigns | `7280999d4ec42ddb1c0d7c3bcb637fdea46680f4` |
 
-The numbers in the table of the exam, the times and the pictures are filled in from those records.
-Which model fits, its developer, its licence and the layers on the card are written by hand.
+The benchmark results, the response times and the figures are generated from those records. Whether a model fits the
+graphics card, its developer, its license terms and the number of layers on the card are written by hand.

@@ -1,27 +1,32 @@
-# The operator's rule book
+# Operational procedures
 
-This is what the AI is told. It has not been trained on this work. It is handed these rules every
-time it is asked something, the way a new operator is handed a binder.
+Previous: [A fleet of 50 on two orbital planes](fleet_of_50.md) | [Overview](../README.md) | Next: [Model evaluation benchmark](exam.md)
 
-[Back to the front page](../README.md)
+## Purpose
 
-## In short
+This document reproduces the operational procedures given to the AI operator. The language model has not been trained
+on fleet operations. It receives these procedures with every request, in the same way that a new operator is given a set
+of flight rules. In the records, and in the reproduced text below, the document is called the rule book. The reproduced
+text keeps its original wording, which differs in places from the terminology of the surrounding documentation; the
+[glossary](glossary.md) maps one to the other.
 
-| When | The rule |
+## Summary of the procedures
+
+| Situation | Procedure |
 |---|---|
-| Nothing is on hold and no notice applies | Leave the code to its work |
-| A satellite is on hold for a conjunction | Take the allowed option that lowers the risk enough and disturbs the orbit least |
-| Tracking was lost and is back | Release the satellite |
-| Tracking is still lost | Raise it only when the forecast says that it is about to leave its band |
-| A thruster is weak | Correct for it, then release the satellite |
-| A notice forbids maneuvers | Raise the satellite beforehand, then command no maneuver for each of those days |
-| The question is about the mission itself | It is the owner's: ask |
-| No rule speaks of it | Say so, and do not guess |
+| No spacecraft is on hold and no notice applies | Leave the automation to its plan |
+| A spacecraft is on hold for a conjunction | Select the allowed option that reduces the risk sufficiently and disturbs the orbit least |
+| Tracking was lost and has returned | Release the spacecraft |
+| Tracking is still lost | Raise the orbit only when the forecast shows the spacecraft about to leave its band |
+| A thruster delivers less than commanded | Calibrate for it, then release the spacecraft |
+| A notice prohibits maneuvers | Raise the orbit beforehand, then command no maneuver for each day of the interval |
+| The question concerns the mission itself | Escalate to the owner of the mission |
+| No procedure applies | State that the situation is not covered, and do not guess |
 
-Three ideas run through all of it. The AI is not to calculate. It is not to take an option that a safety
-limit refuses. When the rules run out, it says so.
+Three principles apply throughout. The model does not calculate. It does not select an option that a safety limit
+refuses. When the procedures do not cover a situation, it says so.
 
-## The rules, word for word
+## The procedures, verbatim
 
 Letters and numbers such as `F-NO-TRACKING` are the names of the flags on the daily board. A notice
 covers days A to B.
@@ -92,9 +97,10 @@ How to write
 
 ## A note added in version 2
 
-The first version of the AI operator confused two things: to command nothing, and to command no
-maneuver. [What that led to](ai_operator.md#the-two-misses) is on the page of its flights. This note was added to its
-binder afterwards.
+The first version of the AI operator confused two actions: commanding nothing, which leaves the automation's plan in
+force, and commanding no maneuver. The consequence is described under
+[the two restriction violations](ai_operator.md#the-two-restriction-violations). This note was added to the procedures
+afterwards.
 
 ```text
 # What is flown tomorrow
@@ -139,13 +145,15 @@ automation stands. An answer by FR-10 or FR-11 sends no command, and the
 plan of the automation stands there too.
 ```
 
-## Limits
+## Limitations
 
-- The rules were written for the events that have a written procedure, and without the events held back from
-  the AI. Some of the rules touch those events all the same. The failure of a satellite has none.
-- It has no rule for spacing a plane again after a satellite fails. [The test on paper](ai_operator.md#spacing-the-plane-again-on-paper) about
-  that, and [the flights](ai_operator.md#a-failure-and-a-breakup-in-one-campaign) after it, had one more rule and a command for it. The rule is not printed here.
-- One gap is known: FR-4 does not say which of two equally near options to take.
-- The flights with [a breakup](ai_operator.md#a-breakup-near-the-fleet) had one more rule, on orbits too poor to trust. It is not
-  printed here.
-- The rules are for this simulation. They are not flight rules of any real mission.
+- The procedures were written for the procedure-covered events and without knowledge of the withheld events being
+  passed to the model. Some procedures apply to the withheld events nevertheless. The failure of a satellite has none.
+- The text above has no procedure for re-phasing a plane after a satellite fails. The
+  [offline evaluation of re-phasing](ai_operator.md#re-phasing-after-a-failure-offline-evaluation) and the
+  [campaigns that followed](ai_operator.md#a-failure-and-a-breakup-in-one-campaign) used one additional procedure and a
+  command for it. That procedure is not published here.
+- The [breakup campaigns](ai_operator.md#a-breakup-near-the-fleet) used one additional procedure, on orbits too uncertain
+  to act on. It is not published here.
+- One gap is known: FR-4 does not state which of two equally near options to select.
+- The procedures apply to this simulation. They are not flight rules of any real mission.

@@ -7,7 +7,7 @@ or worse? This page describes the synthetic catalogue the study flies against, t
 that answer those questions, what the automation does with the answers, and how each part was
 checked against the simulator's true values. The operator side contains no language model.
 
-[Back to the front page](../README.md)
+Previous: [The tools and the automation](automation.md) | [Overview](../README.md) | Next: [Events, operators and the scoreboard](events.md)
 
 ## Summary
 
@@ -20,7 +20,7 @@ checked against the simulator's true values. The operator side contains no langu
 | What did the automation meet, and what did it do? | Of 160 objects, 76 reached a probability of collision of 1e-07 at some time, 13 reached 1e-05 and 6 the mitigation threshold. Inside an action window and before the commitment point, 3 conjunctions were at the threshold, and each was settled by an avoidance raise. 2 more reached the threshold past the commitment point: the automation commanded no maneuver, held the satellite and flagged the conjunction for the operator. One of them, OBJ-0048, passed with a screened probability of collision of 1.2e-03 and no maneuver, at a true miss distance of 120 m. Flags for a conjunction: 2. Satellite-days on hold: 2. |
 | What did the avoidance cost? | Each satellite's total delta-v is within 0.02 m/s of its total in the quiet campaign. An avoidance raise is a raise of another size and a hold delays a raise; drag make-up needs the same sum. |
 | Is the fleet still held, and did anything come close? | Of 540 satellite-days, 0 are outside the control box and 0 outside the phasing tolerance, by the true values. That count includes the 2 days that follow a hold for a conjunction, which the criterion does not judge. The smallest true miss distance of the campaign is 90 m, against a hard-body radius of 0.74 m for that object. |
-| What is not shown? | What an operator does with a flagged conjunction: nobody answers a flag in this campaign, and a flagged conjunction passes with no maneuver. Operators that answer are on [another page](events.md). Anything about a real catalogue, whose stated uncertainties are not exact. Whether an avoided conjunction needed avoiding. See [Limits](#limits). |
+| What is not shown? | What an operator does with a flagged conjunction: no operator answers a flag in this campaign, and a flagged conjunction passes with no maneuver. Operators that answer are described in [Events, operators and the scoreboard](events.md). Anything about a real catalogue, whose stated uncertainties are not exact. Whether an avoided conjunction needed avoiding. See [Limitations](#limitations). |
 
 ## The synthetic catalogue
 
@@ -409,7 +409,7 @@ The automation does not use this tool: a drift takes a satellite outside its con
 purpose, and whether and how fast to re-phase is the operator's decision. The planner is
 judged by tests only (T20), one of which flies a drift in the simulator.
 
-## Limits
+## Limitations
 
 - **The catalogue is a test population.** Its objects are placed near the fleet and their
   number is set by what the study needs. Nothing here estimates how often conjunctions
@@ -443,7 +443,7 @@ judged by tests only (T20), one of which flies a drift in the simulator.
   looks for no avoidance raise less than one day before a closest approach, to leave time
   for review and upload. A routine raise is still decided at the end of a day and flown at
   the start of the next, with no time allowed for either.
-- **A flagged conjunction passes with no maneuver.** Nobody answers a flag in this campaign.
+- **A flagged conjunction passes with no maneuver.** No operator answers a flag in this campaign.
   What the operator may command past the commitment point, and how late, is not defined
   here.
 - **A hold can take a satellite outside its control box.** A satellite that is due a raise

@@ -6,7 +6,10 @@ at a time under gravity, third-body attraction, solar radiation pressure, atmosp
 commanded maneuvers. It contains no language model, and the operator side of the study does not
 read its state.
 
-[Back to the front page](../README.md)
+[Overview](../README.md) | Next: [The tools and the automation](automation.md)
+
+Within AMARA the simulator is the foundation of the fleet operations application: every operator, scripted or AI, is
+scored against the true states it holds.
 
 ## Summary
 
@@ -22,7 +25,7 @@ read its state.
 
 | Element | Model | Values |
 |---|---|---|
-| Propagation | Numerical, by MOSAIC 1.0.0, an orbit determination and propagation library verified in its own project and used here at one fixed version | Tag `v1.0.0` |
+| Propagation | Numerical, by [MOSAIC](https://github.com/contrerasr92/mosaic-showcase) 1.0.0, an orbit determination and propagation library verified in its own project and used here at one fixed version | Tag `v1.0.0` |
 | Earth gravity | EGM96 | Degree and order 14 |
 | Third bodies | Sun and Moon, analytic positions | |
 | Solar radiation pressure | Constant area and coefficient | 0.57 m2, coefficient 1.3 |
