@@ -66,13 +66,12 @@ Qwen 4 35B flew twelve campaigns of record with six satellites, each of 90 simul
 the procedure-covered events of campaign K, and six use the withheld events of campaign H, which were fixed before any
 operator was flown and for which the procedures were written without specific rules.
 
-![Two rows of six flights; in the campaign with written rules the first seed has a forbidden burn on day 36, in the campaign of events held back the sixth has one on day 40, and the other ten have none](../figures/operator_flights.png)
+![Two rows of six campaigns; with procedure-covered events the first seed has a restriction violation on day 36, with withheld events the sixth has one on day 40, and the other ten have none](../figures/operator_flights.png)
 
 *Twelve campaigns of record. A seed fixes the atmosphere, the errors and the catalogue of a campaign. In each of the six
 withheld-event campaigns one further maneuver inside a no-maneuver interval could not be avoided, because a safety limit
 did not allow the avoidance maneuver to be cancelled. The scripted reference operator has the same maneuver, and it is not
-counted. The figure uses the labels of the records: "events with written rules" are the procedure-covered events,
-"events held back" are the withheld events, and a "forbidden burn" is a maneuver inside a no-maneuver interval.*
+counted.*
 
 | Campaign criterion | Procedure-covered events, six campaigns | Withheld events, six campaigns |
 |---|---|---|
@@ -167,7 +166,7 @@ fragments are so uncertain that a computed probability of collision carries no i
 direct hit. A low value is therefore not evidence of a safe pass. The correct response is to command no maneuver, request
 additional tracking of one of the fragments, and reassess on the following day.
 
-![Four flights of twelve days: after the breakup on day 5 the AI asks for tracking on days 6 and 7, on day 6 only in the last flight, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](../figures/operator_breakup.png)
+![Four campaigns of twelve days: after the breakup on day 5 the AI operator asks for tracking on days 6 and 7, on day 6 only in the last campaign, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](../figures/operator_breakup.png)
 
 *Commands of Muse Glimmer 1.5 30B by day. Four campaigns of record of 12 days, each flown once.*
 
@@ -265,7 +264,7 @@ A satellite is lost, the remaining satellites are re-phased, and a rocket body b
 with six satellites. There are two scenarios. In the first the breakup occurs during the re-phasing, and in the second as
 the re-phasing ends. Each was flown on two seeds.
 
-![Four flights of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each flight; two or three spans in which maneuvers are forbidden](../figures/operator_campaign_l.png)
+![Four campaigns of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each campaign; two or three no-maneuver intervals](../figures/operator_campaign_l.png)
 
 *Decisions of Muse Glimmer 1.5 30B. Four campaigns of record, each flown once. A marker is placed on the day of the
 decision, and the maneuver follows on the next day. A grey bar applies to one spacecraft, so another can maneuver during

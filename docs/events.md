@@ -6,7 +6,7 @@ operator between the daily board and the fleet, and scores what each operator le
 The same 90 simulated days are flown by three operators on six seeds:
 unattended automation, a one-line release rule, and a scripted reference operator. Together they are the
 baseline against which an AI operator is measured, and the acceptance criteria for it are set from
-them. In the records and in some figures these three are labelled "nobody", "release rule" and "reference answers". No campaign on this page has a language model in it.
+them. In the records these three are named "nobody", "release rule" and "reference answers". No campaign on this page has a language model in it.
 
 Previous: [Conjunction assessment and collision avoidance](conjunctions.md) | [Overview](../README.md) | Next: [A fleet of 50 on two orbital planes](fleet_of_50.md)
 

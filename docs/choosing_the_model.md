@@ -114,8 +114,7 @@ in which Qwen 4 35B had made its [two restriction violations](ai_operator.md#the
 *One comparison campaign per model on each of two 90-day scenarios. "Conj." is a conjunction at or above the mitigation
 threshold. Qwen 4 35B is shown by its two campaigns of record. Even phasing after a satellite failure is not drawn: every
 model fails it, because this version of the operator has no command for it. In the withheld-event campaign one maneuver
-inside a no-maneuver interval could not be avoided, and it is not counted. The figure uses the labels of the records; the
-[glossary](glossary.md) maps them to the terms of this documentation.*
+inside a no-maneuver interval could not be avoided, and it is not counted.*
 
 Muse Glimmer 1.5 30B meets all nine criteria shown. Gemma 4 E4B, one of the smallest models, allows no conjunction to
 pass at or above the threshold and has no avoidable restriction violation, but leaves spacecraft outside the control box
