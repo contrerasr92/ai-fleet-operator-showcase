@@ -1,6 +1,6 @@
 # Mission design
 
-Being a fleet operator is the AI's first role. Mission design is its second, and it has just begun. The question is the same
+Being a fleet operator is AMARA's first role. Mission design is its second, and it has just begun. The question is the same
 in a new place: can a small language model on a desktop computer judge a design, when checked tools do all the calculating?
 
 **The answer so far.** On the first step, yes. Muse Glimmer 1.5 30B sat a written exam once and met every limit. It judged

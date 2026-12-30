@@ -1,4 +1,10 @@
-# AI Fleet Operator
+# AMARA
+
+**Autonomous Mission Architecture and Reasoning Agents.** AMARA is an AI system for aerospace missions. It runs on one desktop
+computer, with no cloud service. Its first role is fleet operator, and most of this page is about that role. Its second, mission
+design, has begun.
+
+"Autonomous" means that it acts alone in simulation only. It supports a person's decision, and it commands no real satellite.
 
 Code can fly six satellites, and the same code can fly 50. What it cannot do is read an
 instruction, or deal with an event it was not written for. That part goes to an operator, and it
@@ -164,7 +170,7 @@ More: [the AI at 50](docs/fleet_of_50.md#the-ai-at-50).
 
 ## A second role: mission design
 
-The same AI has begun a second job: judging the design of a servicing mission, with checked tools doing every calculation. On
+AMARA has begun a second job: judging the design of a servicing mission, with checked tools doing every calculation. On
 the first step, flight and fuel, it sat a written exam once and met every limit. It judged 50 questions and 3 whole clients
 without inventing a number. That is a first step, not a designed spacecraft.
 

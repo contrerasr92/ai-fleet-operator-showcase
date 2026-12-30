@@ -2,7 +2,8 @@
 
 ## What this repository contains
 
-Results and reasoning of the study: pages and figures generated from the results of recorded runs. Four pieces
+Results and reasoning of the study of AMARA (Autonomous Mission Architecture and Reasoning Agents), an AI system that acts
+alone in simulation only: pages and figures generated from the results of recorded runs. Four pieces
 are copied from the private repository of the AI: its rule book, the note of version 2, one practice question of the exam, and one entry of
 a shift log.
 
