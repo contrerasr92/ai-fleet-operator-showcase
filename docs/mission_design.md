@@ -12,13 +12,14 @@ subsystem steps are objectives and are labelled as such.
 
 ## Key findings
 
-- Muse Glimmer 1.5 30B sat the benchmark once and met every limit. It judged 50 of
+- Muse Glimmer 1.5 30B sat the benchmark once and met all scored acceptance criteria. It judged 50 of
   50 individual questions and 3 of
   3 complete client cases correctly, and it reported no number that a tool had not
   calculated.
+- A subsequent review of the answers identified three reasoning and reporting errors outside the scored criteria. All
+  three are reported below.
 - The result shows that the model reads tool results under agreed rules. It does not show that the model can design a
   spacecraft.
-- Three errors were found by reading the answers. None violates a criterion, and all three are reported below.
 
 ## The mission
 

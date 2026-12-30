@@ -1,21 +1,25 @@
 # AMARA
 
-**Autonomous Mission Architecture and Reasoning Agents.** AMARA is a research project that develops a locally hosted,
-AI-assisted environment for space mission engineering and operations. A language model running on a single desktop
-computer, with no cloud service, reasons over operational and design problems, and verified flight dynamics software
-performs every calculation. All autonomous activity described in this repository takes place in simulation only. The system
-supports an engineer's decision, and it commands no real satellite.
+**Autonomous Mission Architecture and Reasoning Agents**
 
-**Long-term objective.** The intended end state is an engineering environment in which an engineer can pose a request such
-as "Design a mission extension vehicle capable of extending the operational life of this geostationary satellite" and
-receive a traceable mission architecture: trajectory and propellant budgets, subsystem sizing and the assumptions behind
-them, with each number produced by a verified tool. That environment is an objective and has not been built. The
-demonstrated capability is narrower and is stated below.
+AMARA is an independent research project exploring how locally hosted artificial intelligence can support space mission
+engineering, satellite operations and mission architecture.
 
-**Current application.** The first application is AI-assisted fleet operations. A local language model acts as the
-operator of a simulated fleet of six co-planar satellites in a sun-synchronous orbit near 550 km, and its decisions are
-scored against acceptance criteria fixed before each evaluation. Mission design is developed in parallel, and its first
-evaluation, on the trajectory and propellant of a geostationary servicing mission, is complete.
+The long-term objective is to develop an engineering environment capable of responding to requests such as:
+
+> Design a mission extension vehicle capable of extending the operational life of this geostationary satellite.
+
+Answering that request requires coordination across multiple engineering disciplines, from orbital mechanics and propulsion
+to spacecraft sizing and mission requirements. AMARA is being developed to coordinate these analyses through specialized
+engineering tools, with traceable calculations and explicit design assumptions. That environment is an objective and has
+not been built.
+
+Development began with satellite fleet operations, where decisions can be evaluated against known simulation conditions,
+established procedures and measurable mission outcomes.
+
+The current system operates entirely in simulation on a single desktop computer without cloud-based inference. All
+autonomous activity described in this repository takes place in simulation only. A language model selects among options
+that verified flight dynamics software has calculated, and the system commands no real satellite.
 
 ## Project at a glance
 
@@ -26,7 +30,7 @@ evaluation, on the trajectory and propellant of a geostationary servicing missio
 | Simulated fleet | 6 satellites on one orbital plane; a scaling study with 50 satellites on two planes |
 | Language models evaluated | Nine open-weight models; Qwen 4 35B and Muse Glimmer 1.5 30B were carried into campaigns |
 | Campaigns of record with an AI operator | 12 of 90 days (Qwen 4 35B); 4 of 12 days and 4 of 60 days (Muse Glimmer 1.5 30B) |
-| Mission design | First benchmark (flight and propellant) met |
+| Mission design | First benchmark (flight and propellant): all scored criteria met; three unscored errors found in review |
 | In progress | Breakup scenario with two AI operators |
 | Not demonstrated | Real spacecraft operation, human workload, an AI operator meeting every criterion over 90 days |
 
@@ -34,8 +38,9 @@ evaluation, on the trajectory and propellant of a geostationary servicing missio
 
 1. **Automation absorbs routine work as the fleet grows.** At 50 satellites the automation flies
    13.4 maneuvers on a mean day without operator input, against
-   1.4 at six. A satellite failure remains the peak operational workload:
-   24 spacecraft require an operator command on one day.
+   1.4 at six. A satellite failure consistently produced a concentrated workload
+   of 24 spacecraft requiring a command on one day. The largest observed workload, 29 spacecraft on one day,
+   occurred during a geomagnetic storm in one campaign of six.
 2. **The first AI operator did not meet its acceptance criteria.** Over twelve 90-day campaigns Qwen 4 35B allowed no
    conjunction to pass at or above the mitigation threshold at its last screening. On two campaigns it allowed a
    maneuver inside a no-maneuver interval that could have been avoided. The criterion permits none.
@@ -49,9 +54,10 @@ evaluation, on the trajectory and propellant of a geostationary servicing missio
    493 m, and no tool screens the fleet's own satellites against each other.
 5. **Of the models that sat the benchmark, none both fits the graphics card and meets its judgement criteria.** The two
    models carried forward run partly from system memory.
-6. **The first mission design benchmark was met.** Muse Glimmer 1.5 30B judged 50 of
-   50 questions and 3 of 3
-   complete client cases correctly, and reported no number that a tool had not calculated.
+6. **The first mission design benchmark met its scored criteria.** Muse Glimmer 1.5 30B met all scored acceptance
+   criteria across 50 individual questions and 3 complete client cases, and
+   reported no number that a tool had not calculated. A subsequent review of the answers identified three reasoning and
+   reporting errors outside the scored criteria.
 
 ## System architecture
 
@@ -85,22 +91,19 @@ flowchart LR
 three operators, which share the board, commands and safety limits. The language model selects among calculated options
 and supplies no number that is used. Further diagrams: [System architecture](docs/architecture.md).*
 
-## The engineering narrative
-
-### Motivation
+## Engineering motivation
 
 Flight dynamics software can maintain a constellation until it meets a situation outside its design: an instruction in
 plain language, a spacecraft that cannot be tracked, a failed satellite, a fragmentation event. Those situations go to
 an operator. AMARA examines how far a language model on local hardware can take the operator's part while software
 remains the only authority on any number.
 
-### Why fleet operations came first
+## Satellite fleet operations as a starting point
 
 Fleet operations give a bounded and measurable problem: a small set of commands, decisions that can be replayed, and
-outcomes scored against the true state held by the simulator. The same structure of procedures, verified tools and fixed
-acceptance criteria carries over to mission design.
+outcomes scored against the true state held by the simulator.
 
-### Engineering foundation
+## Flight dynamics and automation
 
 The [fleet simulator](docs/simulator.md) propagates six satellites under gravity, drag, third-body attraction and solar
 radiation pressure, using the [MOSAIC](https://github.com/contrerasr92/mosaic-showcase) orbit determination and propagation
@@ -110,33 +113,39 @@ library at the fixed version 1.0.0. The [flight dynamics tools and automation](d
 of collision. [Events, operators and the scoreboard](docs/events.md) defines the events the automation cannot resolve, the
 commands, the safety limits and the acceptance criteria.
 
-### From 6 to 50 satellites
+## Scaling constellation operations
 
 ![Bars for 6 and 50 satellites: automated maneuvers and encounters grow about eightfold; spacecraft needing a command stay below one on a mean day and reach 24 after a failure](figures/front_six_to_fifty.png)
 
-*Counts per day for the whole fleet, median of six simulated campaigns. "Answers" are spacecraft that received at least one
-operator command on that day.*
+*Counts per day for the whole fleet, median of six campaigns. "Answers" are spacecraft given at least one operator
+command on that day.*
 
 The [scaling study](docs/fleet_of_50.md) flies two planes of 25 satellites with the same
-software. The peak figure counts spacecraft commanded by the scripted reference operator. It is not a count of independent
-decisions, since the re-phasing of a plane is one plan, and it is not a measurement of human workload.
+software, and counts spacecraft commanded by the scripted reference operator.
 
-### The AI fleet operator
+| Event | Spacecraft requiring a command on one day |
+|---|---|
+| Ordinary operating day | 0 to 3 |
+| Satellite failure and re-phasing of its plane | 24, in every campaign |
+| Largest observed geomagnetic storm response | 29, in one campaign of six; at most 7 in the other five |
+
+These are not counts of independent decisions, since the re-phasing of a plane is one plan, and they are not a measurement
+of human workload.
+
+## AI-assisted fleet operations
 
 Once per simulated day the [AI operator](docs/ai_operator.md) receives the daily board and, for each spacecraft that needs
 a decision, a page of options calculated by software. It selects one option and cites the procedure applied. A malformed
 answer is returned once and then replaced by a safe default, an option refused by a safety limit is not flown, and a
-situation outside the [operational procedures](docs/rule_book.md) is escalated and logged. In one recorded example the
-notice "No maneuvers on SAT-1 on days 34, 35 and 36: its payload is being calibrated." was read correctly and the correct procedure was cited, yet the selected option
-allowed the scheduled maneuver.
+situation outside the [operational procedures](docs/rule_book.md) is escalated and logged.
 
-### Model selection
+## Language model evaluation
 
 Nine models were screened with practice questions, four sat the formal [model evaluation benchmark](docs/exam.md), and six
 flew two comparison campaigns each. [Model selection](docs/choosing_the_model.md) records why Qwen 4 35B, the low-latency
 model, flew the first campaigns of record and why Muse Glimmer 1.5 30B was selected afterwards.
 
-### Twelve 90-day campaigns
+## Operational performance
 
 | Acceptance criterion | Procedure-covered events, six campaigns | Withheld events, six campaigns |
 |---|---|---|
@@ -145,36 +154,44 @@ model, flew the first campaigns of record and why Muse Glimmer 1.5 30B was selec
 | Spacecraft kept in the control box; propellant | Met on all | Met on all |
 | Plane evenly phased after a failure | Not evaluated | Not met; no command was available |
 
-Qwen 4 35B flew all twelve. In one violation the model reasoned correctly and selected the wrong option; in the other it
+Qwen 4 35B flew twelve 90-day campaigns of record. In one violation the model reasoned correctly and selected the wrong option; in the other it
 miscounted a day. A revised operator, version 2, did not meet the criteria of its offline evaluation either. See
 [the campaigns and both violations](docs/ai_operator.md#twelve-90-day-campaigns).
 
-### Failures and breakups
+## Anomaly and fragmentation response
 
 Muse Glimmer 1.5 30B flew a rocket-body breakup near the fleet, and a satellite failure combined with a breakup. The
 seeds were selected because they exercise the scenario, the samples are small, and one incorrect decision was recorded
-that no criterion detects. The model's use policy confines it to this private simulation; see
-[the limitations of model selection](docs/choosing_the_model.md#limitations). Details are in
-[the AI operator](docs/ai_operator.md#a-breakup-near-the-fleet).
+that no criterion detects. Details are in [the AI operator](docs/ai_operator.md#a-breakup-near-the-fleet) and in
+[the limitations of model selection](docs/choosing_the_model.md#limitations).
 
-### From one operator to two
+## Coordinated spacecraft operations
 
 The scenario under evaluation separates the space domain awareness (SDA) operator, which publishes orbit files for the
 fragments and assigns tracking, from the fleet operator, which performs conjunction assessment and commands avoidance
 maneuvers. The software is built and has flown in trial campaigns with the scripted reference operator. The evaluation
 with a language model in each role is in progress, and no result is shown.
 
-### Mission architecture
+## Toward integrated mission design
 
-The [mission design](docs/mission_design.md) application evaluates a geostationary servicing mission. Its first step, flight
-and propellant, has a completed benchmark. Propulsion, power, attitude control, communications and the complete vehicle are
-objectives, described in the [roadmap](docs/roadmap.md).
+The fleet operations investigation provides a framework for interpreting engineering information, coordinating numerical
+tools, applying constraints and evaluating decisions against measurable outcomes. The same responsibilities arise during
+mission design, where the system must evaluate competing configurations against mission requirements.
 
-### Limitations and direction
+AMARA's second application investigates this capability through the preliminary design of a geostationary servicing
+mission. The first evaluation addresses trajectory feasibility and propellant requirements. Subsequent evaluations are
+intended to incorporate spacecraft subsystem sizing and integrated design trades in stages.
+
+The first [mission design](docs/mission_design.md) benchmark, summarized in key finding 6, shows that the model reads
+tool results under agreed rules. It does not show that the model can design a spacecraft. Propulsion, power, attitude control, communications and the complete
+vehicle are objectives, described in the [roadmap](docs/roadmap.md).
+
+## Current limitations and future work
 
 Every result is from simulation with assumed event rates, a synthetic catalogue and simplified tracking. No human operator
-was measured, and no model has met every acceptance criterion over 90 days. The [roadmap](docs/roadmap.md) separates
-implemented, in-progress and envisioned work.
+was measured, and no model has met every acceptance criterion over 90 days. The engineering environment
+described in the opening remains an objective. The [roadmap](docs/roadmap.md) separates implemented, in-progress and
+envisioned work.
 
 ## Documentation
 
