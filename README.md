@@ -11,7 +11,7 @@ desktop computer, with no cloud service.
 with a breakup. Over twelve campaigns of 90 days a quicker model did well and did not pass: twice it let a satellite burn on a
 day when that was forbidden. The chosen model has not flown those twelve.
 
-The page follows the study in order: the problem, the seat, the AI, its tests, and what comes after. Each part links to a
+The page follows the study in order: the problem, the seat, the AI, its tests, a second role, and what comes after. Each part links to a
 page with the detail.
 
 ## A fleet grows, and so does the operator's load
@@ -162,6 +162,14 @@ results as the written answers. Qwen 4 let one satellite burn on a forbidden day
 
 More: [the AI at 50](docs/fleet_of_50.md#the-ai-at-50).
 
+## A second role: mission design
+
+The same AI has begun a second job: judging the design of a servicing mission, with checked tools doing every calculation. On
+the first step, flight and fuel, it sat a written exam once and met every limit. It judged 50 questions and 3 whole clients
+without inventing a number. That is a first step, not a designed spacecraft.
+
+More: [mission design](docs/mission_design.md).
+
 ## What comes after: two seats
 
 In the tests above the AI was handed the list of pieces after a breakup. In a real breakup somebody has to make that list, and
@@ -207,6 +215,7 @@ As everywhere in this study, the AI supports a decision and commands no real sat
 | [Choosing the model](docs/choosing_the_model.md) | Nine models compared: practice, exam and test flights |
 | [The exam](docs/exam.md) | What is asked, one practice question, the pass marks |
 | [The operator's rule book](docs/rule_book.md) | What the AI is told, word for word |
+| [Mission design](docs/mission_design.md) | The AI's second role: the first exam, what it showed and what it did not |
 | [A fleet of 50 on two orbital planes](docs/fleet_of_50.md) | What code absorbs and what reaches the operator at 50 satellites, and the AI on two planes of 25 |
 | [Events, operators and the scoreboard](docs/events.md) | The events that code cannot handle, the commands and safety limits, the scoreboard and the pass marks |
 | [Conjunction assessment and collision avoidance](docs/conjunctions.md) | The catalogue of other objects, the probability of collision, and how a raise is changed to avoid one |
