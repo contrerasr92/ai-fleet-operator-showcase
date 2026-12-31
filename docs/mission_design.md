@@ -1,6 +1,6 @@
 # Mission design
 
-Previous: [The AI operator](ai_operator.md) | [Overview](../README.md) | Next: [System architecture](architecture.md)
+Previous: [Coordinated AI operations](coordinated_operations.md) | [Overview](../README.md) | Next: [System architecture](architecture.md)
 
 ## Purpose
 

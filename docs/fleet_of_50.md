@@ -24,7 +24,7 @@ tools, the same automation and the same scripted reference operator. For each da
 performs without input and the spacecraft that require an operator command. Within AMARA it supplies the motivation for
 AI-assisted fleet operations: it shows which part of the work grows with the fleet and which part reaches an operator.
 It is a study beside the six-satellite mission, on which the AI operator is evaluated and which is unchanged.
-[One section](#the-ai-operator-at-50-satellites) reports two practice campaigns with a language model; everywhere else the
+[One section](#the-ai-operator-at-50-satellites) reports two exploratory campaigns with a language model; everywhere else the
 operator is the scripted reference operator.
 
 Three quantities are kept apart throughout. An **answer** is one spacecraft that received at least one operator command
@@ -41,7 +41,7 @@ of one re-phasing plan. Human workload, meaning the time and attention an operat
 | What reaches the operator on ordinary days? | Little. With instructions, tracking outages and weak thrusters as frequent for each satellite as with six, 0.61 satellites a day need an answer, 3 on the largest day of any seed. On half of the days no spacecraft requires a command. |
 | What is the peak operational workload? | A satellite failure, consistently: its whole plane is re-phased, and 24 satellites need an answer on one day in every campaign. Answers go on for about 11 days. The largest day observed is in a geomagnetic storm on one seed of six, with 29 satellites; the other five seeds have at most 7 in the storm. |
 | Do the two planes stay clear of each other? | Yes, on all 18 pairs of campaigns. Where the planes cross, the radii of their satellites never come closer than 3.7 km, against a limit of 1 km. The closest approach between satellites of different planes is 4.2 km. |
-| Has an AI operator flown it? | Two models have, once each, in practice campaigns, as two planes of 25 processed one after the other. One met every limit. The other allowed one maneuver inside a no-maneuver interval. See [the AI operator at 50 satellites](#the-ai-operator-at-50-satellites). |
+| Has an AI operator flown it? | Two models have, once each, in exploratory campaigns, as two planes of 25 processed one after the other. One met every limit. The other allowed one maneuver inside a no-maneuver interval. See [the AI operator at 50 satellites](#the-ai-operator-at-50-satellites). |
 | What is not shown? | An AI operator that meets its criteria at this scale, or any human operator; any screening between the fleet's own satellites; whether the events are as frequent as those of a real fleet. See [Limitations](#limitations). |
 
 ## The failed satellite
@@ -140,8 +140,8 @@ that seed the longest in answers.
 ## The AI operator at 50 satellites
 
 Two models flew the 50 satellites, once each: [Qwen 4 35B and Muse Glimmer 1.5 30B](choosing_the_model.md). Both
-used version 2 of [the AI operator](ai_operator.md) with the events of the case K at rate. These are practice campaigns on
-one seed and are not campaigns of record.
+used version 2 of [the AI operator](ai_operator.md) with the events of the case K at rate. These are exploratory campaigns on
+one seed and are not formal evaluation campaigns.
 
 Muse Glimmer 1.5 30B met every limit on both planes, with the same results as the scripted reference operator. Qwen 4
 35B met every limit on plane B. On plane A it allowed one maneuver inside a no-maneuver interval.
@@ -171,7 +171,7 @@ Two errors account for the results of Qwen 4 35B:
   of two burns, on day 51.
 - **Spacecraft on hold were left unanswered.** On three days of plane B the model stated that no spacecraft needed a
   decision while spacecraft were on hold. They were released one or two days late, within the limits. This error did not
-  occur in the six-satellite campaigns of record.
+  occur in the six-satellite formal evaluation campaigns.
 
 Muse Glimmer 1.5 30B is the slower of the two, at about 129 seconds per request against
 33, so its 90 days took about ten hours and those of Qwen 4 35B about three. Both ran on an RTX
@@ -180,7 +180,7 @@ Muse Glimmer 1.5 30B is the slower of the two, at about 129 seconds per request 
 The models were given a context length of 16,384 tokens, twice that of the six-satellite campaigns, because the longer
 board does not fit otherwise. The limits were agreed before the campaigns. One seed per model shows how each behaves at
 this scale and does not show how often either makes an error. The owner of the project decided not to fly this
-configuration as a campaign of record.
+configuration as a formal evaluation campaign.
 
 ## The estimate made before the campaigns
 
@@ -258,7 +258,7 @@ here is compared with flight data, so nothing here is validation.
 
 - **Own satellites are not screened.** This holds within a plane, as above, and between the
   planes. The planes stay clear by their altitudes, and nothing would notice if they did not.
-- **No human operator, and one practice campaign per model.** Outside the section on the AI operator the commands are
+- **No human operator, and one exploratory campaign per model.** Outside the section on the AI operator the commands are
   those of the scripted reference operator, whose rules were written with the events known. The counts state how many
   spacecraft require a command. They do not state how long a decision takes or whether an operator could handle 24 in a day.
 - **The rate of the events is an assumption.** It is that of campaign K, chosen to test an
@@ -279,7 +279,7 @@ here is compared with flight data, so nothing here is validation.
 | Commit that flew the campaigns of six satellites | `646fd710696084681b0a85adcd298e4f0f2f5d21` |
 | Fingerprint of the mission file of plane A (SHA-256) | `e295274d9b14fa8ac3a04bdf5ad1fafd1ab93aeeb8ad3192e40ae4b905ff3d4a` |
 | Fingerprint of the mission file of plane B (SHA-256) | `7dec52f5953078c37b3b0d7037b00e2fa19c275c84cb23b5c05abe8e2285cb06` |
-| Commit of the practice campaigns of the AI operator, in the private repository of the AI | `f192ac0201f8077d0f731dc4a6c0f8afa63fbd1a` |
+| Commit of the exploratory campaigns of the AI operator, in the private repository of the AI | `f192ac0201f8077d0f731dc4a6c0f8afa63fbd1a` |
 
 Every result on this page is filled in from the results files when the page is built. The
 estimate, the limits, the days and seeds named in the text and the counts of campaigns are

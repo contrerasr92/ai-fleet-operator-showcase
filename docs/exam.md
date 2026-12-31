@@ -10,7 +10,7 @@ applies the [operational procedures](rule_book.md) stated on them. A sitting tak
 it identifies the procedures a model does not follow. In the records the benchmark is called "the exam".
 
 Within AMARA the benchmark is the first of three evaluation stages. The second is a pair of comparison campaigns and
-the third is the campaigns of record, both described in [Model selection](choosing_the_model.md) and
+the third is the formal evaluation campaigns, both described in [Model selection](choosing_the_model.md) and
 [The AI operator](ai_operator.md).
 
 ## Content

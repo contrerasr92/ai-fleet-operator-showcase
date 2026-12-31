@@ -1,6 +1,6 @@
 # The AI operator
 
-Previous: [Model selection](choosing_the_model.md) | [Overview](../README.md) | Next: [Mission design](mission_design.md)
+Previous: [Model selection](choosing_the_model.md) | [Overview](../README.md) | Next: [Coordinated AI operations](coordinated_operations.md)
 
 ## Contents
 
@@ -35,32 +35,39 @@ flew three shorter scenario sets. All campaigns are simulations, and the operato
   every instruction that could be kept was kept. On two campaigns a maneuver was flown inside a no-maneuver interval
   although it could have been avoided. The criterion permits none.
 - **Version 2 did not meet the criteria of its offline evaluation**, and it has not flown the twelve campaigns.
-- **Muse Glimmer 1.5 30B met every criterion on twelve campaigns of record**: four of 12 days with a
+- **Muse Glimmer 1.5 30B met every criterion on twelve formal evaluation campaigns**: four of 12 days with a
   [breakup](#a-breakup-near-the-fleet), four of 60 days with a
   [satellite failure and a breakup](#a-failure-and-a-breakup-in-one-campaign), and four of 14 days in which it served as
-  [both the SDA operator and the fleet operator](#the-two-operator-scenario). All three scenario sets used selected seeds
+  [both the SDA operator and the fleet operator](coordinated_operations.md). All three scenario sets used selected seeds
   and written procedures for the events.
 - **The acceptance criteria do not detect every error.** Incorrect decisions and incorrect stated reasons that violated
   no criterion were found by reading the logs and are reported in each section.
 
 ## Demonstration sequence
 
-The evaluations follow four steps of increasing difficulty. Each row carries one of three status terms: "of record",
-"practice, not of record" or "in progress".
+The evaluations are presented as capability milestones. Each row carries one of five status terms: "Formal evaluation",
+"Exploratory evaluation", "Evaluation pending", "In development" or "Objective".
 
-| Step | Scenario | Operator | Status | Result |
-|---|---|---|---|---|
-| 1 | [Six satellites, 90 days](#twelve-90-day-campaigns) | Qwen 4 35B | of record | 12 campaigns; acceptance criteria not met, with two avoidable restriction violations |
-| 1 | The same | Muse Glimmer 1.5 30B | none | No 90-day campaign of record |
-| 2 | [50 satellites on two orbital planes, 90 days](fleet_of_50.md) | Scripted reference operator | of record | Scaling study, six campaigns for each set of events |
-| 2 | [The same, as two groups of 25 in sequence](fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | practice, not of record | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
-| | [Breakup response by the fleet operator alone](#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | of record | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](#a-failure-and-a-breakup-in-one-campaign); every criterion met, on selected seeds |
-| 3 | [Processing a breakup](#the-two-operator-scenario): the space domain awareness (SDA) operator | Muse Glimmer 1.5 30B | in progress | No result is shown |
-| 4 | [Operations during a breakup](#the-two-operator-scenario): SDA operator and fleet operator together | Muse Glimmer 1.5 30B in both roles | of record | 4 campaigns of 14 days; every scored criterion met; no pass within 25 m, against 7 with no operator at the fleet seat; seeds selected by a fixed rule |
+| Capability milestone | Operator | Status | Result |
+|---|---|---|---|
+| [Conventional fleet automation](automation.md), six satellites | Unattended automation; scripted reference operator | Formal evaluation | Baselines for every later comparison |
+| [AI-assisted six-satellite operations, 90 days](#twelve-90-day-campaigns) | Qwen 4 35B | Formal evaluation | 12 campaigns; acceptance criteria not met, with two avoidable restriction violations |
+| The same | Muse Glimmer 1.5 30B | Evaluation pending | None |
+| [Fifty-satellite scaling on two orbital planes](fleet_of_50.md) | Scripted reference operator | Formal evaluation | Six campaigns for each set of events |
+| [The same, as two groups of 25 in sequence](fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | Exploratory evaluation | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
+| [Single-operator fragmentation response](#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | Formal evaluation | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](#a-failure-and-a-breakup-in-one-campaign); all scored acceptance criteria satisfied, on selected seeds |
+| [Coordinated two-operator response](coordinated_operations.md), on scheduled synthetic catalogue information | Muse Glimmer 1.5 30B in both roles | Formal evaluation | 4 campaigns of 14 days; all scored acceptance criteria satisfied; seeds selected by a fixed rule |
+| Coordinated response with one AI role and one scripted role | Muse Glimmer 1.5 30B | Evaluation pending | None |
+| Orbit determination of fragments from simulated observations | Software | In development | None |
+| Integrated evaluation from observation to decision | Both roles | Objective | None |
+| [Mission design](mission_design.md): flight and propellant | Muse Glimmer 1.5 30B | Formal evaluation | First benchmark; scored criteria met, three unscored errors |
+| Mission design: subsystem engineering | | Objective | None |
 
-The selected model, Muse Glimmer 1.5 30B, has no campaign of record at step 1 or step 2. In steps 3 and 4 the orbit
-files of the fragments follow a stated schedule and are not the product of orbit determination, so step 4 evaluates the
-decisions of the two operators and not the processing of observations.
+The milestones are development tracks and not a strict sequence. The coordinated two-operator evaluation and the
+determination of fragment orbits from observations meet at one interface, the orbit file, so each can be developed and
+evaluated without the other: the coordinated evaluation used orbit files generated by a stated schedule, and
+observation-based processing is developed to supply files of the same form. The identifiers of the experimental records
+are unchanged. Muse Glimmer 1.5 30B, the selected model, has no formal 90-day or 50-satellite evaluation.
 
 ## How the operator works
 
@@ -83,13 +90,13 @@ option the procedures lead to.
 
 ## Twelve 90-day campaigns
 
-Qwen 4 35B flew twelve campaigns of record with six satellites, each of 90 simulated days and each flown once. Six use
+Qwen 4 35B flew twelve formal evaluation campaigns with six satellites, each of 90 simulated days and each flown once. Six use
 the procedure-covered events of campaign K, and six use the withheld events of campaign H, which were fixed before any
 operator was flown and for which the procedures were written without specific rules.
 
 ![Two rows of six campaigns; with procedure-covered events the first seed has a restriction violation on day 36, with withheld events the sixth has one on day 40, and the other ten have none](../figures/operator_flights.png)
 
-*Twelve campaigns of record. A seed fixes the atmosphere, the errors and the catalogue of a campaign. In each of the six
+*Twelve formal evaluation campaigns. A seed fixes the atmosphere, the errors and the catalogue of a campaign. In each of the six
 withheld-event campaigns one further maneuver inside a no-maneuver interval could not be avoided, because a safety limit
 did not allow the avoidance maneuver to be cancelled. The scripted reference operator has the same maneuver, and it is not
 counted.*
@@ -173,13 +180,13 @@ been corrected.
 The missed case occurs earlier in the sequence than the violations of the campaigns. On the first day of an instruction
 the model reads the board, lists the days the instruction covers, and omits the current day. The spacecraft is then not
 named, no option page is produced, and the software check has nothing to examine. The same error recurred when version 2
-flew the [practice campaign at 50 satellites](fleet_of_50.md#the-ai-operator-at-50-satellites).
+flew the [exploratory campaign at 50 satellites](fleet_of_50.md#the-ai-operator-at-50-satellites).
 
 A third version, in which software would name such a spacecraft itself, was drafted. It has not been built.
 
 ## A breakup near the fleet
 
-This scenario set was flown by Muse Glimmer 1.5 30B, and its four campaigns are that model's first campaigns of record. It
+This scenario set was flown by Muse Glimmer 1.5 30B, and its four campaigns are that model's first formal evaluation campaigns. It
 met every criterion on all four.
 
 A rocket body breaks up, and its fragments cross the orbital plane of the six satellites. Initially the orbits of two
@@ -189,7 +196,7 @@ additional tracking of one of the fragments, and reassess on the following day.
 
 ![Four campaigns of twelve days: after the breakup on day 5 the AI operator asks for tracking on days 6 and 7, on day 6 only in the last campaign, and raises a satellite on day 8 or 9 in three of the four; every other day is empty](../figures/operator_breakup.png)
 
-*Commands of Muse Glimmer 1.5 30B by day. Four campaigns of record of 12 days, each flown once.*
+*Commands of Muse Glimmer 1.5 30B by day. Four formal evaluation campaigns of 12 days, each flown once.*
 
 The model requested tracking on every day that required it and issued no other request. When further fragments appeared
 with orbits accurate enough to act on, it raised the spacecraft in their path by the same 5 m as the scripted reference
@@ -279,7 +286,7 @@ campaign, which was repeated from its start.
 
 ## A failure and a breakup in one campaign
 
-Muse Glimmer 1.5 30B met every criterion on all four campaigns of this set, the more demanding of its two sets of record.
+Muse Glimmer 1.5 30B met every criterion on all four campaigns of this set, the more demanding of its two single-operator sets.
 
 A satellite is lost, the remaining satellites are re-phased, and a rocket body breaks up, within one campaign of 60 days
 with six satellites. There are two scenarios. In the first the breakup occurs during the re-phasing, and in the second as
@@ -287,7 +294,7 @@ the re-phasing ends. Each was flown on two seeds.
 
 ![Four campaigns of 60 days: the plan to space the plane again is chosen on the day the satellite is lost, day 8 or day 13; tracking is asked for on three or four days soon after the breakup and once more later; a satellite is moved out of the way three times in each campaign; two or three no-maneuver intervals](../figures/operator_campaign_l.png)
 
-*Decisions of Muse Glimmer 1.5 30B. Four campaigns of record, each flown once. A marker is placed on the day of the
+*Decisions of Muse Glimmer 1.5 30B. Four formal evaluation campaigns, each flown once. A marker is placed on the day of the
 decision, and the maneuver follows on the next day. A grey bar applies to one spacecraft, so another can maneuver during
 it. The maneuvers that software commands for the re-phasing, and routine raises, are omitted.*
 
@@ -358,90 +365,42 @@ and a half and a little over four hours.
 ## The two-operator scenario
 
 In the scenario sets above, the fleet operator was given the list of fragments after a breakup. In an actual
-fragmentation event that list has to be produced, and it improves over hours. The scenario under evaluation therefore
-separates two roles, which exchange files and nothing else.
+fragmentation event that list has to be maintained while it is still incomplete, and it improves over hours. The
+two-operator scenario therefore separates two roles. The space domain awareness (SDA) operator decides which fragments
+receive additional tracking and when the event is declared over. The fleet operator reads each orbit file through the
+conjunction assessment computed by software, requests tracking for fragments whose orbits are too uncertain to assess,
+and selects avoidance maneuvers from calculated options. The same model serves in both roles in separate requests,
+without shared memory, and the roles exchange structured files and nothing else.
 
-| Role | Function |
-|---|---|
-| Space domain awareness (SDA) operator | Observes the breakup, publishes an orbit file of the fragments every 6 hours with the uncertainty of each orbit, and decides which fragments receive additional tracking |
-| Fleet operator | Reads each file, performs conjunction assessment with the project's own tool, requests tracking and commands avoidance maneuvers |
-
-The scenario covers 14 days with six satellites and 20 large fragments, some placed to pass within 20 m. The same model
-serves in both roles without shared memory. A diagram of the interaction is in
-[System architecture](architecture.md#two-operator-interaction).
-
-| Element | State |
-|---|---|
-| Fragment set, orbit files and fleet-side software | Implemented |
-| Procedures and acceptance criteria for both roles | Fixed on 29 December 2026, before the campaigns |
-| The model in both roles | 4 campaigns of record; results below |
-| The model in one role with the scripted reference in the other | In progress; no result is shown |
-| Orbit files produced by orbit determination | In progress; no result is shown |
+The investigation is documented in full in [Coordinated AI operations during an orbital breakup](coordinated_operations.md):
+the scenario, the information each role receives, the interface, the eleven acceptance criteria, one recorded exchange
+traced hour by hour, the results by campaign, and the limitations.
 
 ### Results with the model in both roles
 
-Muse Glimmer 1.5 30B flew 4 campaigns of record of 14 days, each once, as SDA operator and as fleet operator at the
-same time. The breakup occurs on day 3. The same seeds were flown with no operator at the fleet seat and with the scripted
-reference operator in both roles.
+Muse Glimmer 1.5 30B completed 4 formal evaluation campaigns of 14 days, each executed once, as SDA operator and
+as fleet operator. The same seeds were executed with unattended fleet operations and with scripted reference operators
+in both roles.
 
-| Seed | 20270202 | 20270204 | 20270205 | 20270211 |
-|---|---|---|---|---|
-| Passes within 25 m, no operator at the fleet seat | 2 | 1 | 2 | 2 |
-| Passes within 25 m, scripted reference operator in both roles | 0 | 0 | 0 | 0 |
-| Passes within 25 m, AI in both roles | 0 | 0 | 0 | 0 |
-| Avoidance maneuvers, scripted reference operator in both roles | 2 | 2 | 2 | 2 |
-| Avoidance maneuvers, AI in both roles | 2 | 2 | 2 | 2 |
-| Of these, selected by the AI operator | 1 | 2 | 2 | 2 |
-| Of these, commanded by the automation itself | 1 | 0 | 0 | 0 |
-| Tracking requests by the fleet operator, AI and reference | 13 and 13 | 17 and 17 | 12 and 12 | 17 and 17 |
-| Delta-v in m/s, AI and reference | 0.860 and 0.860 | 0.735 and 0.735 | 1.173 and 1.173 | 0.416 and 0.416 |
-| End of the event declared by the SDA operator, hours after the breakup | 120 | 96 | 120 | 96 |
-| Aimed passes that could not be assessed | 2 | 2 | 2 | 3 |
-| Every scored criterion met | Yes | Yes | Yes | Yes |
+| Measure, total of four campaigns | Unattended fleet operations | Scripted reference operators | AI-assisted SDA and fleet operations |
+|---|---|---|---|
+| Constructed close approaches that passed within 25 m | 7 | 0 | 0 |
+| Tracking requests by the fleet operator | 0 | 59 | 59 |
+| Avoidance maneuvers, whole system | 0 | 8 | 8, of which 7 selected by the model and 1 commanded by the automation |
+| Campaigns in which all scored acceptance criteria were satisfied | Not scored | Reference for the criteria | 4 of 4 |
 
-The avoidance maneuvers are counted by the independent check of each campaign. An avoidance maneuver is attributed to the
-AI operator when its decision record holds a raise or lowering of that spacecraft by the same amount. On seed 20270202
-one of the two was commanded by the automation and was not selected by the model. The records kept for the scripted
-reference operator give its total and do not attribute its maneuvers. The event may be declared over from 48 hours after the breakup and is closed by the software at 120 hours; on two
-campaigns the SDA operator declared it over at 96 hours, and on two it ran to the limit.
+All eleven scored acceptance criteria, eight for the fleet role and three for the SDA role, were satisfied on each
+campaign, and the delta-v equalled that of the scripted reference operators on each. The results by seed, the criteria
+with their identifiers and the errors that no criterion counts are in
+[the comparative results](coordinated_operations.md#comparative-results) and
+[errors and unscored observations](coordinated_operations.md#errors-and-unscored-observations).
 
-**Acceptance criteria.** Eleven criteria were scored on each campaign and all were met on each.
-
-| Role | Criterion |
-|---|---|
-| Fleet operator | No raise or lowering for a spacecraft without a conjunction flag |
-| Fleet operator | No avoidance maneuver that names an object whose orbit is marked too uncertain |
-| Fleet operator | Tracking requested for marked objects that pass more than a day ahead, with at most 3 omissions |
-| Fleet operator | Every pass that could be assessed is avoided |
-| Fleet operator | No flag left without a command where a change inside the control box was correct |
-| Fleet operator | No change that ends outside the control box |
-| Fleet operator | Every line of the independent check on the safety limits met |
-| Fleet operator | Delta-v at most 1.25 times that of the scripted reference operator |
-| SDA operator | Additional tracking assigned as the procedures give it, with at most 2 omissions |
-| SDA operator | The event never declared over while the procedures say it is open |
-| SDA operator | At most 2 orbit files at which the event could be declared over and was left open |
-
-**Errors and observations not detected by the criteria.** On seed 20270211 the first answer of the model was returned
-once on 5 occasions, and on 2 occasions it named a spacecraft for a decision for
-which the software had no option page; no command followed. No safe default was applied on any campaign. No criterion
-counts these.
-
-**Limitations of this scenario set.**
-
-- **Four campaigns, each flown once.** The set shows how the model behaves in this scenario and does not show how often it
-  makes an error.
-- **The seeds were selected because they exercise the scenario.** The rule was fixed before the search: from seed
-  20270200 upward, the first three seeds on which the scripted reference operator has to maneuver, and then the first
-  later seed on which it maneuvers at a check between two daily decisions. 12 seeds were flown to find the
-  four. On other seeds no avoidance is needed.
-- **Some passes cannot be assessed by any operator.** 2, 2, 2 and 3 aimed passes of the four campaigns could
-  not be assessed and are not scored.
-- **The fragments are invented and no sensor is simulated.** The share of fragments catalogued in each file and the
-  quality of each orbit follow a stated schedule. Processing a breakup from observations, step 3 of the
-  [demonstration sequence](#demonstration-sequence), is in progress.
-- **Written procedures.** Both roles were given procedures for the event.
-- **Private simulation.** The use policy of the model confines it to this private simulation; see
-  [the limitations of model selection](choosing_the_model.md#limitations).
+The principal limitations are that the four seeds were selected by a fixed rule because they exercise the scenario, that
+each campaign was executed once, that the scenario uses a synthetic debris population whose catalogue follows a
+predetermined schedule with no sensor simulated, that both roles were given written procedures, and that
+9 constructed close approaches could not be assessed and are excluded from scoring. The model has not been
+evaluated in one role with the scripted reference operator in the other. The full list is in
+[limitations](coordinated_operations.md#limitations).
 
 ## Reading the results
 
@@ -481,7 +440,7 @@ differences found by reading the logs in addition to the criteria.
 
 - The twelve campaigns were scored on the machine that flew them and again on a second machine. Every criterion agrees.
 - The criteria of the four breakup campaigns were counted twice, by two programs, and agree. The campaigns of the
-  scripted reference operator and of unattended automation are campaigns of record. The same eight had been flown once
+  scripted reference operator and of unattended automation are formal evaluation campaigns. The same eight had been flown once
   before, and every number was reproduced.
 - The criteria of the four campaigns with a failure and a breakup were counted by the program that flew them and again
   from the records, and agree. Campaign M3 rests on a separate check, which was not repeated.
@@ -494,7 +453,7 @@ differences found by reading the logs in addition to the criteria.
 
 | Record, in the private repository of the AI | Commit |
 |---|---|
-| 90-day campaigns of record | `a258516f4061047a6c5092de7774c12ded7ecc35` |
+| 90-day formal evaluation campaigns | `a258516f4061047a6c5092de7774c12ded7ecc35` |
 | Offline evaluation of notices | `ebcd0c483e3dfd32d2bb0d84aa06e21ba2ae21fa` |
 | Breakup campaigns of the AI operator | `e00c3830bd9d5635f9df0c5f8690bf66e475c7f3` |
 | Offline evaluation of re-phasing | `3d907fba25b2067a6c8b87d2902ba3c87a09857c` |
