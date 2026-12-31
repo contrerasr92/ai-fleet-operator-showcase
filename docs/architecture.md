@@ -10,6 +10,7 @@
 - [Operational decision sequence](#operational-decision-sequence)
 - [Two-operator interaction](#two-operator-interaction)
 - [Long-term mission architecture](#long-term-mission-architecture)
+- [The operations animation](#the-operations-animation)
 - [Model and hardware configuration](#model-and-hardware-configuration)
 - [Limitations](#limitations)
 
@@ -18,7 +19,7 @@
 This document describes how the parts of AMARA (Autonomous Mission Architecture and Reasoning Agents) are connected, which
 part holds authority over each kind of decision, and how the language models were configured in the recorded evaluations.
 It separates three states of maturity. The fleet operations system and the first mission design benchmark are implemented.
-The two-operator breakup scenario is built on the software side and its evaluation with a language model is in progress.
+The two-operator breakup scenario is implemented and has four campaigns of record with a language model in both roles.
 The mission architecture environment is an objective. Each diagram is labelled with the state it shows. All autonomous
 activity takes place in simulation only.
 
@@ -106,8 +107,8 @@ flowchart LR
     FLT -- "commands" --> FLEET["Six simulated satellites"]
 ```
 
-*Software implemented; evaluation with a language model in progress. The two operators exchange an orbit file and a tracking
-request and nothing else, and the same model is to serve in each role without shared memory.*
+*Implemented, with four campaigns of record. The two operators exchange an orbit file and a tracking
+request and nothing else, and the same model serves in each role without shared memory.*
 
 The scenario covers 14 days with six satellites and 20 large fragments, some placed to pass within 20 m of a satellite. No
 sensor is simulated: the share of fragments catalogued in each file and the quality of each orbit follow a stated schedule.
@@ -134,6 +135,34 @@ flowchart TB
 
 *Envisioned. Only the flight and propellant step has an implemented tool set and a completed benchmark. The other blocks
 are objectives and imply no implemented function.*
+
+## The operations animation
+
+The animation at the head of the [overview](../README.md) shows two recorded simulation campaigns one after the other.
+They are separate simulations and are divided by a title card.
+
+| Scene | Campaign | Operator | Length |
+|---|---|---|---|
+| First | The [scaling study](fleet_of_50.md): 50 satellites on two orbital planes, procedure-covered events at the rate of the six-satellite campaigns | Scripted reference operator | 90 days, every second day shown |
+| Second | One of the [60-day campaigns](ai_operator.md#a-failure-and-a-breakup-in-one-campaign) with a satellite failure and a breakup, six satellites | AI operator, Muse Glimmer 1.5 30B | 60 days |
+
+Both campaigns are of record. The campaigns were fixed before the animation was drawn and were not selected for their
+appearance. Every element drawn is read from the record of its campaign, and a test compares each frame with that record.
+
+- **Orbital planes.** Each plane is drawn from the recorded inclination and right ascension of the ascending node of its
+  reference orbit, in one fixed orthographic view.
+- **Spacecraft status.** Marker shape and colour give the recorded status of each spacecraft on that day: nominal, maneuver
+  flown, inside a no-maneuver interval, tracking outage or failed.
+- **Counters of the first scene.** Maneuvers flown on that day and spacecraft given a command on that day.
+- **Panel of the second scene.** The commands the model selected on that day and the verdict of the software. Every
+  selected command in this campaign passed validation and the safety limits, so the animation shows no refusal. A
+  maneuver selected on one day is flown on the next.
+- **Timeline of the second scene.** The events of the campaign by kind: the satellite failure, the breakup, the no-maneuver
+  intervals, a tracking outage, a weak thruster and the close approaches of objects catalogued late.
+
+The animation is schematic. A spacecraft is drawn at its recorded initial position along the orbit plus its recorded
+phasing error, with a common rotation added at a rate chosen for viewing; the true rate is about 15 revolutions per day.
+The orbits are drawn at about twice the radius of the Earth, against a true ratio of about 1.09, and time is compressed.
 
 ## Model and hardware configuration
 

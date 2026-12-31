@@ -17,20 +17,15 @@ not been built.
 Development began with satellite fleet operations, where decisions can be evaluated against known simulation conditions,
 established procedures and measurable mission outcomes.
 
-The current system operates entirely in simulation on a single desktop computer without cloud-based inference. All
-autonomous activity described in this repository takes place in simulation only. A language model selects among options
-that verified flight dynamics software has calculated, and the system commands no real satellite.
+AMARA runs locally on a single desktop computer. All autonomous operations take place in simulation, where a language
+model selects from actions calculated and validated by flight dynamics software.
 
 ![Animation in two scenes. First, Earth with two orbital planes of 25 satellites each over 90 days, each spacecraft marked by its status, with counters of maneuvers and commands. Then one orbital plane of six satellites over 60 days with an AI operator: one satellite fails, the others are re-phased, and a panel lists the commands the model selected each day and the software's verdict](figures/operations.gif)
 
-*Two recorded simulations, shown one after the other. The first scene is the scaling study: 50 satellites on two
-orbital planes with the scripted reference operator over 90 days. The second scene is a different campaign: six
-satellites with the AI operator, Muse Glimmer 1.5 30B, over 60 days that include a satellite failure and a breakup. Its
-panel lists the commands the model selected each day and the verdict of the software. Every selected command in this
-campaign passed validation and the safety limits, so the animation shows no refusal. Marker shape and colour give the
-recorded status of each spacecraft: nominal, maneuver flown, inside a no-maneuver interval, tracking outage or failed.
-Positions along the orbit are schematic, the orbits are drawn larger than to scale, and time is compressed. Both
-campaigns are of record and exist in simulation only.*
+*Two recorded simulation campaigns. The first illustrates a 50-satellite constellation operating over 90 days under the
+scripted reference operator. The second follows an AI operator managing six satellites through a spacecraft failure and
+fragmentation event over 60 days. Orbital positions are schematic and time is compressed. Details:
+[the operations animation](docs/architecture.md#the-operations-animation).*
 
 ## Project at a glance
 
@@ -53,9 +48,10 @@ campaigns are of record and exist in simulation only.*
 2. **The first AI operator did not meet its acceptance criteria.** Over twelve 90-day campaigns Qwen 4 35B allowed no
    conjunction to pass at or above the mitigation threshold at its last screening. On two campaigns it allowed a
    maneuver inside a no-maneuver interval that could have been avoided. The criterion permits none.
-3. **The model selected afterwards met the criteria of two shorter scenario sets.** Muse Glimmer 1.5 30B met every
-   criterion on four 12-day breakup campaigns and on four 60-day campaigns that combine a satellite failure with a
-   breakup. Both sets use selected seeds and written procedures, and the model has not flown the twelve 90-day
+3. **The model selected afterwards met the criteria of three shorter scenario sets.** Muse Glimmer 1.5 30B met every
+   criterion on four 12-day breakup campaigns, on four 60-day campaigns that combine a satellite failure with a
+   breakup, and on four 14-day breakup campaigns in which it served as both the SDA operator and the fleet operator.
+   All three sets use selected seeds and written procedures, and the model has not flown the twelve 90-day
    campaigns. Its use policy confines it to this private simulation.
 4. **Screening has known gaps.** In five of the six campaigns with procedure-covered events, one encounter passed
    unscreened during a tracking outage, for every operator. At 50 satellites a failed satellite drifted within 1 km of
@@ -76,15 +72,16 @@ The evaluations follow four steps of increasing difficulty. Each row carries one
 | Step | Scenario | Operator | Status | Result |
 |---|---|---|---|---|
 | 1 | [Six satellites, 90 days](docs/ai_operator.md#twelve-90-day-campaigns) | Qwen 4 35B | of record | 12 campaigns; acceptance criteria not met, with two avoidable restriction violations |
-| 1 | The same | Muse Glimmer 1.5 30B | | No 90-day campaign of record |
+| 1 | The same | Muse Glimmer 1.5 30B | none | No 90-day campaign of record |
 | 2 | [50 satellites on two orbital planes, 90 days](docs/fleet_of_50.md) | Scripted reference operator | of record | Scaling study, six campaigns for each set of events |
 | 2 | [The same, as two groups of 25 in sequence](docs/fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | practice, not of record | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
 | | [Breakup response by the fleet operator alone](docs/ai_operator.md#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | of record | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign); every criterion met, on selected seeds |
 | 3 | [Processing a breakup](docs/ai_operator.md#the-two-operator-scenario): the space domain awareness (SDA) operator | Muse Glimmer 1.5 30B | in progress | No result is shown |
-| 4 | [Operations during a breakup](docs/ai_operator.md#the-two-operator-scenario): SDA operator and fleet operator together | Muse Glimmer 1.5 30B | in progress | No result is shown |
+| 4 | [Operations during a breakup](docs/ai_operator.md#the-two-operator-scenario): SDA operator and fleet operator together | Muse Glimmer 1.5 30B in both roles | of record | 4 campaigns of 14 days; every scored criterion met; no pass within 25 m, against 7 with no operator at the fleet seat; seeds selected by a fixed rule |
 
 The selected model, Muse Glimmer 1.5 30B, has no campaign of record at step 1 or step 2. In steps 3 and 4 the orbit
-files of the fragments follow a stated schedule and are not the product of orbit determination.
+files of the fragments follow a stated schedule and are not the product of orbit determination, so step 4 evaluates the
+decisions of the two operators and not the processing of observations.
 
 ## System architecture
 
@@ -197,8 +194,19 @@ that no criterion detects. Details are in [the AI operator](docs/ai_operator.md#
 
 The scenario under evaluation separates the space domain awareness (SDA) operator, which publishes orbit files for the
 fragments and assigns tracking, from the fleet operator, which performs conjunction assessment and commands avoidance
-maneuvers. The software is built and has flown in trial campaigns with the scripted reference operator. The evaluation
-with a language model in each role is in progress, and no result is shown.
+maneuvers. Muse Glimmer 1.5 30B served in both roles, without shared memory, on 4 campaigns of record of 14 days.
+
+| Fleet seat | Passes within 25 m, four campaigns | Avoidance maneuvers per campaign |
+|---|---|---|
+| No operator | 7 | 0 |
+| Scripted reference operator | 0 | 2 |
+| AI operator, with the AI as SDA operator | 0 | 2, of which the model selected 1, 2, 2 and 2; the automation commanded the rest |
+
+Every scored criterion of both roles was met on all four campaigns, and the delta-v equalled that of the scripted
+reference operator on each. The seeds were selected by a rule fixed beforehand that picks campaigns in which the
+reference operator has to maneuver, the fragments are invented, and their orbit files follow a stated schedule. Step 3,
+orbit determination by the SDA operator, is in progress. Details and limitations are in
+[the two-operator scenario](docs/ai_operator.md#the-two-operator-scenario).
 
 ## Toward integrated mission design
 
@@ -217,9 +225,18 @@ vehicle are objectives, described in the [roadmap](docs/roadmap.md).
 ## Current limitations and future work
 
 Every result is from simulation with assumed event rates, a synthetic catalogue and simplified tracking. No human operator
-was measured, and no model has met every acceptance criterion over 90 days. The engineering environment
+was measured, no model has met every acceptance criterion over 90 days, and the system commands no real satellite. The engineering environment
 described in the opening remains an objective. The [roadmap](docs/roadmap.md) separates implemented, in-progress and
 envisioned work.
+
+## Development
+
+AMARA is an independent engineering research project developed by Ricardo Contreras, an aerospace engineer with a
+background in orbital analysis, space domain awareness and software development.
+
+The project investigates the integration of flight dynamics, spacecraft operations, artificial intelligence and systems
+engineering. The underlying implementation remains private, while this repository documents the architecture, experimental
+methodology, verification activities and results.
 
 ## Documentation
 

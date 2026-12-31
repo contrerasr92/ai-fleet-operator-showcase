@@ -42,7 +42,7 @@ consistently. It did not attempt to rank the models in general.
 | Model | Developer | License terms | Evaluation completed |
 |---|---|---|---|
 | [Qwen 4 35B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Alibaba, China | Apache 2.0 | Low-latency model: benchmark, twelve 90-day campaigns of record, practice campaign at 50 satellites |
-| [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | Meta, United States | Apache 2.0, with a use policy | Selected on 28 December 2026: practice questions, two comparison campaigns, practice campaign at 50 satellites, eight campaigns of record, mission design benchmark |
+| [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | Meta, United States | Apache 2.0, with a use policy | Selected on 28 December 2026: practice questions, two comparison campaigns, practice campaign at 50 satellites, twelve campaigns of record, mission design benchmark |
 | [Qwen 3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | Alibaba, China | Apache 2.0 | Benchmark, twice: a larger and a smaller model file |
 | [Granite 4.2 8B](https://huggingface.co/ibm-granite/granite-4.2-8b) | IBM, United States | Apache 2.0 | Benchmark, two comparison campaigns |
 | [Granite 4.2 30B](https://huggingface.co/ibm-granite/granite-4.2-30b) | IBM, United States | Apache 2.0 | Practice questions, two comparison campaigns |
@@ -135,10 +135,11 @@ candidate. It does not establish a ranking of the models.
 
 Qwen 4 35B was used first because the benchmark and its tie rule selected it. Muse Glimmer 1.5 30B was selected on 28
 December 2026 on limited evidence: two comparison campaigns with six satellites, one practice campaign with 50, and an
-offline evaluation of notices for one campaign. After its selection it flew eight campaigns of record, four on
-[a breakup near the fleet](ai_operator.md#a-breakup-near-the-fleet) and four on
-[a failure combined with a breakup](ai_operator.md#a-failure-and-a-breakup-in-one-campaign), and met every criterion on
-all eight. It has not flown the twelve 90-day campaigns.
+offline evaluation of notices for one campaign. After its selection it flew twelve campaigns of record, four on
+[a breakup near the fleet](ai_operator.md#a-breakup-near-the-fleet), four on
+[a failure combined with a breakup](ai_operator.md#a-failure-and-a-breakup-in-one-campaign) and four in
+[both operator roles of a breakup](ai_operator.md#the-two-operator-scenario), and met every criterion on
+all twelve. It has not flown the twelve 90-day campaigns.
 
 Response time carries less weight than it appears to. An operator answers one board per day, and either model can do
 that. Response time matters in this study because a simulated campaign requires 90 days of answers in sequence.

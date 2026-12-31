@@ -19,13 +19,14 @@ repository should be read as evidence for it.
 | Model evaluation benchmark and selection among nine models | [Benchmark](exam.md), [model selection](choosing_the_model.md) | One sitting per model file; comparison campaigns favour the later models |
 | AI fleet operator over twelve 90-day campaigns (Qwen 4 35B) | [The AI operator](ai_operator.md#twelve-90-day-campaigns) | Two avoidable restriction violations; acceptance criteria not met |
 | AI fleet operator in a breakup, and in a failure combined with a breakup (Muse Glimmer 1.5 30B) | [The AI operator](ai_operator.md#a-breakup-near-the-fleet) | Eight short campaigns on selected seeds, with written procedures for both events |
+| SDA operator and fleet operator together in a breakup (Muse Glimmer 1.5 30B in both roles) | [The AI operator](ai_operator.md#the-two-operator-scenario) | Four 14-day campaigns on selected seeds; orbit files follow a stated schedule |
 | Mission design, step 1: flight and propellant for a geostationary servicing mission | [Mission design](mission_design.md) | One sitting of one model on invented clients |
 
 ## In progress
 
 | Work | State |
 |---|---|
-| Two-operator breakup scenario | Fragment set, orbit files, fleet-side software and acceptance criteria are in place. The evaluation with a language model as fleet operator, as SDA operator and in both roles is under way. No result is shown |
+| Two-operator breakup scenario, one role at a time | The model in one role with the scripted reference operator in the other. No result is shown |
 | Mission design, step 2: propulsion | Rules and acceptance criteria are fixed. No model has been evaluated |
 
 ## Envisioned
