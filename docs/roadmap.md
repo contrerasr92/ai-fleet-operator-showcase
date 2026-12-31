@@ -20,6 +20,7 @@ repository should be read as evidence for it.
 | AI fleet operator over twelve 90-day campaigns (Qwen 4 35B) | [The AI operator](ai_operator.md#twelve-90-day-campaigns) | Two avoidable restriction violations; acceptance criteria not met |
 | AI fleet operator in a breakup, and in a failure combined with a breakup (Muse Glimmer 1.5 30B) | [The AI operator](ai_operator.md#a-breakup-near-the-fleet) | Eight short campaigns on selected seeds, with written procedures for both events |
 | Coordinated SDA operator and fleet operator in a breakup (Muse Glimmer 1.5 30B in both roles) | [Coordinated AI operations](coordinated_operations.md) | Four 14-day campaigns on selected seeds, each executed once; orbit files follow a stated schedule |
+| AI fleet operator with a scripted SDA operator in the same breakup scenario (Muse Glimmer 1.5 30B) | [The fleet operator role with a scripted SDA operator](coordinated_operations.md#the-fleet-operator-role-with-a-scripted-sda-operator) | All scored criteria satisfied on 3 of 4 campaigns; on one, a raise that the procedure did not call for. At one decision the same pages received a different answer than in the two-role campaign |
 | Mission design, step 1: flight and propellant for a geostationary servicing mission | [Mission design](mission_design.md) | One sitting of one model on invented clients |
 
 ## In development
@@ -27,7 +28,6 @@ repository should be read as evidence for it.
 | Work | State |
 |---|---|
 | Coordinated breakup scenario: AI SDA operator with scripted fleet operator | Isolates the contribution and the errors of the SDA role. Evaluation pending |
-| Coordinated breakup scenario: scripted SDA operator with AI fleet operator | Isolates the contribution and the errors of the fleet role. Evaluation pending |
 | Orbit determination of fragments from simulated observations | Software in development, with its method fixed before its evaluation campaigns; no result shown. Relation to the separate MOSAIC study: [orbit determination and the SDA operational environment](orbit_determination.md) |
 | Mission design, step 2: propulsion | Rules and acceptance criteria are fixed. No model has been evaluated |
 

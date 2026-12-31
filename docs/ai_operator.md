@@ -57,7 +57,8 @@ The evaluations are presented as capability milestones. Each row carries one of 
 | [The same, as two groups of 25 in sequence](fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | Exploratory evaluation | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
 | [Single-operator fragmentation response](#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | Formal evaluation | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](#a-failure-and-a-breakup-in-one-campaign); all scored acceptance criteria satisfied, on selected seeds |
 | [Coordinated two-operator response](coordinated_operations.md), on scheduled synthetic catalogue information | Muse Glimmer 1.5 30B in both roles | Formal evaluation | 4 campaigns of 14 days; all scored acceptance criteria satisfied; seeds selected by a fixed rule |
-| Coordinated response with one AI role and one scripted role | Muse Glimmer 1.5 30B | Evaluation pending | None |
+| [Coordinated response with an AI fleet operator and a scripted SDA operator](coordinated_operations.md#the-fleet-operator-role-with-a-scripted-sda-operator) | Muse Glimmer 1.5 30B | Formal evaluation | 4 campaigns of 14 days; all scored acceptance criteria satisfied on 3 of 4. On one campaign the model selected a raise that its procedure did not call for |
+| Coordinated response with an AI SDA operator and a scripted fleet operator | Muse Glimmer 1.5 30B | Evaluation pending | None |
 | Orbit determination of fragments from simulated observations | Software | In development | None |
 | Integrated evaluation from observation to decision | Both roles | Objective | None |
 | [Mission design](mission_design.md): flight and propellant | Muse Glimmer 1.5 30B | Formal evaluation | First benchmark; scored criteria met, three unscored errors |

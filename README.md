@@ -123,7 +123,9 @@ assignments through a defined interface and keep to both sets of procedures whil
 every number. They are four campaigns on seeds selected to exercise the scenario, each executed once, with a synthetic
 debris population, no sensor simulation and a catalogue that follows a predetermined schedule. 9 constructed close
 approaches could not be assessed and are excluded from scoring, errors outside the scored criteria were recorded, and
-the roles have not been evaluated one at a time against a scripted counterpart. The results are not a reliability
+only the fleet operator role has been evaluated on its own against a scripted counterpart. In that configuration all
+scored criteria were satisfied on 3 of 4 campaigns: on one, the model selected a raise that its procedure did not call
+for, at a decision where it had selected no change in the two-role campaign of the same seed. The results are not a reliability
 estimate and not an operational validation. Full study:
 [Coordinated AI operations during an orbital breakup](docs/coordinated_operations.md).
 
@@ -349,7 +351,8 @@ detects. Details are in [the AI operator](docs/ai_operator.md#a-breakup-near-the
 | [The same, as two groups of 25 in sequence](docs/fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | Exploratory evaluation | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
 | [Single-operator fragmentation response](docs/ai_operator.md#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | Formal evaluation | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign); all scored acceptance criteria satisfied, on selected seeds |
 | [Coordinated two-operator response](docs/coordinated_operations.md), on scheduled synthetic catalogue information | Muse Glimmer 1.5 30B in both roles | Formal evaluation | 4 campaigns of 14 days; all scored acceptance criteria satisfied; seeds selected by a fixed rule |
-| Coordinated response with one AI role and one scripted role | Muse Glimmer 1.5 30B | Evaluation pending | None |
+| [Coordinated response with an AI fleet operator and a scripted SDA operator](docs/coordinated_operations.md#the-fleet-operator-role-with-a-scripted-sda-operator) | Muse Glimmer 1.5 30B | Formal evaluation | 4 campaigns of 14 days; all scored acceptance criteria satisfied on 3 of 4. On one campaign the model selected a raise that its procedure did not call for |
+| Coordinated response with an AI SDA operator and a scripted fleet operator | Muse Glimmer 1.5 30B | Evaluation pending | None |
 | Orbit determination of fragments from simulated observations | Software | In development | None |
 | Integrated evaluation from observation to decision | Both roles | Objective | None |
 | [Mission design](docs/mission_design.md): flight and propellant | Muse Glimmer 1.5 30B | Formal evaluation | First benchmark; scored criteria met, three unscored errors |

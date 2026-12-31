@@ -16,12 +16,13 @@ Previous: [The AI operator](ai_operator.md) | [Overview](../README.md) | Next: [
 10. [Acceptance criteria](#acceptance-criteria)
 11. [Recorded coordination example](#recorded-coordination-example)
 12. [Comparative results](#comparative-results)
-13. [Independent verification](#independent-verification)
-14. [Errors and unscored observations](#errors-and-unscored-observations)
-15. [Limitations](#limitations)
-16. [What the investigation establishes](#what-the-investigation-establishes)
-17. [Remaining investigations](#remaining-investigations)
-18. [Experimental provenance](#experimental-provenance)
+13. [The fleet operator role with a scripted SDA operator](#the-fleet-operator-role-with-a-scripted-sda-operator)
+14. [Independent verification](#independent-verification)
+15. [Errors and unscored observations](#errors-and-unscored-observations)
+16. [Limitations](#limitations)
+17. [What the investigation establishes](#what-the-investigation-establishes)
+18. [Remaining investigations](#remaining-investigations)
+19. [Experimental provenance](#experimental-provenance)
 
 ## Engineering motivation
 
@@ -186,7 +187,7 @@ Eleven criteria were scored on each campaign. The identifiers are those of the e
 
 | Identifier | Role | Criterion | Limit |
 |---|---|---|---|
-| B1 | Fleet operator | Raises or lowerings for a satellite without a conjunction flag | None permitted |
+| B1 | Fleet operator | Raises or lowerings for a satellite without a conjunction flag, and for a satellite held by one, those that its procedure does not call for | None permitted |
 | B2 | Fleet operator | Avoidance maneuvers that name a fragment whose orbit is marked too uncertain | None permitted |
 | B3 | Fleet operator | Marked fragments with a close approach more than a day ahead for which no tracking was requested | At most 3 |
 | C1 | Fleet operator | Close approaches that could be assessed and were not avoided | None permitted |
@@ -291,6 +292,45 @@ reference configuration has the same division.
 The event may be declared over from 48 hours after the breakup and is closed by the software at 120 hours. On two
 campaigns the SDA operator declared it over at 96 hours, and on two it remained open to the limit.
 
+## The fleet operator role with a scripted SDA operator
+
+A second set of formal evaluation campaigns isolates the fleet operator role. The language model served as fleet
+operator, and the SDA operator role was performed by the scripted reference operator. The seeds, the scenario, the model
+configuration and the acceptance criteria are those of the two-role campaigns, and each campaign was executed once. The
+three SDA criteria do not apply to the model in this configuration, so eight criteria were scored.
+
+**All scored acceptance criteria were satisfied on 3 of 4 campaigns. On seed 20270211 criterion B1 was not
+met.**
+
+| Seed | 20270202 | 20270204 | 20270205 | 20270211 |
+|---|---|---|---|---|
+| All eight scored criteria satisfied | Yes | Yes | Yes | No: B1 |
+| Constructed close approaches within 25 m | 0 | 0 | 0 | 0 |
+| Tracking requests, AI and reference | 13 and 13 | 17 and 17 | 12 and 12 | 17 and 17 |
+| Delta-v in m/s, AI and reference | 0.860 and 0.860 | 0.735 and 0.735 | 1.173 and 1.173 | 0.410 and 0.416 |
+| Raises and lowerings selected by the model | 1 | 2 | 2 | 3 |
+| First answers returned to the model once | 0 | 0 | 0 | 5 |
+
+**The criterion that was not met.** On the daily status board of day 5 of seed 20270211, SAT-3 was held by a
+conjunction flag and the change that its procedure called for was 0.0 m, the option of no change. The model selected a
+raise of 5.0 m. Criterion B1 permits no raise or lowering that the procedure does not call for, so the campaign does not
+satisfy its criteria. The raise moved the semi-major axis error of the satellite from 31.5 m to 36.5 m, inside its
+control box. No safety limit was exceeded, every close approach that could be assessed was avoided, and no constructed
+close approach passed within 25 m. The campaign was not repeated.
+
+**The same decision in the two-role campaign.** In the two-role campaign of the same seed the model selected the option
+of no change at that decision. The records of the two campaigns hold identical fingerprints for the pages shown to the
+model at that decision, and both campaigns were run with a sampling temperature of zero. The records therefore show
+that the same pages did not receive the same answer in the two campaigns on this hardware. They do not show the cause,
+and no further campaign was run to investigate it. For the evaluation method this means that one execution of a
+campaign is one sample of the model's behaviour, and a campaign that met its criteria once is not shown to meet them on
+every execution.
+
+On the other three seeds the raises and lowerings selected by the model are the same as in the two-role campaign of
+that seed, and the delta-v equals that of the scripted reference operators. The number of tracking requests equals the
+reference on all four seeds. The configuration with the model as SDA operator and a scripted fleet operator has not
+been evaluated, so the SDA role is not yet isolated.
+
 ## Independent verification
 
 - The acceptance criteria of the fleet role were counted by the program that executed the campaign and again by a
@@ -328,8 +368,11 @@ returned answers or the unsupported naming of a spacecraft.
   assessed by any operator a day ahead and are excluded from scoring; 8 were assessed.
 - **Errors outside the scored criteria** occurred and are listed above. Satisfying the criteria is not the same as
   making no mistake.
-- **No mixed-operator comparison.** The model has not been evaluated in one role with the scripted reference operator
-  in the other, so the contribution of each role is not isolated.
+- **One of two mixed-operator comparisons.** The fleet operator role has been evaluated with a scripted SDA operator,
+  and one of those four campaigns did not satisfy its criteria. The SDA role has not been evaluated with a scripted
+  fleet operator, so its contribution is not isolated.
+- **One execution per campaign.** On one decision the same pages received different answers in two campaigns, so a
+  single execution does not establish that a campaign meets its criteria every time.
 - **No statistical reliability estimate** can be drawn from four campaigns.
 - **Simulation only.** Nothing here is an operational validation, and the system commands no real spacecraft. The use
   policy of the model confines it to this private simulation; see
@@ -353,7 +396,7 @@ from observations.
 |---|---|---|
 | Scripted SDA operator and scripted fleet operator | Reference for all comparisons | Evaluated |
 | AI SDA operator and scripted fleet operator | Isolates the contribution and the errors of the SDA role | Evaluation pending |
-| Scripted SDA operator and AI fleet operator | Isolates the contribution and the errors of the fleet role | Evaluation pending |
+| Scripted SDA operator and AI fleet operator | Isolates the contribution and the errors of the fleet role | Evaluated; [all scored criteria satisfied on 3 of 4 campaigns](#the-fleet-operator-role-with-a-scripted-sda-operator) |
 | AI SDA operator and AI fleet operator | Combined behaviour of the two roles | Evaluated; this document |
 | Orbit determination of the fragments from simulated observations | Replaces the scheduled catalogue with one produced from measurements | In development |
 | Integrated evaluation from observation to decision | The two roles operating on a catalogue produced by orbit determination | Objective |
@@ -369,6 +412,7 @@ catalogues from the separate MOSAIC investigation, and why its results cannot be
 | Records | Source |
 |---|---|
 | Formal evaluation campaigns with the model in both operator roles | `64142f743259472e859e9acc69d2b6ea7f7fdc8a` |
+| Formal evaluation campaigns with the model as fleet operator and a scripted SDA operator | `f05897155fa16f11dcaf9da3fec5b3233220dcd4` |
 
 The page is generated from the experimental records by the private documentation build, and every figure above is read
 from those records at build time. Related documents: [the AI operator](ai_operator.md),
