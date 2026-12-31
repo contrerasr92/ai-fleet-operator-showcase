@@ -6,6 +6,7 @@ Previous: [Model selection](choosing_the_model.md) | [Overview](../README.md) | 
 
 - [Purpose](#purpose)
 - [Key findings](#key-findings)
+- [Demonstration sequence](#demonstration-sequence)
 - [How the operator works](#how-the-operator-works)
 - [Twelve 90-day campaigns](#twelve-90-day-campaigns)
 - [The two restriction violations](#the-two-restriction-violations)
@@ -40,6 +41,24 @@ flew two shorter scenario sets. All campaigns are simulations, and the operator 
   written procedures for the events.
 - **The acceptance criteria do not detect every error.** Incorrect decisions and incorrect stated reasons that violated
   no criterion were found by reading the logs and are reported in each section.
+
+## Demonstration sequence
+
+The evaluations follow four steps of increasing difficulty. Each row carries one of three status terms: "of record",
+"practice, not of record" or "in progress".
+
+| Step | Scenario | Operator | Status | Result |
+|---|---|---|---|---|
+| 1 | [Six satellites, 90 days](#twelve-90-day-campaigns) | Qwen 4 35B | of record | 12 campaigns; acceptance criteria not met, with two avoidable restriction violations |
+| 1 | The same | Muse Glimmer 1.5 30B | | No 90-day campaign of record |
+| 2 | [50 satellites on two orbital planes, 90 days](fleet_of_50.md) | Scripted reference operator | of record | Scaling study, six campaigns for each set of events |
+| 2 | [The same, as two groups of 25 in sequence](fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | practice, not of record | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
+| | [Breakup response by the fleet operator alone](#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | of record | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](#a-failure-and-a-breakup-in-one-campaign); every criterion met, on selected seeds |
+| 3 | [Processing a breakup](#the-two-operator-scenario): the space domain awareness (SDA) operator | Muse Glimmer 1.5 30B | in progress | No result is shown |
+| 4 | [Operations during a breakup](#the-two-operator-scenario): SDA operator and fleet operator together | Muse Glimmer 1.5 30B | in progress | No result is shown |
+
+The selected model, Muse Glimmer 1.5 30B, has no campaign of record at step 1 or step 2. In steps 3 and 4 the orbit
+files of the fragments follow a stated schedule and are not the product of orbit determination.
 
 ## How the operator works
 

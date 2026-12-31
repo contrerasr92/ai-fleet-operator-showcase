@@ -21,6 +21,17 @@ The current system operates entirely in simulation on a single desktop computer 
 autonomous activity described in this repository takes place in simulation only. A language model selects among options
 that verified flight dynamics software has calculated, and the system commands no real satellite.
 
+![Animation in two scenes. First, Earth with two orbital planes of 25 satellites each over 90 days, each spacecraft marked by its status, with counters of maneuvers and commands. Then one orbital plane of six satellites over 60 days with an AI operator: one satellite fails, the others are re-phased, and a panel lists the commands the model selected each day and the software's verdict](figures/operations.gif)
+
+*Two recorded simulations, shown one after the other. The first scene is the scaling study: 50 satellites on two
+orbital planes with the scripted reference operator over 90 days. The second scene is a different campaign: six
+satellites with the AI operator, Muse Glimmer 1.5 30B, over 60 days that include a satellite failure and a breakup. Its
+panel lists the commands the model selected each day and the verdict of the software. Every selected command in this
+campaign passed validation and the safety limits, so the animation shows no refusal. Marker shape and colour give the
+recorded status of each spacecraft: nominal, maneuver flown, inside a no-maneuver interval, tracking outage or failed.
+Positions along the orbit are schematic, the orbits are drawn larger than to scale, and time is compressed. Both
+campaigns are of record and exist in simulation only.*
+
 ## Project at a glance
 
 | Item | Status |
@@ -29,9 +40,7 @@ that verified flight dynamics software has calculated, and the system commands n
 | Hardware | One desktop computer with an RTX 3070 graphics card (8 GB) and 32 GB of system memory |
 | Simulated fleet | 6 satellites on one orbital plane; a scaling study with 50 satellites on two planes |
 | Language models evaluated | Nine open-weight models; Qwen 4 35B and Muse Glimmer 1.5 30B were carried into campaigns |
-| Campaigns of record with an AI operator | 12 of 90 days (Qwen 4 35B); 4 of 12 days and 4 of 60 days (Muse Glimmer 1.5 30B) |
 | Mission design | First benchmark (flight and propellant): all scored criteria met; three unscored errors found in review |
-| In progress | Breakup scenario with two AI operators |
 | Not demonstrated | Real spacecraft operation, human workload, an AI operator meeting every criterion over 90 days |
 
 ## Key findings
@@ -58,6 +67,24 @@ that verified flight dynamics software has calculated, and the system commands n
    criteria across 50 individual questions and 3 complete client cases, and
    reported no number that a tool had not calculated. A subsequent review of the answers identified three reasoning and
    reporting errors outside the scored criteria.
+
+## Demonstration sequence
+
+The evaluations follow four steps of increasing difficulty. Each row carries one of three status terms: "of record",
+"practice, not of record" or "in progress".
+
+| Step | Scenario | Operator | Status | Result |
+|---|---|---|---|---|
+| 1 | [Six satellites, 90 days](docs/ai_operator.md#twelve-90-day-campaigns) | Qwen 4 35B | of record | 12 campaigns; acceptance criteria not met, with two avoidable restriction violations |
+| 1 | The same | Muse Glimmer 1.5 30B | | No 90-day campaign of record |
+| 2 | [50 satellites on two orbital planes, 90 days](docs/fleet_of_50.md) | Scripted reference operator | of record | Scaling study, six campaigns for each set of events |
+| 2 | [The same, as two groups of 25 in sequence](docs/fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | practice, not of record | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
+| | [Breakup response by the fleet operator alone](docs/ai_operator.md#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | of record | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign); every criterion met, on selected seeds |
+| 3 | [Processing a breakup](docs/ai_operator.md#the-two-operator-scenario): the space domain awareness (SDA) operator | Muse Glimmer 1.5 30B | in progress | No result is shown |
+| 4 | [Operations during a breakup](docs/ai_operator.md#the-two-operator-scenario): SDA operator and fleet operator together | Muse Glimmer 1.5 30B | in progress | No result is shown |
+
+The selected model, Muse Glimmer 1.5 30B, has no campaign of record at step 1 or step 2. In steps 3 and 4 the orbit
+files of the fragments follow a stated schedule and are not the product of orbit determination.
 
 ## System architecture
 
@@ -113,25 +140,6 @@ library at the fixed version 1.0.0. The [flight dynamics tools and automation](d
 of collision. [Events, operators and the scoreboard](docs/events.md) defines the events the automation cannot resolve, the
 commands, the safety limits and the acceptance criteria.
 
-## Scaling constellation operations
-
-![Bars for 6 and 50 satellites: automated maneuvers and encounters grow about eightfold; spacecraft needing a command stay below one on a mean day and reach 24 after a failure](figures/front_six_to_fifty.png)
-
-*Counts per day for the whole fleet, median of six campaigns. "Answers" are spacecraft given at least one operator
-command on that day.*
-
-The [scaling study](docs/fleet_of_50.md) flies two planes of 25 satellites with the same
-software, and counts spacecraft commanded by the scripted reference operator.
-
-| Event | Spacecraft requiring a command on one day |
-|---|---|
-| Ordinary operating day | 0 to 3 |
-| Satellite failure and re-phasing of its plane | 24, in every campaign |
-| Largest observed geomagnetic storm response | 29, in one campaign of six; at most 7 in the other five |
-
-These are not counts of independent decisions, since the re-phasing of a plane is one plan, and they are not a measurement
-of human workload.
-
 ## AI-assisted fleet operations
 
 Once per simulated day the [AI operator](docs/ai_operator.md) receives the daily board and, for each spacecraft that needs
@@ -157,6 +165,26 @@ model, flew the first campaigns of record and why Muse Glimmer 1.5 30B was selec
 Qwen 4 35B flew twelve 90-day campaigns of record. In one violation the model reasoned correctly and selected the wrong option; in the other it
 miscounted a day. A revised operator, version 2, did not meet the criteria of its offline evaluation either. See
 [the campaigns and both violations](docs/ai_operator.md#twelve-90-day-campaigns).
+
+## Scaling constellation operations
+
+![Bars for 6 and 50 satellites: automated maneuvers and encounters grow about eightfold; spacecraft needing a command stay below one on a mean day and reach 24 after a failure](figures/front_six_to_fifty.png)
+
+*Counts per day for the whole fleet, median of six campaigns. "Answers" are spacecraft given at least one operator
+command on that day.*
+
+The [scaling study](docs/fleet_of_50.md) flies two planes of 25 satellites with the same
+software, and counts spacecraft commanded by the scripted reference operator.
+
+| Event | Spacecraft requiring a command on one day |
+|---|---|
+| Ordinary operating day | 0 to 3 |
+| Satellite failure and re-phasing of its plane | 24, in every campaign |
+| Largest observed geomagnetic storm response | 29, in one campaign of six; at most 7 in the other five |
+
+These are not counts of independent decisions, since the re-phasing of a plane is one plan, and they are not a measurement
+of human workload. One practice campaign per model has been flown at this scale, as two groups of 25
+satellites in sequence; see [the AI operator at 50 satellites](docs/fleet_of_50.md#the-ai-operator-at-50-satellites).
 
 ## Anomaly and fragmentation response
 
