@@ -224,7 +224,7 @@ a catalogue with those properties is the question of the integrated investigatio
 | Language models evaluated | Nine open-weight models; Qwen 4 35B and Muse Glimmer 1.5 30B were carried into campaigns |
 | Operator roles evaluated | Fleet operator; SDA operator together with the fleet operator |
 | Mission design | First benchmark (flight and propellant): all scored criteria met; three unscored errors found in review |
-| Not demonstrated | Real spacecraft operation, human workload, an AI operator meeting every criterion over 90 days, orbit determination of fragments from observations |
+| Not demonstrated | Real spacecraft operation, human workload, an AI operator meeting the acceptance criteria of the full set of 90-day campaigns, orbit determination of fragments from observations |
 
 ## Key findings
 
@@ -240,15 +240,20 @@ a catalogue with those properties is the question of the integrated investigatio
    maneuver inside a no-maneuver interval that could have been avoided. The criterion permits none.
 4. **The model selected afterwards satisfied the criteria of three shorter scenario sets.** Muse Glimmer 1.5 30B did so
    on four 12-day breakup campaigns, on four 60-day campaigns that combine a satellite failure with a breakup, and on
-   the four coordinated campaigns. All three sets use selected seeds and written procedures, and the model has not flown
-   the twelve 90-day campaigns. Its use policy confines it to this private simulation.
-5. **Screening has known gaps.** In five of the six campaigns with procedure-covered events, one encounter passed
+   the four coordinated campaigns. All three sets use selected seeds and written procedures. Its use policy confines it
+   to this private simulation.
+5. **The selected model met every criterion on three 90-day campaigns.** Muse Glimmer 1.5 30B flew 3 of the six
+   campaigns with procedure-covered events and met criteria M1 to M6 on each, with holds, control box and delta-v equal
+   to the scripted reference operator. On one campaign a satellite spent one day outside its control box, as it does
+   with the reference. The withheld events and the other three seeds were not flown, and the operator configuration
+   differs from that of Qwen 4 35B, so the two records are not like for like. See [the three campaigns](docs/ai_operator.md#three-90-day-campaigns-with-the-selected-model).
+6. **Screening has known gaps.** In five of the six campaigns with procedure-covered events, one encounter passed
    unscreened during a tracking outage, for every operator. At 50 satellites a failed satellite drifted within 1 km of
    a working satellite of its own plane in 5 of 6 campaigns, the closest at
    493 m, and no tool screens the fleet's own satellites against each other.
-6. **Of the models that sat the benchmark, none both fits the graphics card and meets its judgement criteria.** The two
+7. **Of the models that sat the benchmark, none both fits the graphics card and meets its judgement criteria.** The two
    models carried forward run partly from system memory.
-7. **The first mission design benchmark met its scored criteria.** Muse Glimmer 1.5 30B met all scored acceptance
+8. **The first mission design benchmark met its scored criteria.** Muse Glimmer 1.5 30B met all scored acceptance
    criteria across 50 individual questions and 3 complete client cases, and
    reported no number that a tool had not calculated. A subsequent review of the answers identified three reasoning and
    reporting errors outside the scored criteria.
@@ -332,6 +337,9 @@ Qwen 4 35B flew twelve formal 90-day campaigns. In one violation the model reaso
 miscounted a day. A revised operator, version 2, did not meet the criteria of its offline evaluation either. See
 [the campaigns and both violations](docs/ai_operator.md#twelve-90-day-campaigns).
 
+Muse Glimmer 1.5 30B flew 3 of the six campaigns with procedure-covered events, under a later operator configuration,
+and met every criterion that applies on each. See [three 90-day campaigns with the selected model](docs/ai_operator.md#three-90-day-campaigns-with-the-selected-model).
+
 ## Anomaly and fragmentation response
 
 Before the coordinated investigation, Muse Glimmer 1.5 30B flew a rocket-body breakup near the fleet, and a satellite
@@ -346,7 +354,7 @@ detects. Details are in [the AI operator](docs/ai_operator.md#a-breakup-near-the
 |---|---|---|---|
 | [Conventional fleet automation](docs/automation.md), six satellites | Unattended automation; scripted reference operator | Formal evaluation | Baselines for every later comparison |
 | [AI-assisted six-satellite operations, 90 days](docs/ai_operator.md#twelve-90-day-campaigns) | Qwen 4 35B | Formal evaluation | 12 campaigns; acceptance criteria not met, with two avoidable restriction violations |
-| The same | Muse Glimmer 1.5 30B | Evaluation pending | None |
+| [The same, procedure-covered events only](docs/ai_operator.md#three-90-day-campaigns-with-the-selected-model) | Muse Glimmer 1.5 30B | Formal evaluation | 3 campaigns of three seeds; every campaign criterion met on 3 of 3. The withheld events and the remaining three seeds were not flown, and the operator configuration differs from that of Qwen 4 35B |
 | [Fifty-satellite scaling on two orbital planes](docs/fleet_of_50.md) | Scripted reference operator | Formal evaluation | Six campaigns for each set of events |
 | [The same, as two groups of 25 in sequence](docs/fleet_of_50.md#the-ai-operator-at-50-satellites) | Qwen 4 35B; Muse Glimmer 1.5 30B | Exploratory evaluation | One campaign each. Muse Glimmer 1.5 30B met every limit; Qwen 4 35B allowed one maneuver inside a no-maneuver interval |
 | [Single-operator fragmentation response](docs/ai_operator.md#a-breakup-near-the-fleet), with the fragment list supplied | Muse Glimmer 1.5 30B | Formal evaluation | 4 campaigns of 12 days and [4 of 60 days with a satellite failure](docs/ai_operator.md#a-failure-and-a-breakup-in-one-campaign); all scored acceptance criteria satisfied, on selected seeds |
@@ -362,7 +370,8 @@ The milestones are development tracks and not a strict sequence. The coordinated
 determination of fragment orbits from observations meet at one interface, the orbit file, so each can be developed and
 evaluated without the other: the coordinated evaluation used orbit files generated by a stated schedule, and
 observation-based processing is developed to supply files of the same form. The identifiers of the experimental records
-are unchanged. Muse Glimmer 1.5 30B, the selected model, has no formal 90-day or 50-satellite evaluation.
+are unchanged. Muse Glimmer 1.5 30B, the selected model, has no formal 90-day evaluation with withheld events and
+no formal 50-satellite evaluation.
 
 ## Toward integrated mission design
 
@@ -385,7 +394,8 @@ vehicle are objectives, described in the [roadmap](docs/roadmap.md).
 ## Current limitations and future work
 
 Every result is from simulation with assumed event rates, a synthetic catalogue and simplified tracking. No human operator
-was measured, no model has met every acceptance criterion over 90 days, and the system commands no real satellite. The
+was measured, no model has met the acceptance criteria of the full set of 90-day campaigns, and the system
+commands no real satellite. The
 coordinated investigation has not been repeated with one role scripted, and its catalogue is not produced from
 observations. The engineering environment described in the opening remains an objective. The
 [roadmap](docs/roadmap.md) separates implemented work, work in development and envisioned work.

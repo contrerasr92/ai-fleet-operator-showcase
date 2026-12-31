@@ -60,7 +60,7 @@ The evaluation used several kinds of run, which carry different weight and are k
 | Practice questions | The 12 unscored questions of the benchmark; used to screen models and to clarify the pages | Seven models on the final form of the pages, in eight sittings drawn below; two models on earlier forms only |
 | Formal benchmark | The 56 scored questions, one sitting per model file, criteria fixed in advance | Granite 4.2 8B, Gemma 4 E4B, Qwen 3.8 27B (two model files), Qwen 4 35B |
 | Comparison campaigns | Two 90-day campaigns, one seed each, flown once per model; not formal evaluation campaigns | Six models other than Qwen 4 35B |
-| Formal evaluation campaigns | Campaigns flown once from a committed state, with criteria fixed in advance, reported whatever the outcome | Qwen 4 35B: twelve of 90 days. Muse Glimmer 1.5 30B: four of 12 days and four of 60 days |
+| Formal evaluation campaigns | Campaigns flown once from a committed state, with criteria fixed in advance, reported whatever the outcome | Qwen 4 35B: twelve of 90 days. Muse Glimmer 1.5 30B: four of 12 days, four of 60 days, eight of 14 days and three of 90 days |
 | Exploratory campaigns | One 90-day campaign at 50 satellites per model, to observe behaviour | Qwen 4 35B and Muse Glimmer 1.5 30B |
 | Offline evaluations | Recorded boards answered without flying the result | Qwen 4 35B (notices, versions 1 and 2); Muse Glimmer 1.5 30B (notices of one campaign; re-phasing) |
 
@@ -139,7 +139,9 @@ offline evaluation of notices for one campaign. After its selection it flew twel
 [a breakup near the fleet](ai_operator.md#a-breakup-near-the-fleet), four on
 [a failure combined with a breakup](ai_operator.md#a-failure-and-a-breakup-in-one-campaign) and four in
 [both operator roles of a breakup](coordinated_operations.md), and satisfied all scored acceptance criteria on
-all twelve. It has not flown the twelve 90-day campaigns.
+all twelve. It then flew [three of the 90-day campaigns](ai_operator.md#three-90-day-campaigns-with-the-selected-model) with procedure-covered events and
+met every criterion that applies on each, under a later operator configuration than that of Qwen 4 35B. It has not
+flown the campaigns with withheld events.
 
 Response time carries less weight than it appears to. An operator answers one board per day, and either model can do
 that. Response time matters in this study because a simulated campaign requires 90 days of answers in sequence.
@@ -157,9 +159,10 @@ context length, sampling and the placement of layers, are tabulated in
   names military work, work under the export control rules known as ITAR, and the operation of critical infrastructure and
   transport. This study is a private simulation and commands no real satellite. The model is not put forward for any
   other use.
-- **The two models have different records.** The twelve campaigns of 90 days were flown by Qwen 4 35B. The campaigns of
-  record of Muse Glimmer 1.5 30B are four of 12 days and four of 60 days, on other scenarios. No conclusion about either
-  model over 90 days transfers to the other.
+- **The two models have different records.** The twelve campaigns of 90 days were flown by Qwen 4 35B. Muse Glimmer 1.5
+  30B flew three of them, with a later operator version, a larger context and a longer response time limit, and its
+  other formal evaluation campaigns are on other scenarios. The two 90-day records are not like for like, and on the
+  three shared seeds both models met every criterion.
 - **The comparison scenarios were selected on an earlier model's failures.** This favours the later models, and no
   general ranking follows from it.
 - **One benchmark criterion is open.** Neither model fits on the 8 GB graphics card, so benchmark M1 is not met.
@@ -179,6 +182,7 @@ context length, sampling and the placement of layers, are tabulated in
 |---|---|
 | Benchmark sittings | `bec2f561fe4a1f81caa80c4dbc9e672f1344f68a` |
 | 90-day formal evaluation campaigns | `a258516f4061047a6c5092de7774c12ded7ecc35` |
+| 90-day formal evaluation campaigns of Muse Glimmer 1.5 30B | `ce351e6bcb93ecfe59e92568fe7164a4f8bdbc7b` |
 | Comparison campaigns | `7280999d4ec42ddb1c0d7c3bcb637fdea46680f4` |
 
 The benchmark results, the response times and the figures are generated from those records. Whether a model fits the
