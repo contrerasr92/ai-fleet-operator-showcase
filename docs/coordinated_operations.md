@@ -42,13 +42,21 @@ each role alone.
 
 ## Research question
 
-Can one locally hosted language model, invoked separately in a space domain awareness (SDA) role and in a fleet
-operator role, with no memory shared between the roles and with written operational procedures for each, carry a
-simulated constellation through a fragmentation event while every numerical result is calculated by deterministic
-software and every outcome is scored independently against the true state held by the simulator?
+Can a locally hosted language model coordinate two specialized operational roles during a simulated orbital
+fragmentation event while satisfying predefined mission and safety requirements?
+
+The two roles are a space domain awareness (SDA) operator and a fleet operator. The conditions of the evaluation are
+the following.
+
+- One model performs both roles. It is invoked separately for each, and no memory is shared between them.
+- Each role works under written operational procedures prepared in advance.
+- Every numerical result is calculated by deterministic software.
+- Every outcome is scored independently against the true states held by the simulator, by acceptance criteria fixed
+  before the campaigns.
 
 The investigation evaluates the decisions of the two roles and the interface between them. It does not evaluate the
-processing of observations into orbits; that is a separate investigation, described under
+processing of observations into orbits. That is a separate investigation, described in
+[orbit determination and the SDA operational environment](orbit_determination.md) and under
 [remaining investigations](#remaining-investigations).
 
 ## Scenario definition
@@ -103,39 +111,12 @@ and states which procedure it applied. It supplies no number that is used.
 
 ## Coordination interface
 
-```mermaid
-flowchart LR
-    subgraph SIM["Simulation truth"]
-        BRK["Synthetic fragmentation event<br/>fragments and satellites propagated"]
-    end
-    subgraph SW["Deterministic software: numerical computation"]
-        CAT["Catalogue generation<br/>orbit file every 6 hours"]
-        CA["Conjunction assessment<br/>and maneuver options"]
-        VAL["Command validation<br/>seven safety limits"]
-        AUTO["Conventional automation"]
-    end
-    subgraph LLM["One language model, two separate roles, no shared memory"]
-        SDA["SDA operator<br/>decides: additional tracking, end of event"]
-        FLT["Fleet operator<br/>decides: tracking requests, option selected"]
-    end
-    SCORE["Independent scoring<br/>against the true states"]
-    BRK --> CAT
-    CAT -- "orbit file" --> CA
-    CAT -- "catalogue counts" --> SDA
-    CA -- "board and option pages" --> FLT
-    FLT -- "tracking request (structured file)" --> SDA
-    SDA -- "tracking assignment" --> CAT
-    FLT -- "selected option" --> VAL
-    AUTO -- "avoidance maneuver" --> VAL
-    CA --> AUTO
-    VAL -- "accepted commands" --> BRK
-    BRK -- "true states" --> SCORE
-    SDA -- "decision record" --> SCORE
-    FLT -- "decision record" --> SCORE
-```
+![Diagram of the implemented two-operator investigation, read from top to bottom. The simulated fragmentation environment supplies true states to the catalogue generation software, which issues an orbit file every six hours. Conjunction assessment software turns the orbit file into a status board and option pages for the fleet operator and passes collision probabilities to conventional automation. The fleet operator sends tracking requests as a file to the SDA operator, which returns tracking assignments as a file to catalogue generation. A frame around the two roles states that they are one language model, invoked separately, with no shared memory. The fleet operator's selected option and the avoidance maneuvers of conventional automation pass through command validation before they are applied, and an independent evaluation scores the true states and decision records](../figures/diagram_coordinated_operations.svg)
 
-*The implemented two-operator architecture. Operational decisions are taken in the two role boxes; every number is
-computed in the software boxes; the true states are known only to the simulation and to the scoring.*
+
+*The implemented two-operator architecture. Operational decisions are taken in the two role boxes, every number is
+computed in the software boxes, and the true states are known only to the simulation and to the scoring. Connectors
+marked as files are structured files; the roles exchange no free text.*
 
 The coordination consists of one loop, repeated at every orbit file:
 
@@ -226,27 +207,11 @@ contain errors; those found are listed under [errors and unscored observations](
 The example is the campaign with the lowest seed, 20270202; the campaign was not chosen for its content. It contains
 both avoided close approaches of that campaign. Times are hours after the breakup.
 
-```mermaid
-sequenceDiagram
-    participant SW as Software (catalogue, assessment)
-    participant F as Fleet operator (AI)
-    participant S as SDA operator (AI)
-    participant A as Automation
-    Note over SW: 12 h. OBJ-9013 enters the catalogue
-    SW->>F: Orbit file: close approach with SAT-4, orbit too uncertain to assess
-    F->>S: Tracking request for OBJ-9013
-    S->>SW: Additional tracking assigned to OBJ-9013
-    Note over SW,S: 18 h and 24 h. The same request and assignment are repeated
-    SW->>F: 30 h. Orbit file: OBJ-9013 can be assessed
-    SW->>A: 36 h. Collision probability above the mitigation threshold
-    A->>SW: Raise of SAT-4, commanded by the automation
-    Note over SW: 67 h. OBJ-9013 passes SAT-4
-    SW->>F: 72 h. Conjunction flag for SAT-6 and OBJ-9018, with calculated options
-    F->>SW: Selected option: raise of SAT-6, accepted by the safety limits
-    Note over SW: 81 h. OBJ-9018 passes SAT-6
-```
+![Timeline of the recorded campaign in hours after the breakup, read from top to bottom, with each event marked by the actor responsible and by the close approach it belongs to. At 12 hours fragment OBJ-9013 first appears in an orbit file with its close approach to SAT-4 too uncertain to assess; the fleet operator requests tracking and the SDA operator assigns it, and both are repeated at 18 and 24 hours. At 24 hours OBJ-9018 first appears and is requested and assigned, repeated at 30 hours, when the close approach of OBJ-9013 can be assessed. At 36 hours conventional automation commands a raise of SAT-4. OBJ-9013 passes SAT-4 at 67 hours. At 72 hours software flags the routine raise due for SAT-6 and the fleet operator selects an alternative raise, accepted by the safety limits. OBJ-9018 passes SAT-6 at 81 hours](../figures/diagram_decision_sequence.svg)
 
-*The sequence of the recorded campaign. Arrows between the two operator roles are structured files.*
+
+*The sequence of the recorded campaign, in the order recorded. Every value is read from the campaign records. The two
+close approaches are marked A and B; the table below gives the same events with the origin of each item of information.*
 
 | Hours after the breakup | Event | Origin of the information |
 |---|---|---|
@@ -275,8 +240,10 @@ because no campaign was executed with the same decisions less one. That would re
 log of the orbit quality each fragment would have had without each assignment.
 
 Across the four campaigns the fleet operator made 59 tracking requests and the SDA operator made 51
-assignments. The difference is the tracking capacity: when more than three fragments are requested at one file, the
-procedures direct the SDA operator to the soonest close approaches.
+assignments. The difference is the tracking capacity of the simulated environment: when more than three fragments are
+requested at one file, the procedures direct the SDA operator to the soonest close approaches. Every request that was
+not assigned was made at an orbit file with four or five requests, of which three were assigned. The difference is
+therefore not evidence of an error by either role.
 
 ## Comparative results
 
@@ -393,7 +360,9 @@ from observations.
 
 The two-operator evaluation and the observation-based processing can proceed independently because the interface
 between them is the orbit file. The coordinated evaluation was conducted on orbit files generated by schedule; when
-orbit determination from observations is available it supplies files of the same form.
+orbit determination from observations is available it supplies files of the same form. What is known about estimated
+catalogues from the separate MOSAIC investigation, and why its results cannot be inserted into this one, is set out in
+[orbit determination and the SDA operational environment](orbit_determination.md).
 
 ## Experimental provenance
 

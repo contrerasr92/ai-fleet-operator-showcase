@@ -8,7 +8,7 @@ unattended automation, a one-line release rule, and a scripted reference operato
 baseline against which an AI operator is measured, and the acceptance criteria for it are set from
 them. In the records these three are named "nobody", "release rule" and "reference answers". No campaign on this page has a language model in it.
 
-Previous: [Conjunction assessment and collision avoidance](conjunctions.md) | [Overview](../README.md) | Next: [A fleet of 50 on two orbital planes](fleet_of_50.md)
+Previous: [Orbit determination and the SDA environment](orbit_determination.md) | [Overview](../README.md) | Next: [A fleet of 50 on two orbital planes](fleet_of_50.md)
 
 ## Summary
 

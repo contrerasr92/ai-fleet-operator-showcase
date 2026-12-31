@@ -7,7 +7,7 @@ or worse? This page describes the synthetic catalogue the study flies against, t
 that answer those questions, what the automation does with the answers, and how each part was
 checked against the simulator's true values. The operator side contains no language model.
 
-Previous: [The tools and the automation](automation.md) | [Overview](../README.md) | Next: [Events, operators and the scoreboard](events.md)
+Previous: [The tools and the automation](automation.md) | [Overview](../README.md) | Next: [Orbit determination and the SDA environment](orbit_determination.md)
 
 ## Summary
 

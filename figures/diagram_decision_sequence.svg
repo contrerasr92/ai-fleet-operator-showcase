@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="1529" viewBox="0 0 440 1529" role="img" aria-label="Recorded decision sequence, campaign 20270202">
+<style>
+svg { --background: #ffffff; --words: #1b2430; --quiet: #4b5665; --file: #0b6b88; --simulation-fill: #eceff3; --simulation-line: #64748b; --simulation-tag: #465364; --software-fill: #e6effd; --software-line: #2f6bd0; --software-tag: #1d4fa5; --ai-fill: #d9f4ee; --ai-line: #0f7f73; --ai-tag: #0a5c53; --validation-fill: #fdf0d5; --validation-line: #b86a08; --validation-tag: #874407; --scoring-fill: #e5f5e0; --scoring-line: #3c8a34; --scoring-tag: #28601f; }
+@media (prefers-color-scheme: dark) { svg { --background: #0d1117; --words: #e6edf3; --quiet: #aab4c0; --file: #4fd8f0; --simulation-fill: #1f2730; --simulation-line: #8b98a7; --simulation-tag: #b8c3cf; --software-fill: #12233f; --software-line: #5b9bf3; --software-tag: #96bffa; --ai-fill: #0c2f2b; --ai-line: #2cbfa9; --ai-tag: #62e2cd; --validation-fill: #37270b; --validation-line: #e39a1f; --validation-tag: #fbc04a; --scoring-fill: #16301a; --scoring-line: #5cb85a; --scoring-tag: #8fdc89; } }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--words); }
+.background { fill: var(--background); }
+.quiet { fill: var(--quiet); }
+.frame, .badge { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.line { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.arrow, .dot { fill: var(--quiet); }
+.file .line { stroke: var(--file); }
+.file .arrow, .file text { fill: var(--file); }
+.dashed .line, .dashed .shape { stroke-dasharray: 6 4; }
+.simulation .shape { fill: var(--simulation-fill); stroke: var(--simulation-line); stroke-width: 1.5; }
+.simulation .tag { fill: var(--simulation-tag); }
+.software .shape { fill: var(--software-fill); stroke: var(--software-line); stroke-width: 1.5; }
+.software .tag { fill: var(--software-tag); }
+.ai .shape { fill: var(--ai-fill); stroke: var(--ai-line); stroke-width: 1.5; }
+.ai .tag { fill: var(--ai-tag); }
+.validation .shape { fill: var(--validation-fill); stroke: var(--validation-line); stroke-width: 1.5; }
+.validation .tag { fill: var(--validation-tag); }
+.scoring .shape { fill: var(--scoring-fill); stroke: var(--scoring-line); stroke-width: 1.5; }
+.scoring .tag { fill: var(--scoring-tag); }
+</style>
+<rect class="background" width="440" height="1529"/>
+<text x="12" y="26" font-size="16" font-weight="700" text-anchor="start">Recorded decision sequence,</text>
+<text x="12" y="47" font-size="16" font-weight="700" text-anchor="start">campaign 20270202</text>
+<text class="quiet" x="12" y="67" font-size="13" font-weight="400" text-anchor="start">Hours after the breakup. Two close approaches,</text>
+<text class="quiet" x="12" y="84" font-size="13" font-weight="400" text-anchor="start">shown in the order recorded.</text>
+<rect class="badge" x="12" y="96" width="20" height="20" rx="4"/>
+<text x="22" y="111" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="40" y="111" font-size="13" font-weight="400" text-anchor="start">OBJ-9013 and SAT-4</text>
+<rect class="badge" x="12" y="122" width="20" height="20" rx="4"/>
+<text x="22" y="137" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="40" y="137" font-size="13" font-weight="400" text-anchor="start">OBJ-9018 and SAT-6</text>
+<g class="timeline">
+<path class="line" d="M72 191.5V1443.5"/>
+<circle class="dot" cx="72" cy="191.5" r="4"/>
+<circle class="dot" cx="72" cy="289" r="4"/>
+<circle class="dot" cx="72" cy="376.5" r="4"/>
+<circle class="dot" cx="72" cy="437.5" r="4"/>
+<circle class="dot" cx="72" cy="517" r="4"/>
+<circle class="dot" cx="72" cy="605" r="4"/>
+<circle class="dot" cx="72" cy="683" r="4"/>
+<circle class="dot" cx="72" cy="752.5" r="4"/>
+<circle class="dot" cx="72" cy="813.5" r="4"/>
+<circle class="dot" cx="72" cy="884.5" r="4"/>
+<circle class="dot" cx="72" cy="954" r="4"/>
+<circle class="dot" cx="72" cy="1059" r="4"/>
+<circle class="dot" cx="72" cy="1155.5" r="4"/>
+<circle class="dot" cx="72" cy="1252" r="4"/>
+<circle class="dot" cx="72" cy="1355.5" r="4"/>
+<circle class="dot" cx="72" cy="1443.5" r="4"/>
+</g>
+<g id="card_0" class="box simulation">
+<rect class="shape" x="88" y="164" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="185.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION TRUTH</text>
+<text x="98" y="206" font-size="15" font-weight="700" text-anchor="start">Breakup</text>
+</g>
+<text x="12" y="197" font-size="15" font-weight="700" text-anchor="start">0 h</text>
+<g id="card_1" class="box software">
+<rect class="shape" x="88" y="235" width="340" height="108" rx="8"/>
+<text class="tag" x="98" y="256.5" font-size="12.5" font-weight="700" text-anchor="start">SOFTWARE</text>
+<rect class="badge" x="398" y="242" width="20" height="20" rx="4"/>
+<text x="408" y="257" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="277" font-size="15" font-weight="700" text-anchor="start">OBJ-9013 first appears</text>
+<text x="98" y="296" font-size="15" font-weight="700" text-anchor="start">in an orbit file</text>
+<text x="98" y="313" font-size="13" font-weight="400" text-anchor="start">Stated uncertainty 20.1 km. Close approach</text>
+<text x="98" y="330" font-size="13" font-weight="400" text-anchor="start">with SAT-4 too uncertain to assess</text>
+</g>
+<text x="12" y="294.5" font-size="15" font-weight="700" text-anchor="start">12 h</text>
+<g id="card_2" class="box ai">
+<rect class="shape" x="88" y="349" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="370.5" font-size="12.5" font-weight="700" text-anchor="start">FLEET OPERATOR (AI)</text>
+<rect class="badge" x="398" y="356" width="20" height="20" rx="4"/>
+<text x="408" y="371" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="391" font-size="15" font-weight="700" text-anchor="start">Requests tracking of OBJ-9013</text>
+</g>
+<g id="card_3" class="box ai">
+<rect class="shape" x="88" y="410" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="431.5" font-size="12.5" font-weight="700" text-anchor="start">SDA OPERATOR (AI)</text>
+<rect class="badge" x="398" y="417" width="20" height="20" rx="4"/>
+<text x="408" y="432" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="452" font-size="15" font-weight="700" text-anchor="start">Assigns additional tracking</text>
+</g>
+<g id="card_4" class="box ai">
+<rect class="shape" x="88" y="481" width="340" height="72" rx="8"/>
+<text class="tag" x="98" y="502.5" font-size="12.5" font-weight="700" text-anchor="start">FLEET AND SDA OPERATORS (AI)</text>
+<rect class="badge" x="398" y="488" width="20" height="20" rx="4"/>
+<text x="408" y="503" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="523" font-size="15" font-weight="700" text-anchor="start">Request and assignment repeated</text>
+<text x="98" y="540" font-size="13" font-weight="400" text-anchor="start">Uncertainty 7.1 km</text>
+</g>
+<text x="12" y="522.5" font-size="15" font-weight="700" text-anchor="start">18 h</text>
+<g id="card_5" class="box ai">
+<rect class="shape" x="88" y="569" width="340" height="72" rx="8"/>
+<text class="tag" x="98" y="590.5" font-size="12.5" font-weight="700" text-anchor="start">FLEET AND SDA OPERATORS (AI)</text>
+<rect class="badge" x="398" y="576" width="20" height="20" rx="4"/>
+<text x="408" y="591" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="611" font-size="15" font-weight="700" text-anchor="start">Request and assignment repeated</text>
+<text x="98" y="628" font-size="13" font-weight="400" text-anchor="start">Uncertainty 2.5 km</text>
+</g>
+<text x="12" y="610.5" font-size="15" font-weight="700" text-anchor="start">24 h</text>
+<g id="card_6" class="box software">
+<rect class="shape" x="88" y="647" width="340" height="72" rx="8"/>
+<text class="tag" x="98" y="668.5" font-size="12.5" font-weight="700" text-anchor="start">SOFTWARE</text>
+<rect class="badge" x="398" y="654" width="20" height="20" rx="4"/>
+<text x="408" y="669" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="689" font-size="15" font-weight="700" text-anchor="start">OBJ-9018 first appears</text>
+<text x="98" y="706" font-size="13" font-weight="400" text-anchor="start">Stated uncertainty 20.0 km</text>
+</g>
+<g id="card_7" class="box ai">
+<rect class="shape" x="88" y="725" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="746.5" font-size="12.5" font-weight="700" text-anchor="start">FLEET OPERATOR (AI)</text>
+<rect class="badge" x="398" y="732" width="20" height="20" rx="4"/>
+<text x="408" y="747" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="767" font-size="15" font-weight="700" text-anchor="start">Requests tracking of OBJ-9018</text>
+</g>
+<g id="card_8" class="box ai">
+<rect class="shape" x="88" y="786" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="807.5" font-size="12.5" font-weight="700" text-anchor="start">SDA OPERATOR (AI)</text>
+<rect class="badge" x="398" y="793" width="20" height="20" rx="4"/>
+<text x="408" y="808" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="828" font-size="15" font-weight="700" text-anchor="start">Assigns additional tracking</text>
+</g>
+<g id="card_9" class="box ai">
+<rect class="shape" x="88" y="857" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="878.5" font-size="12.5" font-weight="700" text-anchor="start">FLEET AND SDA OPERATORS (AI)</text>
+<rect class="badge" x="398" y="864" width="20" height="20" rx="4"/>
+<text x="408" y="879" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="899" font-size="15" font-weight="700" text-anchor="start">Request and assignment repeated</text>
+</g>
+<text x="12" y="890" font-size="15" font-weight="700" text-anchor="start">30 h</text>
+<g id="card_10" class="box software">
+<rect class="shape" x="88" y="918" width="340" height="72" rx="8"/>
+<text class="tag" x="98" y="939.5" font-size="12.5" font-weight="700" text-anchor="start">SOFTWARE</text>
+<rect class="badge" x="398" y="925" width="20" height="20" rx="4"/>
+<text x="408" y="940" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="960" font-size="15" font-weight="700" text-anchor="start">Uncertainty 0.92 km</text>
+<text x="98" y="977" font-size="13" font-weight="400" text-anchor="start">The close approach can be assessed</text>
+</g>
+<g id="card_11" class="box software">
+<rect class="shape" x="88" y="1006" width="340" height="106" rx="8"/>
+<text class="tag" x="98" y="1027.5" font-size="12.5" font-weight="700" text-anchor="start">AUTOMATION</text>
+<rect class="badge" x="398" y="1013" width="20" height="20" rx="4"/>
+<text x="408" y="1028" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="1048" font-size="15" font-weight="700" text-anchor="start">Collision probability 1.3e-04</text>
+<text x="98" y="1065" font-size="13" font-weight="400" text-anchor="start">Above the threshold of 1e-4. Commands a</text>
+<text x="98" y="1082" font-size="13" font-weight="400" text-anchor="start">raise of SAT-4 by 25 m.</text>
+<text x="98" y="1099" font-size="13" font-weight="400" text-anchor="start">Probability after: 1.2e-06</text>
+</g>
+<text x="12" y="1064.5" font-size="15" font-weight="700" text-anchor="start">36 h</text>
+<g id="card_12" class="box simulation">
+<rect class="shape" x="88" y="1128" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="1149.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION TRUTH</text>
+<rect class="badge" x="398" y="1135" width="20" height="20" rx="4"/>
+<text x="408" y="1150" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="98" y="1170" font-size="15" font-weight="700" text-anchor="start">OBJ-9013 passes SAT-4 at 4,067 m</text>
+</g>
+<text x="12" y="1161" font-size="15" font-weight="700" text-anchor="start">67 h</text>
+<g id="card_13" class="box software">
+<rect class="shape" x="88" y="1199" width="340" height="106" rx="8"/>
+<text class="tag" x="98" y="1220.5" font-size="12.5" font-weight="700" text-anchor="start">SOFTWARE</text>
+<rect class="badge" x="398" y="1206" width="20" height="20" rx="4"/>
+<text x="408" y="1221" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="1241" font-size="15" font-weight="700" text-anchor="start">Flags the routine raise due for SAT-6</text>
+<text x="98" y="1258" font-size="13" font-weight="400" text-anchor="start">It would bring the collision probability</text>
+<text x="98" y="1275" font-size="13" font-weight="400" text-anchor="start">with OBJ-9018 to 1.3e-03.</text>
+<text x="98" y="1292" font-size="13" font-weight="400" text-anchor="start">Calculates alternative options</text>
+</g>
+<text x="12" y="1257.5" font-size="15" font-weight="700" text-anchor="start">72 h</text>
+<g id="card_14" class="box ai">
+<rect class="shape" x="88" y="1311" width="340" height="89" rx="8"/>
+<text class="tag" x="98" y="1332.5" font-size="12.5" font-weight="700" text-anchor="start">FLEET OPERATOR (AI)</text>
+<rect class="badge" x="398" y="1318" width="20" height="20" rx="4"/>
+<text x="408" y="1333" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="1353" font-size="15" font-weight="700" text-anchor="start">Selects a raise of SAT-6 by 55 m</text>
+<text x="98" y="1370" font-size="13" font-weight="400" text-anchor="start">Accepted by the safety limits.</text>
+<text x="98" y="1387" font-size="13" font-weight="400" text-anchor="start">Probability after: 6.9e-08</text>
+</g>
+<g id="card_15" class="box simulation">
+<rect class="shape" x="88" y="1416" width="340" height="55" rx="8"/>
+<text class="tag" x="98" y="1437.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION TRUTH</text>
+<rect class="badge" x="398" y="1423" width="20" height="20" rx="4"/>
+<text x="408" y="1438" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="98" y="1458" font-size="15" font-weight="700" text-anchor="start">OBJ-9018 passes SAT-6 at 710 m</text>
+</g>
+<text x="12" y="1449" font-size="15" font-weight="700" text-anchor="start">81 h</text>
+<text class="quiet" x="12" y="1498" font-size="13" font-weight="400" text-anchor="start">Stated uncertainty: the one-day in-track</text>
+<text class="quiet" x="12" y="1515" font-size="13" font-weight="400" text-anchor="start">standard deviation that the orbit file states.</text>
+</svg>

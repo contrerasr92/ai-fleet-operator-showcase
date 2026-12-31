@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="985" viewBox="0 0 440 985" role="img" aria-label="AMARA system overview">
+<style>
+svg { --background: #ffffff; --words: #1b2430; --quiet: #4b5665; --file: #0b6b88; --simulation-fill: #eceff3; --simulation-line: #64748b; --simulation-tag: #465364; --software-fill: #e6effd; --software-line: #2f6bd0; --software-tag: #1d4fa5; --ai-fill: #d9f4ee; --ai-line: #0f7f73; --ai-tag: #0a5c53; --validation-fill: #fdf0d5; --validation-line: #b86a08; --validation-tag: #874407; --scoring-fill: #e5f5e0; --scoring-line: #3c8a34; --scoring-tag: #28601f; }
+@media (prefers-color-scheme: dark) { svg { --background: #0d1117; --words: #e6edf3; --quiet: #aab4c0; --file: #4fd8f0; --simulation-fill: #1f2730; --simulation-line: #8b98a7; --simulation-tag: #b8c3cf; --software-fill: #12233f; --software-line: #5b9bf3; --software-tag: #96bffa; --ai-fill: #0c2f2b; --ai-line: #2cbfa9; --ai-tag: #62e2cd; --validation-fill: #37270b; --validation-line: #e39a1f; --validation-tag: #fbc04a; --scoring-fill: #16301a; --scoring-line: #5cb85a; --scoring-tag: #8fdc89; } }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--words); }
+.background { fill: var(--background); }
+.quiet { fill: var(--quiet); }
+.frame, .badge { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.line { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.arrow, .dot { fill: var(--quiet); }
+.file .line { stroke: var(--file); }
+.file .arrow, .file text { fill: var(--file); }
+.dashed .line, .dashed .shape { stroke-dasharray: 6 4; }
+.simulation .shape { fill: var(--simulation-fill); stroke: var(--simulation-line); stroke-width: 1.5; }
+.simulation .tag { fill: var(--simulation-tag); }
+.software .shape { fill: var(--software-fill); stroke: var(--software-line); stroke-width: 1.5; }
+.software .tag { fill: var(--software-tag); }
+.ai .shape { fill: var(--ai-fill); stroke: var(--ai-line); stroke-width: 1.5; }
+.ai .tag { fill: var(--ai-tag); }
+.validation .shape { fill: var(--validation-fill); stroke: var(--validation-line); stroke-width: 1.5; }
+.validation .tag { fill: var(--validation-tag); }
+.scoring .shape { fill: var(--scoring-fill); stroke: var(--scoring-line); stroke-width: 1.5; }
+.scoring .tag { fill: var(--scoring-tag); }
+</style>
+<rect class="background" width="440" height="985"/>
+<text x="12" y="26" font-size="16" font-weight="700" text-anchor="start">AMARA system overview</text>
+<text class="quiet" x="12" y="46" font-size="13" font-weight="400" text-anchor="start">Every number is calculated by software.</text>
+<text class="quiet" x="12" y="63" font-size="13" font-weight="400" text-anchor="start">The language model selects among calculated options.</text>
+<g id="objectives" class="box simulation">
+<rect class="shape" x="12" y="81" width="356" height="89" rx="8"/>
+<text class="tag" x="22" y="102.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION</text>
+<text x="22" y="123" font-size="15" font-weight="700" text-anchor="start">Mission objectives and events</text>
+<text x="22" y="140" font-size="13" font-weight="400" text-anchor="start">Instructions, outages, failures and</text>
+<text x="22" y="157" font-size="13" font-weight="400" text-anchor="start">fragmentation events, scripted in advance</text>
+</g>
+<g id="environment" class="box simulation">
+<rect class="shape" x="12" y="196" width="356" height="89" rx="8"/>
+<text class="tag" x="22" y="217.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION</text>
+<text x="22" y="238" font-size="15" font-weight="700" text-anchor="start">Simulation environment</text>
+<text x="22" y="255" font-size="13" font-weight="400" text-anchor="start">True orbits of every satellite and object,</text>
+<text x="22" y="272" font-size="13" font-weight="400" text-anchor="start">propagated with MOSAIC 1.0.0</text>
+</g>
+<g id="tools" class="box software">
+<rect class="shape" x="12" y="323" width="356" height="89" rx="8"/>
+<text class="tag" x="22" y="344.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text x="22" y="365" font-size="15" font-weight="700" text-anchor="start">Numerical engineering tools</text>
+<text x="22" y="382" font-size="13" font-weight="400" text-anchor="start">Orbit fit, forecast, maneuver sizing,</text>
+<text x="22" y="399" font-size="13" font-weight="400" text-anchor="start">conjunction assessment</text>
+</g>
+<g id="roles" class="box ai">
+<rect class="shape" x="12" y="450" width="356" height="106" rx="8"/>
+<text class="tag" x="22" y="471.5" font-size="12.5" font-weight="700" text-anchor="start">AI ROLE</text>
+<text x="22" y="492" font-size="15" font-weight="700" text-anchor="start">AMARA operator roles</text>
+<text x="22" y="509" font-size="13" font-weight="400" text-anchor="start">A locally hosted language model applies</text>
+<text x="22" y="526" font-size="13" font-weight="400" text-anchor="start">written operational procedures and selects</text>
+<text x="22" y="543" font-size="13" font-weight="400" text-anchor="start">one listed option</text>
+</g>
+<g id="validation" class="box validation">
+<rect class="shape" x="12" y="594" width="356" height="106" rx="8"/>
+<text class="tag" x="22" y="615.5" font-size="12.5" font-weight="700" text-anchor="start">VALIDATION</text>
+<text x="22" y="636" font-size="15" font-weight="700" text-anchor="start">Command validation</text>
+<text x="22" y="653" font-size="13" font-weight="400" text-anchor="start">Seven safety limits enforced in software;</text>
+<text x="22" y="670" font-size="13" font-weight="400" text-anchor="start">a refused or malformed answer becomes</text>
+<text x="22" y="687" font-size="13" font-weight="400" text-anchor="start">a counted safe default</text>
+</g>
+<g id="execution" class="box simulation">
+<rect class="shape" x="12" y="738" width="356" height="89" rx="8"/>
+<text class="tag" x="22" y="759.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION</text>
+<text x="22" y="780" font-size="15" font-weight="700" text-anchor="start">Simulation execution</text>
+<text x="22" y="797" font-size="13" font-weight="400" text-anchor="start">Commands are applied and the campaign</text>
+<text x="22" y="814" font-size="13" font-weight="400" text-anchor="start">advances</text>
+</g>
+<g id="scoring" class="box scoring">
+<rect class="shape" x="12" y="865" width="356" height="106" rx="8"/>
+<text class="tag" x="22" y="886.5" font-size="12.5" font-weight="700" text-anchor="start">SCORING</text>
+<text x="22" y="907" font-size="15" font-weight="700" text-anchor="start">Independent scoring</text>
+<text x="22" y="924" font-size="13" font-weight="400" text-anchor="start">Acceptance criteria fixed in advance,</text>
+<text x="22" y="941" font-size="13" font-weight="400" text-anchor="start">evaluated from the true states and the</text>
+<text x="22" y="958" font-size="13" font-weight="400" text-anchor="start">decision records</text>
+</g>
+<g class="connector" data-start="objectives" data-end="environment">
+<path class="line" d="M60 170V187"/>
+<path class="arrow" d="M60 196l-5 -9h10z"/>
+</g>
+<g class="connector" data-start="environment" data-end="tools">
+<path class="line" d="M60 285V314"/>
+<path class="arrow" d="M60 323l-5 -9h10z"/>
+<text x="68" y="309" font-size="12.5" font-weight="400" text-anchor="start">tracking data only</text>
+</g>
+<g class="connector" data-start="tools" data-end="roles">
+<path class="line" d="M60 412V441"/>
+<path class="arrow" d="M60 450l-5 -9h10z"/>
+<text x="68" y="436" font-size="12.5" font-weight="400" text-anchor="start">status board and calculated options</text>
+</g>
+<g class="connector" data-start="roles" data-end="validation">
+<path class="line" d="M60 556V585"/>
+<path class="arrow" d="M60 594l-5 -9h10z"/>
+<text x="68" y="580" font-size="12.5" font-weight="400" text-anchor="start">selected option</text>
+</g>
+<g class="connector" data-start="validation" data-end="execution">
+<path class="line" d="M60 700V729"/>
+<path class="arrow" d="M60 738l-5 -9h10z"/>
+<text x="68" y="724" font-size="12.5" font-weight="400" text-anchor="start">accepted commands</text>
+</g>
+<g class="connector" data-start="execution" data-end="environment">
+<path class="line" d="M368 782.5H386V240.5H377"/>
+<path class="arrow" d="M368 240.5l9 -5v10z"/>
+<text x="394" y="509" font-size="12.5" font-weight="400" text-anchor="start">next</text>
+<text x="394" y="524" font-size="12.5" font-weight="400" text-anchor="start">step</text>
+</g>
+<g class="connector" data-start="execution" data-end="scoring">
+<path class="line" d="M60 827V856"/>
+<path class="arrow" d="M60 865l-5 -9h10z"/>
+<text x="68" y="851" font-size="12.5" font-weight="400" text-anchor="start">true states and decision records</text>
+</g>
+</svg>

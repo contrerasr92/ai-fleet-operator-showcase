@@ -23,9 +23,10 @@ model selects from actions calculated and validated by flight dynamics software.
 
 ## Coordinated AI operations during an orbital breakup
 
-An orbital fragmentation event creates two operational responsibilities that depend on each other. One operator has to
-manage the evolving information about the debris environment and decide where limited tracking capacity is spent.
-Another has to evaluate what that information means for an operating constellation and act on it. The first AMARA
+An orbital fragmentation event creates two operational responsibilities that depend on each other. A space domain
+awareness (SDA) operator has to manage the evolving information about the debris environment and decide where limited
+tracking capacity is spent. A fleet operator has to evaluate what that information means for an operating constellation
+and act on it. The first AMARA
 breakup investigations supplied the fleet operator with a finished list of fragments. This investigation introduces a
 second role responsible for that information, so the fleet operator works from a catalogue that is incomplete, changes
 every six hours, and improves in part according to what the fleet operator requests and how the second role answers.
@@ -34,9 +35,20 @@ Both roles are performed by one locally hosted language model. It is invoked for
 requests, with no memory shared between the roles. The roles do not converse: they exchange structured files, and
 neither reads text written by the other.
 
-| 4 of 4 | 2 | 59 | 8 | 0 |
-|:---:|:---:|:---:|:---:|:---:|
-| formal evaluation campaigns in which all eleven scored acceptance criteria were satisfied | specialized operator roles performed by one model | tracking requests exchanged between the roles | avoidance maneuvers by the integrated system: 7 selected by the AI fleet operator, 1 commanded by conventional automation | constructed close approaches within 25 m, against 7 with unattended fleet operations |
+| Result of the four campaigns | Value |
+|---|:---:|
+| Formal evaluation campaigns in which all eleven scored acceptance criteria were satisfied | **4 of 4** |
+| Specialized operator roles performed by one model | **2** |
+| Tracking requests by the fleet operator | **59** |
+| Additional tracking assignments by the SDA operator | **51** |
+| Avoidance maneuvers by the integrated system | **8** |
+| Of these, selected by the AI fleet operator | **7** |
+| Of these, commanded by conventional automation | **1** |
+| Constructed close approaches within 25 m | **0**, against 7 with unattended fleet operations |
+
+Fewer assignments than requests were made because the simulated environment allows additional tracking of at most three
+fragments at each orbit file. Every request that was not assigned was made at a file with four or five requests, so the
+difference reflects the tracking capacity and is not an omission by either role.
 
 ![Animation of one recorded campaign in three panels. Left, the SDA operator: hours after the breakup, fragments catalogued, tracking requests received and additional tracking assigned. Centre, Earth with six satellites on one orbital plane and the fragments on a crossing plane. Right, the fleet operator: fragments too uncertain to assess, tracking requested and avoidance maneuvers. Arrows show the orbit file and the tracking requests passing between the roles, and a timeline below marks each request, assignment, maneuver and close approach](figures/coordinated_operations.gif)
 
@@ -54,30 +66,8 @@ recorded states; the orbit radius is exaggerated and time is compressed. Details
 | Does not see | Miss distances, collision probabilities or the state of the fleet | The true state of any object, or anything written by the SDA role |
 | Procedures | Four written procedures for the event | The [operational procedures](docs/rule_book.md), extended for orbit files |
 
-```mermaid
-flowchart LR
-    SIM["Simulation truth<br/>synthetic fragmentation event,<br/>six satellites"]
-    subgraph SW["Deterministic software: all numerical computation"]
-        CAT["Catalogue generation<br/>orbit file every 6 hours"]
-        CA["Conjunction assessment<br/>and maneuver options"]
-        VAL["Command validation<br/>and conventional automation"]
-    end
-    subgraph LLM["One language model, two separate roles, no shared memory"]
-        SDA["SDA operator"]
-        FLT["Fleet operator"]
-    end
-    SCORE["Independent scoring"]
-    SIM --> CAT
-    CAT -- "orbit file" --> CA
-    CAT -- "catalogue counts" --> SDA
-    CA -- "board and options" --> FLT
-    FLT -- "tracking request (file)" --> SDA
-    SDA -- "tracking assignment" --> CAT
-    FLT -- "selected option" --> VAL
-    VAL -- "accepted commands" --> SIM
-    SIM -- "true states" --> SCORE
-    LLM -- "decision records" --> SCORE
-```
+![Diagram of the implemented two-operator investigation, read from top to bottom. The simulated fragmentation environment supplies true states to the catalogue generation software, which issues an orbit file every six hours. Conjunction assessment software turns the orbit file into a status board and option pages for the fleet operator. The fleet operator sends tracking requests as a file to the SDA operator, which returns tracking assignments as a file to catalogue generation. The fleet operator's selected option and the avoidance maneuvers of conventional automation pass through command validation before they are applied, and an independent evaluation scores the true states and decision records](figures/diagram_coordinated_operations.svg)
+
 
 *The implemented coordination architecture. The two roles hold the operational decisions; software computes every
 number, validates every command and can act on its own through conventional automation; the true states are known only
@@ -103,18 +93,27 @@ are not collisions, and the comparison does not measure a reduction of collision
 
 The campaign with the lowest seed contains the following recorded exchange. Times are hours after the breakup.
 
+**First close approach: fragment OBJ-9013 and SAT-4**
+
 | Hours | Recorded event | Origin |
 |---|---|---|
-| 12 | Fragment OBJ-9013 enters the catalogue. Its close approach with SAT-4 is too uncertain to assess | Simulation schedule; assessment by software |
+| 12 | OBJ-9013 enters the catalogue. Its close approach with SAT-4 is too uncertain to assess | Simulation schedule; assessment by software |
 | 12, 18, 24 | The fleet operator requests tracking of OBJ-9013, and the SDA operator assigns it, at three orbit files in succession | Both selected by the AI under its procedures |
-| 30 | The orbit has improved from a one-day in-track standard deviation of 20 km to 0.9 km, and the close approach can be assessed | Operator actions and the schedule together |
+| 30 | The stated one-day in-track standard deviation has fallen from 20 km to 0.9 km, and the close approach can be assessed | Operator actions and the schedule together |
 | 36 | The collision probability exceeds the mitigation threshold. Conventional automation raises SAT-4 by 25 m | Software; no model was asked |
-| 72 | For a second fragment, OBJ-9018, software flags SAT-6 and calculates options. The fleet operator selects a raise of 54.5 m, which the safety limits accept | Options by software; selection by the AI |
-| 67, 81 | The fragments pass at 4,067 m and 710 m. In the unattended configuration of the same seed they pass at 14 m and 16 m | True states, from the scoring |
+| 67 | OBJ-9013 passes SAT-4 at 4,067 m. In the unattended configuration of the same seed it passes at 14 m | True states, from the scoring |
+
+**Second close approach: fragment OBJ-9018 and SAT-6**
+
+| Hours | Recorded event | Origin |
+|---|---|---|
+| 24, 30 | OBJ-9018 enters the catalogue. The fleet operator requests tracking at two orbit files and the SDA operator assigns it both times | Simulation schedule; both selected by the AI under its procedures |
+| 72 | Software flags SAT-6 and calculates options. The fleet operator selects a raise of 54.5 m, which the safety limits accept | Options by software; selection by the AI |
+| 81 | OBJ-9018 passes SAT-6 at 710 m. In the unattended configuration of the same seed it passes at 16 m | True states, from the scoring |
 
 For the first fragment the records establish the dependency between the roles: without the requests and assignments
 its close approach could not be assessed a day ahead. For the second they do not, since that close approach could be
-assessed in the unattended configuration as well. The full chronology and its limits are in
+assessed in the unattended configuration as well. The two histories overlap in time; one chronology of both, drawn as a single sequence, is in
 [the recorded coordination example](docs/coordinated_operations.md#recorded-coordination-example).
 
 ### What this establishes
@@ -127,6 +126,91 @@ approaches could not be assessed and are excluded from scoring, errors outside t
 the roles have not been evaluated one at a time against a scripted counterpart. The results are not a reliability
 estimate and not an operational validation. Full study:
 [Coordinated AI operations during an orbital breakup](docs/coordinated_operations.md).
+
+## From fragment detection to fleet operations
+
+The coordinated investigation above begins with a catalogue. Before a fleet operator can be told that a fragment is
+going to pass close to a satellite, the fragment has to be detected, its measurements have to be attributed to one
+object, and an orbit with a stated uncertainty has to be estimated from them. Across the whole engineering problem the
+sequence is the following.
+
+1. A fragmentation event produces objects whose orbital states are initially unknown.
+2. Observations provide incomplete information: angle measurements from a limited number of sites, with false
+   detections among them and no indication of which measurement belongs to which object.
+3. Orbit determination software estimates the orbital state of each object and the uncertainty of that estimate.
+4. The SDA operator manages the resulting operational information and sets the tracking priorities.
+5. The fleet operator evaluates the implications for its constellation and selects among calculated responses.
+6. Deterministic engineering software calculates and validates every numerical result at each of these steps.
+
+Steps 2 and 3 are numerical estimation. They are the subject of [MOSAIC](https://github.com/contrerasr92/mosaic-showcase), an astrodynamics and multi-object orbit
+determination framework developed independently of AMARA by the same author. Steps 4 and 5 are operational decisions,
+and they are the subject of AMARA: a language model interprets engineering information that software has calculated and
+coordinates decisions through defined interfaces. The language model performs no orbit determination at any step, and
+no orbital state, uncertainty or maneuver value originates from it.
+
+### Three separate investigations
+
+The two halves of the problem have been investigated separately and have not been connected. The orbit files of the
+coordinated investigation are generated by AMARA software from the true states of the simulation under a stated
+schedule of uncertainty. They are not estimated from observations.
+
+| | A. MOSAIC fragmentation recovery | B. AMARA coordinated operations | C. Integrated investigation |
+|---|---|---|---|
+| Engineering capability | Orbit determination of uncatalogued fragments from optical angle measurements | Coordination of an SDA operator role and a fleet operator role during a fragmentation event | The coordinated roles working from independently estimated orbits |
+| Responsible component | MOSAIC numerical software | One locally hosted language model in two roles; AMARA flight dynamics software for every number | MOSAIC estimation supplying AMARA's coordinated environment |
+| Input information | Simulated angle measurements with false detections; no prior orbit, no object count, no object assignment | A synthetic catalogue issued every six hours, with scheduled uncertainty that additional tracking reduces | Orbit files estimated from simulated observations |
+| Output information | Estimated orbits with covariance, scored against simulation truth after the search ends | Tracking requests, tracking assignments and selected maneuver options, validated by software | Operational decisions made on estimated orbits and estimated uncertainty |
+| Implementation status | Completed study on eight synthetic events | Four formal evaluation campaigns completed | Not implemented. An orbit determination step for the AMARA scenario is in development, with its method fixed before its evaluation campaigns |
+| Verification status | Experimental findings under matched models; main results computed a second time by independent code. No comparison with real measurements | All eleven scored acceptance criteria satisfied on four of four campaigns; independent recount of the records | Evaluation pending |
+| Documentation | [MOSAIC: LEO fragmentation recovery](https://github.com/contrerasr92/mosaic-showcase/blob/main/applications/leo-fragmentation/README.md) | [Coordinated AI operations](docs/coordinated_operations.md) | [Orbit determination and the SDA environment](docs/orbit_determination.md) |
+
+![Diagram of the relationship between MOSAIC and AMARA, read from top to bottom. MOSAIC is an independently developed astrodynamics framework containing release 1.0.0, a fragmentation recovery study that is not connected to AMARA, and version 2.0 in development with no published results. A solid connector shows the one implemented dependency: AMARA's fleet simulation propagates orbits with MOSAIC 1.0.0. Inside AMARA the true states feed a synthetic catalogue whose orbit files reach the SDA and fleet operator roles. Dashed elements show what is not implemented: a catalogue derived from simulated observations by a batch orbit fit](figures/diagram_mosaic_and_amara.svg)
+
+### What the MOSAIC study contributes
+
+The MOSAIC study evaluates steps 2 and 3 for eight synthetic breakups in low Earth orbit, observed at night by six
+notional ground-based optical sites. The search receives right ascension and declination measurements without object
+assignment and has no prior orbit and no knowledge of the parent object, the time of the breakup or the number of
+fragments. Its results are scored against the simulation truth only after each search has ended.
+
+| Mean recovery share, % of fragments seen [95 % interval] | One night | Two nights | Three nights |
+|---|:---:|:---:|:---:|
+| Default configuration | 53 [27, 80] | 58 [47, 69] | 46 [39, 53] |
+| Drag parameter estimated | 53 [27, 80] | 71 [53, 90] | 73 [59, 88] |
+
+The denominator is the fragments seen, meaning fragments with at least one detection in the data given to the search:
+310 of the 327 fragments in orbit after one night and all 327 after two. A fragment counts as recovered when exactly
+one estimated object holds 60 % or more of its tracklets. The share is calculated for each event and averaged over the
+eight events, and the interval is a bootstrap over those events. The population itself is limited to fragments of at
+least 0.3 m, so these shares describe the observed large fragments of a synthetic event and not a complete debris
+population.
+
+After three nights the median position error one day after the last detection is 0.228 km in the default configuration
+and 0.020 km with drag estimation. In the default configuration a third night lowers the recovery share in six of the
+eight events, mostly for fragments of high area-to-mass ratio. The stated covariance of that configuration is too small:
+79 % of the true states lie inside its 90 % level.
+
+These are best-case results. The estimator and the simulated truth share the gravity field, the atmospheric density
+table and the remaining force model, and differ only in the drag and radiation-pressure coefficients of each fragment.
+Eight events give wide intervals, the sites and sensor are notional, and no estimate is compared with real
+measurements. The study is recorded as an experimental finding of MOSAIC. It was computed with package version 0.1.0,
+before the accepted release 1.0.0, and three of its events were repeated stage by stage with release 1.0.0, which
+reproduced every stored count. Definitions, failure cases and figures are on the
+[MOSAIC application page](https://github.com/contrerasr92/mosaic-showcase/blob/main/applications/leo-fragmentation/README.md); the relation to AMARA is set out in
+[orbit determination and the SDA environment](docs/orbit_determination.md).
+
+### Why the two are evaluated separately
+
+Numerical estimation and operational reasoning fail in different ways and are judged by different evidence. An
+estimator is judged against a known truth: recovery, position error and the consistency of its covariance. An operator
+role is judged against procedures and mission outcomes: whether it requested the right tracking, selected a permitted
+option and kept to its instructions. Evaluating each on its own allows a fault to be attributed to one of them, and it
+allows the operational roles to be developed against a catalogue of controlled quality while the estimation matures.
+
+A verified component does not validate an integrated system. The coordinated campaigns show that the roles follow
+their procedures when the catalogue's uncertainty is stated correctly and improves on schedule. The MOSAIC study shows
+that estimated covariances can be optimistic and that some fragments receive no orbit at all. How the roles perform on
+a catalogue with those properties is the question of the integrated investigation, and no result of A or B answers it.
 
 ## Project at a glance
 
@@ -169,35 +253,13 @@ estimate and not an operational validation. Full study:
 
 ## System architecture
 
-```mermaid
-flowchart LR
-    subgraph TRUTH["Fleet simulator (truth side)"]
-        DYN["Orbit propagation<br/>gravity, drag, third bodies,<br/>radiation pressure, maneuvers"]
-        EVT["Scripted events<br/>instructions, outages, faults,<br/>failures, breakups"]
-    end
-    subgraph OPS["Operator side"]
-        TOOLS["Flight dynamics tools<br/>orbit fit, forecast, maneuver sizing,<br/>conjunction assessment, propellant"]
-        AUTO["Automation<br/>fixed daily procedure"]
-        BOARD["Daily board and option pages"]
-        LIMITS["Seven safety limits<br/>enforced in code"]
-    end
-    subgraph DEC["Operator decision interface"]
-        LLM["Local language model<br/>with operational procedures"]
-        REF["Scripted reference operator"]
-        UNATT["Unattended automation"]
-    end
-    SCORE["Scoreboard and<br/>acceptance criteria"]
-    TRUTH -- "tracking only" --> TOOLS
-    TOOLS --> AUTO --> BOARD --> DEC
-    DEC -- "one option per spacecraft" --> LIMITS
-    LIMITS -- "accepted commands" --> TRUTH
-    TRUTH -- "true states" --> SCORE
-    DEC -- "decision record" --> SCORE
-```
+![Diagram of the AMARA system, read from top to bottom. Scripted mission objectives and events enter the simulation environment, which holds the true orbits propagated with MOSAIC 1.0.0. Numerical engineering tools receive tracking data only and produce a status board and calculated options. The AMARA operator roles, a locally hosted language model applying written procedures, select one listed option. Command validation enforces seven safety limits in software. Accepted commands are applied as the simulation executes and the cycle repeats. Independent scoring evaluates acceptance criteria from the true states and the decision records](figures/diagram_system_overview.svg)
 
-*The implemented system. The operator side receives tracking and never the true state. Each campaign is flown with one of
-three operators, which share the board, commands and safety limits. The language model selects among calculated options
-and supplies no number that is used. Further diagrams: [System architecture](docs/architecture.md).*
+
+*The implemented system. The numerical tools receive tracking and never the true state. Each campaign is flown with
+one of three operators (the language model, a scripted reference operator, or unattended automation), which share the
+status board, the commands and the safety limits. The language model selects among calculated options and supplies no
+number that is used. Further diagrams: [System architecture](docs/architecture.md).*
 
 ## Engineering motivation and foundation
 
@@ -344,6 +406,7 @@ methodology, verification activities and results.
 | Flight dynamics | [The fleet simulator](docs/simulator.md) | Force model and verification |
 | Flight dynamics | [The tools and the automation](docs/automation.md) | Tools, daily procedure, daily board |
 | Flight dynamics | [Conjunction assessment and collision avoidance](docs/conjunctions.md) | Screening and avoidance |
+| Flight dynamics | [Orbit determination and the SDA environment](docs/orbit_determination.md) | MOSAIC fragmentation recovery and its relation to AMARA |
 | Operations | [Events, operators and the scoreboard](docs/events.md) | Events, limits, baselines, criteria |
 | Operations | [A fleet of 50 on two orbital planes](docs/fleet_of_50.md) | Scaling study |
 | AI evaluation | [Operational procedures](docs/rule_book.md) | Procedures given to the model |

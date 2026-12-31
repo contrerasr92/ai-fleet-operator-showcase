@@ -28,7 +28,7 @@ repository should be read as evidence for it.
 |---|---|
 | Coordinated breakup scenario: AI SDA operator with scripted fleet operator | Isolates the contribution and the errors of the SDA role. Evaluation pending |
 | Coordinated breakup scenario: scripted SDA operator with AI fleet operator | Isolates the contribution and the errors of the fleet role. Evaluation pending |
-| Orbit determination of fragments from simulated observations | Software in development; no result shown |
+| Orbit determination of fragments from simulated observations | Software in development, with its method fixed before its evaluation campaigns; no result shown. Relation to the separate MOSAIC study: [orbit determination and the SDA operational environment](orbit_determination.md) |
 | Mission design, step 2: propulsion | Rules and acceptance criteria are fixed. No model has been evaluated |
 
 ## Envisioned
@@ -40,7 +40,7 @@ These items are objectives. None is implemented.
 | An AI operator that meets every acceptance criterion over the 90-day campaigns | A model and procedures that eliminate the restriction violations recorded so far |
 | A single daily board for 50 satellites | The exploratory campaigns presented each plane of 25 separately |
 | Screening of the fleet's own satellites, including a failed satellite | A new flight dynamics tool; see [the failed satellite](fleet_of_50.md#the-failed-satellite) |
-| Integrated evaluation from observation to decision | The two operator roles working from orbit files produced by orbit determination in place of the stated schedule |
+| Integrated evaluation from observation to decision | The two operator roles working from orbit files produced by orbit determination in place of the stated schedule. Neither the MOSAIC fragmentation study nor the coordinated campaigns establish it; see [what an integrated investigation has to establish](orbit_determination.md#what-an-integrated-investigation-has-to-establish) |
 | Coordination of specialized mission engineering roles | The separation of roles, structured exchange and independent scoring of the coordinated investigation, applied to mission design disciplines |
 | Mission design steps 3 to 6: power, attitude control, communications and the complete vehicle | Each step requires verified tools, written rules and a benchmark with criteria fixed in advance |
 | A mission architecture environment that answers a request such as the design of a mission extension vehicle for a geostationary satellite | All of the mission design steps, and a method to keep every requirement traceable to a tool result |

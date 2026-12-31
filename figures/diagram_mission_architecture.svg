@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="1058" viewBox="0 0 440 1058" role="img" aria-label="Long-term mission architecture (envisioned)">
+<style>
+svg { --background: #ffffff; --words: #1b2430; --quiet: #4b5665; --file: #0b6b88; --simulation-fill: #eceff3; --simulation-line: #64748b; --simulation-tag: #465364; --software-fill: #e6effd; --software-line: #2f6bd0; --software-tag: #1d4fa5; --ai-fill: #d9f4ee; --ai-line: #0f7f73; --ai-tag: #0a5c53; --validation-fill: #fdf0d5; --validation-line: #b86a08; --validation-tag: #874407; --scoring-fill: #e5f5e0; --scoring-line: #3c8a34; --scoring-tag: #28601f; }
+@media (prefers-color-scheme: dark) { svg { --background: #0d1117; --words: #e6edf3; --quiet: #aab4c0; --file: #4fd8f0; --simulation-fill: #1f2730; --simulation-line: #8b98a7; --simulation-tag: #b8c3cf; --software-fill: #12233f; --software-line: #5b9bf3; --software-tag: #96bffa; --ai-fill: #0c2f2b; --ai-line: #2cbfa9; --ai-tag: #62e2cd; --validation-fill: #37270b; --validation-line: #e39a1f; --validation-tag: #fbc04a; --scoring-fill: #16301a; --scoring-line: #5cb85a; --scoring-tag: #8fdc89; } }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--words); }
+.background { fill: var(--background); }
+.quiet { fill: var(--quiet); }
+.frame, .badge { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.line { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.arrow, .dot { fill: var(--quiet); }
+.file .line { stroke: var(--file); }
+.file .arrow, .file text { fill: var(--file); }
+.dashed .line, .dashed .shape { stroke-dasharray: 6 4; }
+.simulation .shape { fill: var(--simulation-fill); stroke: var(--simulation-line); stroke-width: 1.5; }
+.simulation .tag { fill: var(--simulation-tag); }
+.software .shape { fill: var(--software-fill); stroke: var(--software-line); stroke-width: 1.5; }
+.software .tag { fill: var(--software-tag); }
+.ai .shape { fill: var(--ai-fill); stroke: var(--ai-line); stroke-width: 1.5; }
+.ai .tag { fill: var(--ai-tag); }
+.validation .shape { fill: var(--validation-fill); stroke: var(--validation-line); stroke-width: 1.5; }
+.validation .tag { fill: var(--validation-tag); }
+.scoring .shape { fill: var(--scoring-fill); stroke: var(--scoring-line); stroke-width: 1.5; }
+.scoring .tag { fill: var(--scoring-tag); }
+</style>
+<rect class="background" width="440" height="1058"/>
+<text x="12" y="26" font-size="16" font-weight="700" text-anchor="start">Long-term mission architecture</text>
+<text x="12" y="47" font-size="16" font-weight="700" text-anchor="start">(envisioned)</text>
+<text class="quiet" x="12" y="67" font-size="13" font-weight="400" text-anchor="start">One discipline is implemented.</text>
+<text class="quiet" x="12" y="84" font-size="13" font-weight="400" text-anchor="start">The others are objectives.</text>
+<g id="disciplines">
+<rect class="frame" x="8" y="310" width="424" height="341" rx="8"/>
+<text x="18" y="335" font-size="15" font-weight="700" text-anchor="start">Specialized engineering disciplines:</text>
+<text x="18" y="352" font-size="13" font-weight="400" text-anchor="start">verified tools, written rules, a benchmark each</text>
+</g>
+<g id="request" class="box simulation">
+<rect class="shape" x="12" y="102" width="416" height="89" rx="8"/>
+<text class="tag" x="22" y="123.5" font-size="12.5" font-weight="700" text-anchor="start">REQUEST</text>
+<text x="22" y="144" font-size="15" font-weight="700" text-anchor="start">Mission objectives</text>
+<text x="22" y="161" font-size="13" font-weight="400" text-anchor="start">For example, a servicing vehicle for a</text>
+<text x="22" y="178" font-size="13" font-weight="400" text-anchor="start">geostationary satellite</text>
+</g>
+<g id="interpretation" class="box ai dashed">
+<rect class="shape" x="12" y="219" width="416" height="55" rx="8"/>
+<text class="tag" x="22" y="240.5" font-size="12.5" font-weight="700" text-anchor="start">AI ROLE</text>
+<text class="status" x="418" y="240.5" font-size="12.5" font-weight="700" text-anchor="end">OBJECTIVE</text>
+<text x="22" y="261" font-size="15" font-weight="700" text-anchor="start">Requirements interpretation</text>
+</g>
+<g id="flight" class="box software">
+<rect class="shape" x="20" y="366" width="195" height="109" rx="8"/>
+<text class="tag" x="30" y="387.5" font-size="12.5" font-weight="700" text-anchor="start">SOFTWARE + AI ROLE</text>
+<text class="status" x="30" y="405.5" font-size="12.5" font-weight="700" text-anchor="start">IMPLEMENTED</text>
+<text x="30" y="426" font-size="15" font-weight="700" text-anchor="start">Flight dynamics</text>
+<text x="30" y="445" font-size="15" font-weight="700" text-anchor="start">and propellant</text>
+<text x="30" y="462" font-size="13" font-weight="400" text-anchor="start">First benchmark met</text>
+</g>
+<g id="propulsion" class="box software dashed">
+<rect class="shape" x="225" y="366" width="195" height="109" rx="8"/>
+<text class="tag" x="235" y="387.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="235" y="405.5" font-size="12.5" font-weight="700" text-anchor="start">EVALUATION PENDING</text>
+<text x="235" y="426" font-size="15" font-weight="700" text-anchor="start">Propulsion</text>
+<text x="235" y="443" font-size="13" font-weight="400" text-anchor="start">Rules and criteria fixed;</text>
+<text x="235" y="460" font-size="13" font-weight="400" text-anchor="start">no model evaluated</text>
+</g>
+<g id="power" class="box software dashed">
+<rect class="shape" x="20" y="485" width="195" height="73" rx="8"/>
+<text class="tag" x="30" y="506.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="30" y="524.5" font-size="12.5" font-weight="700" text-anchor="start">OBJECTIVE</text>
+<text x="30" y="545" font-size="15" font-weight="700" text-anchor="start">Power</text>
+</g>
+<g id="attitude" class="box software dashed">
+<rect class="shape" x="225" y="485" width="195" height="73" rx="8"/>
+<text class="tag" x="235" y="506.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="235" y="524.5" font-size="12.5" font-weight="700" text-anchor="start">OBJECTIVE</text>
+<text x="235" y="545" font-size="15" font-weight="700" text-anchor="start">Attitude control</text>
+</g>
+<g id="communications" class="box software dashed">
+<rect class="shape" x="20" y="568" width="195" height="73" rx="8"/>
+<text class="tag" x="30" y="589.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="30" y="607.5" font-size="12.5" font-weight="700" text-anchor="start">OBJECTIVE</text>
+<text x="30" y="628" font-size="15" font-weight="700" text-anchor="start">Communications</text>
+</g>
+<g id="vehicle" class="box software dashed">
+<rect class="shape" x="225" y="568" width="195" height="73" rx="8"/>
+<text class="tag" x="235" y="589.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="235" y="607.5" font-size="12.5" font-weight="700" text-anchor="start">OBJECTIVE</text>
+<text x="235" y="628" font-size="15" font-weight="700" text-anchor="start">Complete vehicle</text>
+</g>
+<g id="analysis" class="box software dashed">
+<rect class="shape" x="12" y="679" width="416" height="55" rx="8"/>
+<text class="tag" x="22" y="700.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="418" y="700.5" font-size="12.5" font-weight="700" text-anchor="end">OBJECTIVE</text>
+<text x="22" y="721" font-size="15" font-weight="700" text-anchor="start">Integrated mission analysis</text>
+</g>
+<g id="trades" class="box software dashed">
+<rect class="shape" x="12" y="762" width="416" height="55" rx="8"/>
+<text class="tag" x="22" y="783.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text class="status" x="418" y="783.5" font-size="12.5" font-weight="700" text-anchor="end">OBJECTIVE</text>
+<text x="22" y="804" font-size="15" font-weight="700" text-anchor="start">Architecture trade studies</text>
+</g>
+<g id="verification" class="box scoring dashed">
+<rect class="shape" x="12" y="845" width="416" height="55" rx="8"/>
+<text class="tag" x="22" y="866.5" font-size="12.5" font-weight="700" text-anchor="start">VERIFICATION</text>
+<text class="status" x="418" y="866.5" font-size="12.5" font-weight="700" text-anchor="end">OBJECTIVE</text>
+<text x="22" y="887" font-size="15" font-weight="700" text-anchor="start">Requirements verification</text>
+</g>
+<g id="recommendations" class="box ai dashed">
+<rect class="shape" x="12" y="928" width="416" height="72" rx="8"/>
+<text class="tag" x="22" y="949.5" font-size="12.5" font-weight="700" text-anchor="start">AI ROLE</text>
+<text class="status" x="418" y="949.5" font-size="12.5" font-weight="700" text-anchor="end">OBJECTIVE</text>
+<text x="22" y="970" font-size="15" font-weight="700" text-anchor="start">Engineering recommendations</text>
+<text x="22" y="987" font-size="13" font-weight="400" text-anchor="start">Every number traceable to a verified tool</text>
+</g>
+<g class="connector dashed" data-start="request" data-end="interpretation">
+<path class="line" d="M220 191V210"/>
+<path class="arrow" d="M220 219l-5 -9h10z"/>
+</g>
+<g class="connector dashed" data-start="interpretation" data-end="disciplines">
+<path class="line" d="M220 274V301"/>
+<path class="arrow" d="M220 310l-5 -9h10z"/>
+</g>
+<g class="connector dashed" data-start="disciplines" data-end="analysis">
+<path class="line" d="M220 651V670"/>
+<path class="arrow" d="M220 679l-5 -9h10z"/>
+</g>
+<g class="connector dashed" data-start="analysis" data-end="trades">
+<path class="line" d="M220 734V753"/>
+<path class="arrow" d="M220 762l-5 -9h10z"/>
+</g>
+<g class="connector dashed" data-start="trades" data-end="verification">
+<path class="line" d="M220 817V836"/>
+<path class="arrow" d="M220 845l-5 -9h10z"/>
+</g>
+<g class="connector dashed" data-start="verification" data-end="recommendations">
+<path class="line" d="M220 900V919"/>
+<path class="arrow" d="M220 928l-5 -9h10z"/>
+</g>
+<g class="key solid">
+<path class="line" d="M12 1023h34"/>
+<text x="54" y="1027" font-size="13" font-weight="400" text-anchor="start">Solid: implemented and used in published results.</text>
+</g>
+<g class="key dashed">
+<path class="line" d="M12 1040h34"/>
+<text x="54" y="1044" font-size="13" font-weight="400" text-anchor="start">Dashed: not implemented.</text>
+</g>
+</svg>

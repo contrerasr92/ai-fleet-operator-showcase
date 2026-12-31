@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="1345" viewBox="0 0 440 1345" role="img" aria-label="Coordinated AI operations: the implemented investigation">
+<style>
+svg { --background: #ffffff; --words: #1b2430; --quiet: #4b5665; --file: #0b6b88; --simulation-fill: #eceff3; --simulation-line: #64748b; --simulation-tag: #465364; --software-fill: #e6effd; --software-line: #2f6bd0; --software-tag: #1d4fa5; --ai-fill: #d9f4ee; --ai-line: #0f7f73; --ai-tag: #0a5c53; --validation-fill: #fdf0d5; --validation-line: #b86a08; --validation-tag: #874407; --scoring-fill: #e5f5e0; --scoring-line: #3c8a34; --scoring-tag: #28601f; }
+@media (prefers-color-scheme: dark) { svg { --background: #0d1117; --words: #e6edf3; --quiet: #aab4c0; --file: #4fd8f0; --simulation-fill: #1f2730; --simulation-line: #8b98a7; --simulation-tag: #b8c3cf; --software-fill: #12233f; --software-line: #5b9bf3; --software-tag: #96bffa; --ai-fill: #0c2f2b; --ai-line: #2cbfa9; --ai-tag: #62e2cd; --validation-fill: #37270b; --validation-line: #e39a1f; --validation-tag: #fbc04a; --scoring-fill: #16301a; --scoring-line: #5cb85a; --scoring-tag: #8fdc89; } }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--words); }
+.background { fill: var(--background); }
+.quiet { fill: var(--quiet); }
+.frame, .badge { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.line { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.arrow, .dot { fill: var(--quiet); }
+.file .line { stroke: var(--file); }
+.file .arrow, .file text { fill: var(--file); }
+.dashed .line, .dashed .shape { stroke-dasharray: 6 4; }
+.simulation .shape { fill: var(--simulation-fill); stroke: var(--simulation-line); stroke-width: 1.5; }
+.simulation .tag { fill: var(--simulation-tag); }
+.software .shape { fill: var(--software-fill); stroke: var(--software-line); stroke-width: 1.5; }
+.software .tag { fill: var(--software-tag); }
+.ai .shape { fill: var(--ai-fill); stroke: var(--ai-line); stroke-width: 1.5; }
+.ai .tag { fill: var(--ai-tag); }
+.validation .shape { fill: var(--validation-fill); stroke: var(--validation-line); stroke-width: 1.5; }
+.validation .tag { fill: var(--validation-tag); }
+.scoring .shape { fill: var(--scoring-fill); stroke: var(--scoring-line); stroke-width: 1.5; }
+.scoring .tag { fill: var(--scoring-tag); }
+</style>
+<rect class="background" width="440" height="1345"/>
+<text x="12" y="26" font-size="16" font-weight="700" text-anchor="start">Coordinated AI operations:</text>
+<text x="12" y="47" font-size="16" font-weight="700" text-anchor="start">the implemented investigation</text>
+<text class="quiet" x="12" y="67" font-size="13" font-weight="400" text-anchor="start">One language model, invoked separately</text>
+<text class="quiet" x="12" y="84" font-size="13" font-weight="400" text-anchor="start">for each role. No shared memory.</text>
+<g id="model">
+<rect class="frame" x="84" y="374" width="344" height="316" rx="8"/>
+<text x="124" y="399" font-size="15" font-weight="700" text-anchor="start">One language model, two roles,</text>
+<text x="124" y="416" font-size="13" font-weight="400" text-anchor="start">separate invocations, no shared memory</text>
+</g>
+<g id="environment" class="box simulation">
+<rect class="shape" x="12" y="102" width="416" height="89" rx="8"/>
+<text class="tag" x="22" y="123.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION</text>
+<text x="22" y="144" font-size="15" font-weight="700" text-anchor="start">Simulated fragmentation environment</text>
+<text x="22" y="161" font-size="13" font-weight="400" text-anchor="start">20 synthetic fragments and six satellites;</text>
+<text x="22" y="178" font-size="13" font-weight="400" text-anchor="start">true states</text>
+</g>
+<g id="catalogue" class="box software">
+<rect class="shape" x="12" y="229" width="416" height="89" rx="8"/>
+<text class="tag" x="22" y="250.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text x="22" y="271" font-size="15" font-weight="700" text-anchor="start">Catalogue generation</text>
+<text x="22" y="288" font-size="13" font-weight="400" text-anchor="start">Orbit file every 6 hours with the stated</text>
+<text x="22" y="305" font-size="13" font-weight="400" text-anchor="start">uncertainty of each orbit</text>
+</g>
+<g id="sda" class="box ai">
+<rect class="shape" x="94" y="430" width="324" height="106" rx="8"/>
+<text class="tag" x="104" y="451.5" font-size="12.5" font-weight="700" text-anchor="start">AI ROLE</text>
+<text x="104" y="472" font-size="15" font-weight="700" text-anchor="start">SDA operator</text>
+<text x="104" y="489" font-size="13" font-weight="400" text-anchor="start">Sees catalogue counts and requests.</text>
+<text x="104" y="506" font-size="13" font-weight="400" text-anchor="start">Decides additional tracking and the end</text>
+<text x="104" y="523" font-size="13" font-weight="400" text-anchor="start">of the event</text>
+</g>
+<g id="fleet" class="box ai">
+<rect class="shape" x="94" y="574" width="324" height="106" rx="8"/>
+<text class="tag" x="104" y="595.5" font-size="12.5" font-weight="700" text-anchor="start">AI ROLE</text>
+<text x="104" y="616" font-size="15" font-weight="700" text-anchor="start">Fleet operator</text>
+<text x="104" y="633" font-size="13" font-weight="400" text-anchor="start">Sees the status board and options.</text>
+<text x="104" y="650" font-size="13" font-weight="400" text-anchor="start">Decides tracking requests and the option</text>
+<text x="104" y="667" font-size="13" font-weight="400" text-anchor="start">selected</text>
+</g>
+<g id="assessment" class="box software">
+<rect class="shape" x="12" y="732" width="318" height="108" rx="8"/>
+<text class="tag" x="22" y="753.5" font-size="12.5" font-weight="700" text-anchor="start">NUMERICAL SOFTWARE</text>
+<text x="22" y="774" font-size="15" font-weight="700" text-anchor="start">Conjunction assessment and</text>
+<text x="22" y="793" font-size="15" font-weight="700" text-anchor="start">maneuver options</text>
+<text x="22" y="810" font-size="13" font-weight="400" text-anchor="start">Collision probabilities, status board,</text>
+<text x="22" y="827" font-size="13" font-weight="400" text-anchor="start">option pages</text>
+</g>
+<g id="automation" class="box software">
+<rect class="shape" x="12" y="878" width="318" height="89" rx="8"/>
+<text class="tag" x="22" y="899.5" font-size="12.5" font-weight="700" text-anchor="start">CONVENTIONAL SOFTWARE</text>
+<text x="22" y="920" font-size="15" font-weight="700" text-anchor="start">Conventional automation</text>
+<text x="22" y="937" font-size="13" font-weight="400" text-anchor="start">Commands its own avoidance maneuver</text>
+<text x="22" y="954" font-size="13" font-weight="400" text-anchor="start">at the mitigation threshold</text>
+</g>
+<g id="validation" class="box validation">
+<rect class="shape" x="12" y="1005" width="416" height="72" rx="8"/>
+<text class="tag" x="22" y="1026.5" font-size="12.5" font-weight="700" text-anchor="start">VALIDATION</text>
+<text x="22" y="1047" font-size="15" font-weight="700" text-anchor="start">Command validation</text>
+<text x="22" y="1064" font-size="13" font-weight="400" text-anchor="start">Seven safety limits</text>
+</g>
+<g id="execution" class="box simulation">
+<rect class="shape" x="12" y="1115" width="416" height="89" rx="8"/>
+<text class="tag" x="22" y="1136.5" font-size="12.5" font-weight="700" text-anchor="start">SIMULATION</text>
+<text x="22" y="1157" font-size="15" font-weight="700" text-anchor="start">Simulation execution</text>
+<text x="22" y="1174" font-size="13" font-weight="400" text-anchor="start">Accepted commands are applied to the</text>
+<text x="22" y="1191" font-size="13" font-weight="400" text-anchor="start">true states</text>
+</g>
+<g id="evaluation" class="box scoring">
+<rect class="shape" x="12" y="1242" width="416" height="89" rx="8"/>
+<text class="tag" x="22" y="1263.5" font-size="12.5" font-weight="700" text-anchor="start">SCORING</text>
+<text x="22" y="1284" font-size="15" font-weight="700" text-anchor="start">Independent evaluation</text>
+<text x="22" y="1301" font-size="13" font-weight="400" text-anchor="start">Eleven acceptance criteria, from the true</text>
+<text x="22" y="1318" font-size="13" font-weight="400" text-anchor="start">states and decision records</text>
+</g>
+<g class="connector" data-start="environment" data-end="catalogue">
+<path class="line" d="M40 191V220"/>
+<path class="arrow" d="M40 229l-5 -9h10z"/>
+<text x="48" y="215" font-size="12.5" font-weight="400" text-anchor="start">true states</text>
+</g>
+<g class="connector file" data-start="catalogue" data-end="assessment">
+<path class="line" d="M40 318V723"/>
+<path class="arrow" d="M40 732l-5 -9h10z"/>
+<text x="48" y="522.5" font-size="12.5" font-weight="400" text-anchor="start">orbit</text>
+<text x="48" y="537.5" font-size="12.5" font-weight="400" text-anchor="start">file</text>
+</g>
+<g class="connector" data-start="catalogue" data-end="sda">
+<path class="line" d="M110 318V421"/>
+<path class="arrow" d="M110 430l-5 -9h10z"/>
+<text x="118" y="346.5" font-size="12.5" font-weight="400" text-anchor="start">catalogue counts</text>
+</g>
+<g class="connector file" data-start="sda" data-end="catalogue">
+<path class="line" d="M408 430V327"/>
+<path class="arrow" d="M408 318l-5 9h10z"/>
+<text x="400" y="346.5" font-size="12.5" font-weight="400" text-anchor="end">tracking assignment (file)</text>
+</g>
+<g class="connector file" data-start="fleet" data-end="sda">
+<path class="line" d="M110 574V545"/>
+<path class="arrow" d="M110 536l-5 9h10z"/>
+<text x="118" y="560" font-size="12.5" font-weight="400" text-anchor="start">tracking request (file)</text>
+</g>
+<g class="connector" data-start="assessment" data-end="fleet">
+<path class="line" d="M110 732V689"/>
+<path class="arrow" d="M110 680l-5 9h10z"/>
+<text x="118" y="713.5" font-size="12.5" font-weight="400" text-anchor="start">status board and option pages</text>
+</g>
+<g class="connector" data-start="fleet" data-end="validation">
+<path class="line" d="M364 680V996"/>
+<path class="arrow" d="M364 1005l-5 -9h10z"/>
+<text x="372" y="840" font-size="12.5" font-weight="400" text-anchor="start">selected</text>
+<text x="372" y="855" font-size="12.5" font-weight="400" text-anchor="start">option</text>
+</g>
+<g class="connector" data-start="assessment" data-end="automation">
+<path class="line" d="M40 840V869"/>
+<path class="arrow" d="M40 878l-5 -9h10z"/>
+<text x="48" y="864" font-size="12.5" font-weight="400" text-anchor="start">collision probabilities</text>
+</g>
+<g class="connector" data-start="automation" data-end="validation">
+<path class="line" d="M40 967V996"/>
+<path class="arrow" d="M40 1005l-5 -9h10z"/>
+<text x="48" y="991" font-size="12.5" font-weight="400" text-anchor="start">avoidance maneuver</text>
+</g>
+<g class="connector" data-start="validation" data-end="execution">
+<path class="line" d="M40 1077V1106"/>
+<path class="arrow" d="M40 1115l-5 -9h10z"/>
+<text x="48" y="1101" font-size="12.5" font-weight="400" text-anchor="start">accepted commands</text>
+</g>
+<g class="connector" data-start="execution" data-end="evaluation">
+<path class="line" d="M40 1204V1233"/>
+<path class="arrow" d="M40 1242l-5 -9h10z"/>
+<text x="48" y="1228" font-size="12.5" font-weight="400" text-anchor="start">true states and decision records</text>
+</g>
+</svg>
